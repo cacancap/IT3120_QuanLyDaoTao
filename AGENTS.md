@@ -12,7 +12,7 @@
 ## 2. Nguyên tắc giả định nhất quán
 
 * Nhóm **được phép xây dựng bối cảnh và số liệu giả định hợp lý** để minh họa phương pháp phân tích, thiết kế.
-* Mọi số liệu giả định (~10.000 SV, ~450 lớp/kỳ; hiện trạng 20–30 phút/lượt, 15–20% lỗi quy chế, chốt lớp 3–5 ngày $\rightarrow$ mục tiêu $\le 5$ phút, $< 1\%$ lỗi, 0% vượt sĩ số tối đa, phản hồi tra cứu $\le 2$ giây, kiểm tra & xác nhận $\le 3$ giây, chốt lớp $< 1$ ngày, uptime $\ge 99\%$) phải **ghi chú minh bạch là số liệu giả định minh họa phương pháp** và **giữ khớp 100% xuyên suốt** từ Lab 01 (`Canvas`, `Business Problem`) $\rightarrow$ Lab 02 (`BR`, `NFR`) $\rightarrow$ Lab 05 (`Quality Attributes`, `Architecture`).
+* Mọi số liệu giả định (bối cảnh trường ~10.000 SV, ~500 lớp/kỳ mới chuyển đổi sang học chế tín chỉ, hiện đăng ký bằng phiếu giấy kết hợp nhập & rà soát Excel thủ công; hiện trạng 20–30 phút/lượt, 15–20% lỗi quy chế, chốt lớp 3–5 ngày $\rightarrow$ mục tiêu $\le 5$ phút, $< 1\%$ lỗi, 0% vượt sĩ số tối đa, phản hồi tra cứu $\le 2$ giây, kiểm tra & xác nhận $\le 3$ giây, chốt lớp $< 1$ ngày, uptime $\ge 99\%$) phải **ghi chú minh bạch là số liệu giả định minh họa phương pháp** và **giữ khớp 100% xuyên suốt** từ Lab 01 (`Canvas`, `Business Problem`) $\rightarrow$ Lab 02 (`BR`, `NFR`) $\rightarrow$ Lab 05 (`Quality Attributes`, `Architecture`).
 * Tránh viết `User Problem Statement` hoặc `Business Problem` theo kiểu nhảy thẳng vào tính năng (như *"vì chưa có web..."*); tập trung nêu rõ nút thắt vận hành/trải nghiệm, nguyên nhân gốc và tác động đo được.
 
 ## 3. Giải thích khái niệm môn học

@@ -7,9 +7,20 @@ Tài liệu này là **nguồn chuẩn duy nhất (Single Source of Truth)** cho
 ## 1. Bối cảnh và Tên đề tài
 
 * **Tên đề tài:** Phân tích và Thiết kế **Hệ thống Đăng ký Tín chỉ Trực tuyến** (*Online Credit Registration System*).
-* **Bối cảnh tổ chức (giả định minh họa phương pháp):** Một trường đại học đào tạo theo học chế tín chỉ với quy mô khoảng **10.000 sinh viên**, tổ chức **2 học kỳ chính và 1 học kỳ hè/năm**, mỗi học kỳ chính mở khoảng **450 lớp học phần**. Trong các đợt mở cổng đăng ký cao điểm (đăng ký đầu kỳ và đợt điều chỉnh), hệ thống cần đáp ứng khoảng **1.500–2.000 sinh viên truy cập đồng thời**.
-* **Hiện trạng bài toán (AS-IS):** Quy trình đăng ký hiện tại vẫn phụ thuộc vào việc sinh viên tự tra cứu danh mục lớp rời rạc, đối chiếu lịch học và điền phiếu đăng ký thủ công hoặc gửi qua kênh thiếu đồng bộ thời gian thực. Do thiếu kiểm tra ràng buộc quy chế tự động và thiếu cập nhật sĩ số tức thời, sinh viên dễ chọn nhầm lớp đã đầy, trùng lịch học, thiếu học phần tiên quyết hoặc vượt giới hạn tín chỉ; còn Phòng Đào tạo bị quá tải khi nhập liệu, rà soát và chốt danh sách lớp.
+* **Bối cảnh tổ chức (giả định minh họa phương pháp):** Một trường đại học quy mô khá lớn khoảng **10.000 sinh viên**, **mới chuyển đổi từ đào tạo niên chế sang học chế tín chỉ**, tổ chức **2 học kỳ chính và 1 học kỳ hè/năm**, mỗi học kỳ chính mở khoảng **500 lớp học phần**. Khi triển khai cổng đăng ký trực tuyến trong các đợt cao điểm (đăng ký đầu kỳ và đợt điều chỉnh), hệ thống cần đáp ứng khoảng **1.500–2.000 sinh viên truy cập đồng thời**.
+* **Hiện trạng bài toán (AS-IS):** Vì mới chuyển sang học chế tín chỉ và chưa có hệ thống đăng ký trực tuyến đồng bộ, quy trình hiện tại xoay quanh **Phiếu đăng ký học phần (bản giấy)** kết hợp **nhập liệu và rà soát thủ công trên Excel** tại Khoa và Phòng Đào tạo. Việc tra cứu danh mục tĩnh, không nắm được sĩ số còn trống theo thời gian thực và thiếu kiểm tra ràng buộc quy chế tự động khiến sinh viên dễ chọn nhầm lớp đã đầy, trùng lịch học, thiếu tiên quyết hoặc vượt trần tín chỉ; đồng thời Phòng Đào tạo bị quá tải khi nhập hàng nghìn phiếu giấy, đối soát thủ công và chậm chốt danh sách lớp.
 * **Định hướng giải pháp (TO-BE):** Xây dựng cổng đăng ký tín chỉ trực tuyến giúp sinh viên tự tra cứu lớp mở theo thời gian thực, đăng ký và hủy/đổi lớp học phần trực tuyến với cơ chế kiểm tra ràng buộc tự động tức thì, đồng thời hỗ trợ Phòng Đào tạo quản lý đợt đăng ký, theo dõi sĩ số và chốt danh sách lớp chính xác.
+
+### 1.1. Mô tả tường minh Quy trình hiện tại (AS-IS — Phiếu giấy & Excel thủ công)
+
+Quy trình đăng ký học phần hiện tại diễn ra qua **6 bước thủ công** sau (làm đầu vào chung cho `Current Alternatives`, `5 Whys` ở Lab 01 và `AS-IS Process`, `Pain Points` ở Lab 02):
+
+1. **Công bố danh mục lớp mở:** Đầu đợt đăng ký, Phòng Đào tạo lập danh sách các lớp học phần mở (mã lớp, tên học phần, lịch học, phòng học, giảng viên, sĩ số tối đa) dưới dạng bảng tin giấy hoặc file PDF/Excel tĩnh đăng trên trang thông tin của trường, không hiển thị số chỗ còn trống theo thời gian thực.
+2. **Sinh viên tự tra cứu và lập phương án:** Sinh viên tự dò danh mục lớp tĩnh, tự đối chiếu thời khóa biểu tránh trùng giờ, tự kiểm tra học phần tiên quyết và cộng tổng tín chỉ bằng tay mà không biết lớp dự kiến chọn đã có bao nhiêu sinh viên đăng ký.
+3. **Điền và nộp Phiếu đăng ký (bản giấy):** Sinh viên ghi các mã lớp lựa chọn vào **Phiếu đăng ký học phần (bản giấy)** và mang nộp trực tiếp tại văn phòng Khoa hoặc Phòng Đào tạo (hoặc nộp tập trung theo lớp) trong thời hạn của đợt.
+4. **Nhập tay vào Excel và rà soát thủ công:** Cán bộ Phòng Đào tạo thu toàn bộ phiếu giấy, nhập tay dữ liệu vào bảng tính Excel rồi lọc và kiểm tra thủ công 4 nhóm ràng buộc (sĩ số tối đa, trùng lịch học, điều kiện tiên quyết, giới hạn tín chỉ).
+5. **Công bố kết quả tạm (sau 3–5 ngày):** Sau khi tổng hợp và đối soát xong, Phòng Đào tạo mới thông báo danh sách kết quả tạm thời; các phiếu vi phạm quy chế hoặc rơi vào lớp đã vượt sĩ số sẽ bị loại hoặc gạch tên khỏi lớp.
+6. **Nộp Phiếu điều chỉnh bổ sung (vòng 2–3):** Sinh viên bị loại lớp hoặc muốn đổi lớp phải tiếp tục dò lại danh mục và điền **Phiếu điều chỉnh (bản giấy)** nộp thêm 1–2 vòng nữa trước khi Phòng Đào tạo chốt danh sách lớp chính thức gửi Giảng viên.
 
 ---
 
@@ -21,10 +32,10 @@ Tài liệu này là **nguồn chuẩn duy nhất (Single Source of Truth)** cho
 
 | Chỉ số | Giá trị giả định | Ý nghĩa sử dụng |
 | --- | --- | --- |
-| Quy mô trường & đợt đăng ký | ~10.000 sinh viên; ~450 lớp mở/kỳ; 1.500–2.000 người truy cập đồng thời giờ cao điểm | Đầu vào cho `NFR` về tải và quyết định kiến trúc (Lab 02, Lab 05) |
-| Thời gian sinh viên tra cứu & lập phương án đăng ký | Trung bình **20–30 phút/lượt** (thường phải chỉnh sửa lại 2–3 lần) | Đầu vào cho `User Problem Canvas`, `Lean UX Canvas` (Lab 01) |
-| Tỷ lệ yêu cầu/phiếu đăng ký vi phạm quy chế hoặc lỗi slot | **15–20%** (trùng lịch học, hết chỗ, thiếu tiên quyết, vượt trần tín chỉ) | Đầu vào cho `Business Problem`, `BR02` (Lab 01, Lab 02) |
-| Thời gian Phòng Đào tạo nhập liệu, rà soát & chốt danh sách lớp | **3–5 ngày** sau khi đóng đợt | Đầu vào cho `Business Problem`, `BR01` (Lab 01, Lab 02) |
+| Quy mô trường & đợt đăng ký | ~10.000 sinh viên; ~500 lớp mở/kỳ; 1.500–2.000 người truy cập đồng thời giờ cao điểm | Đầu vào cho `NFR` về tải và quyết định kiến trúc (Lab 02, Lab 05) |
+| Thời gian sinh viên tra cứu danh mục, điền và nộp phiếu giấy | Trung bình **20–30 phút/lượt** (thường phải làm lại phiếu điều chỉnh 2–3 lần) | Đầu vào cho `User Problem Canvas`, `Lean UX Canvas` (Lab 01) |
+| Tỷ lệ phiếu giấy vi phạm quy chế hoặc rơi vào lớp hết chỗ | **15–20%** (trùng lịch học, vượt sĩ số, thiếu tiên quyết, vượt trần tín chỉ, sai mã lớp) | Đầu vào cho `Business Problem`, `BR02` (Lab 01, Lab 02) |
+| Thời gian Phòng Đào tạo nhập tay từ phiếu giấy vào Excel, rà soát & chốt danh sách | **3–5 ngày** sau khi đóng đợt | Đầu vào cho `Business Problem`, `BR01` (Lab 01, Lab 02) |
 
 ### 2.2. Chỉ tiêu mục tiêu xuyên suốt (KPI — Lean UX $\rightarrow$ BR $\rightarrow$ NFR $\rightarrow$ Lab 05)
 

@@ -7,7 +7,7 @@ description: >-
 
 # PlantUML Expert Skill for IT3120 (System Analysis & Design)
 
-Skill này cung cấp các tiêu chuẩn, khuôn mẫu và chỉ dẫn kỹ thuật để tạo các biểu đồ PlantUML chất lượng học thuật cao cho đồ án **IT3120 - Hệ thống Quản lý Đào tạo Đại học**.
+Skill này cung cấp các tiêu chuẩn, khuôn mẫu và chỉ dẫn kỹ thuật để tạo các biểu đồ PlantUML chất lượng học thuật cao cho đồ án **IT3120 - Hệ thống Đăng ký Tín chỉ Trực tuyến** (*Online Credit Registration System*).
 
 ---
 
@@ -36,45 +36,52 @@ Skill này cung cấp các tiêu chuẩn, khuôn mẫu và chỉ dẫn kỹ thu�
 ## 2. Khuôn mẫu Các Loại Biểu đồ Cốt lõi
 
 ### Mẫu 1: Biểu đồ Trình tự Phân tích theo Mẫu BCE (BCE Sequence Diagram)
-* **Quy chuẩn:** Phải có Actor, Boundary (`boundary`), Control (`control`), Entity (`entity`) và Database (`database`).
-* **Tính nhất quán:** Tên lớp, phương thức và quy tắc kiểm tra (`QT01`–`QT07`) phải khớp với [Bối cảnh & Phạm vi](file:///d:/SourceCodes/Java_SourceCodes/IT3120_QuanLyDaoTao/docs/boi-canh-va-pham-vi.md) và thiết kế lớp tại `labs/lab-03/`.
+* **Quy chuẩn:** Phải có Actor, Boundary (`boundary`), Control (`control`), Entity/Repository (`entity`/`database`).
+* **Tính nhất quán:** Tên lớp, phương thức và quy tắc kiểm tra (`QT01`–`QT07`) phải khớp với [Bối cảnh & Phạm vi](docs/boi-canh-va-pham-vi.md) và thiết kế lớp tại `labs/lab-03/`.
 
 ```plantuml
-@startuml UC-REG-01-sequence
-title Biểu đồ Trình tự: UC-REG-01 Đăng ký Học phần (BCE Pattern)
+@startuml uc02-dang-ky-lop-sequence
+title Biểu đồ Trình tự: UC02 Đăng ký lớp học phần (BCE Pattern)
 autonumber
 skinparam responseMessageBelowArrow true
 
 actor "Sinh viên" as Student
 boundary "RegistrationPage" as Page <<boundary>>
 control "RegistrationController" as Ctrl <<control>>
-control "CUR_Service" as CUR <<control>>
-control "SCH_Service" as SCH <<control>>
-control "GRD_Service" as GRD <<control>>
+control "ValidationService" as Val <<control>>
+entity "ClassSection" as Sec <<entity>>
 entity "Registration" as Reg <<entity>>
 database "PostgreSQL" as DB
 
-Student -> Page : Nhập sectionId và bấm "Đăng ký"
+Student -> Page : Chọn mã lớp và bấm "Đăng ký"
 activate Page
 Page -> Ctrl : registerSection(studentId, sectionId)
 activate Ctrl
 
-' Gọi kiểm tra chéo module
-Ctrl -> CUR : getCourseInfo(courseCode)
-Ctrl -> GRD : hasPassed(studentId, prereqCode)
-note right of Ctrl : Kiểm tra BR-01 (Tiên quyết)
+Ctrl -> Val : validateRules(studentId, sectionId)
+activate Val
+note right of Val : Kiểm tra QT01 (Thời hạn), QT02 (Tiên quyết),\nQT03 (Giới hạn tín chỉ), QT04 (Trùng lịch),\nQT06 (Trùng học phần)
+Val --> Ctrl : validationResult
+deactivate Val
 
-Ctrl -> GRD : getWarningLevel(studentId, semesterId)
-note right of Ctrl : Kiểm tra BR-02 (Trần tín chỉ theo cảnh báo)
-
-alt Vi phạm quy tắc nghiệp vụ (BR-01..05)
-    Ctrl --> Page : Trả về thông báo lỗi chi tiết
-    Page --> Student : Hiển thị cảnh báo lỗi
-else Tất cả điều kiện hợp lệ
-    Ctrl -> Reg : create(studentId, sectionId, "REGISTERED")
-    Reg -> DB : INSERT INTO registrations ...
-    Ctrl --> Page : Đăng ký thành công & học phí tạm tính (BR-06)
-    Page --> Student : Cập nhật TKB cá nhân
+alt Vi phạm quy tắc (QT01–QT04, QT06)
+    Ctrl --> Page : Trả về thông báo lỗi quy chế
+    Page --> Student : Hiển thị lý do từ chối cụ thể
+else Đủ điều kiện quy chế
+    Ctrl -> Sec : reserveSlotAtomic(sectionId)
+    note right of Sec : Kiểm tra & trừ sĩ số nguyên tử (QT05)
+    Sec -> DB : UPDATE class_sections ... WHERE current_slots < max_slots
+    alt Lớp đã đầy (hết chỗ)
+        Sec --> Ctrl : false (SLOT_FULL)
+        Ctrl --> Page : Thông báo lớp hết chỗ
+        Page --> Student : Gợi ý chọn lớp khác
+    else Giữ chỗ thành công
+        Sec --> Ctrl : true
+        Ctrl -> Reg : create(studentId, sectionId, "REGISTERED")
+        Reg -> DB : INSERT INTO registrations ...
+        Ctrl --> Page : Đăng ký thành công
+        Page --> Student : Cập nhật kết quả & TKB cá nhân
+    end
 end
 
 deactivate Ctrl
@@ -83,20 +90,20 @@ deactivate Page
 ```
 
 ### Mẫu 2: Biểu đồ Hoạt động Phân làn (Activity Diagram with Swimlanes)
-* Thể hiện rõ các làn hoạt động (Actor, Controller/Service, External/Database).
-* Làm nổi bật các điểm rẽ nhánh quyết định (Diamond) kiểm tra BR.
+* Thể hiện rõ các làn hoạt động (`Sinh viên`, `Hệ thống (Controller / Service)`).
+* Làm nổi bật các điểm rẽ nhánh quyết định (Decision) kiểm tra `QT01`–`QT06`.
 
 ```plantuml
-@startuml UC-REG-01-activity
-title Biểu đồ Hoạt động: UC-REG-01 Đăng ký Học phần
+@startuml uc02-dang-ky-lop-activity
+title Biểu đồ Hoạt động: UC02 Đăng ký lớp học phần
 |#EBF5FB|Sinh viên|
 start
-:Mở cổng đăng ký học phần;
-:Chọn lớp học phần cần đăng ký;
-:Nhấn nút "Xác nhận Đăng ký";
+:Truy cập cổng đăng ký học phần;
+:Tra cứu và chọn lớp học phần muốn đăng ký;
+:Nhấn nút "Đăng ký";
 
-|#E8F8F5|Hệ thống (Controller / Business Logic)|
-:Kiểm tra khung thời gian đợt đăng ký (BR-05);
+|#E8F8F5|Hệ thống (Controller / Service)|
+:Kiểm tra thời gian mở cổng đăng ký (QT01);
 if (Đợt đăng ký đang mở?) then (không)
   #Pink:Báo lỗi ngoài thời hạn đăng ký;
   |Sinh viên|
@@ -105,48 +112,51 @@ if (Đợt đăng ký đang mở?) then (không)
 else (có)
 endif
 
-:Kiểm tra học phần tiên quyết đã đạt (BR-01);
-if (Đã đạt tất cả môn tiên quyết?) then (không)
-  #Pink:Báo lỗi chưa đạt tiên quyết;
+:Kiểm tra trùng học phần trong kỳ (QT06);
+:Kiểm tra học phần tiên quyết (QT02);
+:Kiểm tra giới hạn tín chỉ min/max (QT03);
+:Kiểm tra trùng lịch học (QT04);
+
+if (Đáp ứng mọi điều kiện quy chế?) then (không)
+  #Pink:Báo lỗi vi phạm quy tắc tương ứng;
   |Sinh viên|
-  :Xem thông báo từ chối;
+  :Xem chi tiết lỗi và điều chỉnh lựa chọn;
   stop
 else (có)
 endif
 
-:Kiểm tra tổng tín chỉ không vượt trần MAX (BR-02);
-:Kiểm tra không trùng kíp học (BR-03);
-:Kiểm tra sĩ số lớp còn chỗ (BR-04);
-
-if (Tất cả hợp lệ?) then (có)
-  :Ghi nhận đăng ký thành công;
-  :Cập nhật công nợ học phí theo BR-06;
+:Khóa và kiểm tra sĩ số lớp còn chỗ (QT05);
+if (Còn chỗ trống?) then (không)
+  #Pink:Báo lỗi lớp đã đầy sĩ số tối đa;
   |Sinh viên|
-  #PaleGreen:Nhận thông báo đăng ký thành công;
+  :Chọn lớp học phần khác thay thế;
   stop
-else (vi phạm)
-  #Pink:Báo lỗi vi phạm quy tắc tương ứng;
+else (có)
+  :Tăng sĩ số lớp và lưu phiếu đăng ký (REGISTERED);
   |Sinh viên|
-  :Xem thông báo lỗi;
+  #PaleGreen:Nhận xác nhận và xem TKB cập nhật;
   stop
 endif
 @enduml
 ```
 
 ### Mẫu 3: Biểu đồ Máy Trạng thái (State Machine Diagram)
-* Dùng cho vòng đời thực thể: `ClassSection`, `Registration`, `Invoice`, `Grade`.
+* Dùng cho vòng đời thực thể cốt lõi: `ClassSection` (`LopHocPhan`) và `Registration` (`PhieuDangKy`).
 
 ```plantuml
-@startuml state-grade
-title Vòng đời Trạng thái của Điểm học phần (Grade State Machine)
+@startuml state-class-section
+title Vòng đời Trạng thái của Lớp học phần (ClassSection)
 hide empty description
 
-[*] --> DRAFT : Giảng viên tạo bảng điểm
-DRAFT --> PUBLISHED : Giảng viên nhấn "Công bố điểm" (BR-07, BR-10)
-PUBLISHED --> UNDER_APPEAL : Sinh viên nộp đơn phúc khảo hợp lệ
-UNDER_APPEAL --> PUBLISHED : Cập nhật điểm sau phúc khảo
-PUBLISHED --> LOCKED : Phòng Đào tạo khóa điểm & Chạy xét học vụ (BR-08, BR-09)
-LOCKED --> [*]
+[*] --> DRAFT : Cán bộ PĐT tạo lớp dự kiến
+DRAFT --> OPEN : Mở cổng đăng ký (P01, QT01)
+OPEN --> FULL : Đạt sĩ số tối đa (QT05)
+FULL --> OPEN : Sinh viên hủy lớp, giải phóng chỗ (QT07)
+OPEN --> CLOSED : Đóng cổng & chốt lớp đủ sĩ số (P06)
+FULL --> CLOSED : Đóng cổng & chốt danh sách lớp (P06)
+OPEN --> CANCELLED : Hủy lớp không đủ sĩ số tối thiểu (P06)
+CLOSED --> [*]
+CANCELLED --> [*]
 @enduml
 ```
 

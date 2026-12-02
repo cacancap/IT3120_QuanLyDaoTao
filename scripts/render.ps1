@@ -35,6 +35,6 @@ if (Test-Path $PlantUmlJar) {
     Write-Host "[TIP] Bạn có thể:" -ForegroundColor Cyan
     Write-Host "  1. Tải plantuml.jar từ https://plantuml.com/download và đặt vào thư mục scripts/"
     Write-Host "  2. Cài đặt tiện ích mở rộng 'PlantUML' trong VS Code / IntelliJ để bấm Alt+D xem trực tiếp."
-    Write-Host "  3. Push lên GitHub để GitHub Actions tự động render vào thư mục renders/."
+    Write-Host "  3. Dùng PlantUML Web Server (https://www.plantuml.com/plantuml/) hoặc Docker container nếu chưa cài Java cục bộ."
 }
 
