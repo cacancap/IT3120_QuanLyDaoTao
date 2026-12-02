@@ -109,18 +109,22 @@ $$\text{Số ngày làm việc tối thiểu} = \frac{18.600}{4.800} \approx \ma
 
 **Kiểm tra chất lượng theo Slide 21:** Xác định đúng nhóm người dùng (`Sinh viên`), nêu rõ mục tiêu & bối cảnh, mô tả trở ngại thay vì đòi hỏi tính năng (*không viết "vì chưa có web"*), có bộ số liệu giả định rõ ràng và mở đường cho nhiều phương án giải pháp.
 
-### 4.2. User Problem Statement Canvas *(8 ô)*
+### 4.2. Problem Definition Canvas *(Bố cục 6 ô chuẩn Slide 17)*
 
-| Ô Canvas | Nội dung chi tiết |
+![Problem Definition Canvas — UN03](../../renders/lab-01/problem-definition-canvas.png)
+
+*Hình 1.1. Problem Definition Canvas cho nhu cầu trọng tâm `UN03` (mã nguồn HTML/CSS tại [problem-definition-canvas.html](../../diagrams/lab-01/problem-definition-canvas.html)).*
+
+| Ô Canvas | Tóm tắt nội dung |
 | :--- | :--- |
-| **1. Who** *(Ai gặp vấn đề?)* | Sinh viên chính quy (~10.000 sinh viên) tại trường đại học mới chuyển đổi sang học chế tín chỉ, trực tiếp lập thời khóa biểu từng học kỳ. |
-| **2. Context** *(Khi nào / Ở đâu?)* | Các đợt đăng ký học phần đầu kỳ và đợt điều chỉnh (2 học kỳ chính, 1 học kỳ hè; ~500 lớp mở/kỳ chính) tại văn phòng Khoa và Phòng Đào tạo. |
-| **3. Goal & Problem** *(Mục tiêu & Vấn đề)* | • **Mục tiêu (`UN03`):** Chọn đúng lớp hợp lệ về lịch học, học phần tiên quyết, giới hạn tín chỉ và còn chỗ ngay khi đăng ký.<br>• **Vấn đề:** Không biết sĩ số còn trống thực tế và không được kiểm tra ràng buộc quy chế tức thì tại thời điểm chọn lớp. |
-| **4. Root Cause** *(Nguyên nhân gốc)* | Danh mục lớp công bố dạng bảng tin/PDF tĩnh; thiếu dữ liệu sĩ số theo thời gian thực và thiếu cơ chế đối chiếu tự động 4 ràng buộc (`QT02`–`QT06`) trước khi tiếp nhận đăng ký. |
-| **5. Current Alternatives & Shortcomings** *(Giải pháp hiện tại & Nhược điểm)* | • **Cách hiện tại:** Tự dò danh mục tĩnh, tự đối chiếu lịch/tiên quyết/tín chỉ bằng tay, điền **Phiếu đăng ký bản giấy** nộp tại Khoa/PĐT; sau 3–5 ngày xem kết quả tạm rồi nộp **Phiếu điều chỉnh giấy** vòng 2–3.<br>• **Nhược điểm:** Tốn thời gian đi lại, dễ ghi nhầm mã lớp hoặc chọn lớp đã đầy; biết kết quả muộn làm mất cơ hội chọn lớp thay thế. |
-| **6. Emotional Impact** *(Tác động cảm xúc)* | Lo lắng không đăng ký đủ tín chỉ hoặc chậm tiến độ môn tiên quyết; mệt mỏi, bức xúc vì xếp hàng nộp phiếu và chờ đợi 3–5 ngày trong trạng thái không chắc chắn. |
-| **7. Quantifiable Impact** *(Tác động định lượng — giả định)* | • Mất trung bình **20–30 phút/lượt** tra cứu, điền và nộp phiếu (thường sửa **2–3 lần** nếu lỗi/hết chỗ).<br>• **15–20%** phiếu bị lỗi quy chế hoặc rơi vào lớp hết chỗ (~**1.500–2.000 phiếu/đợt**).<br>• Chờ **3–5 ngày** mới có danh sách kết quả tạm. |
-| **8. Assumptions & Success Criteria** *(Cơ sở giả định & Tiêu chí thành công)* | • **Cơ sở giả định:** Đợt 10.000 phiếu với ~18% lỗi phát sinh ~18.600 phút công xử lý ($\approx 3,9$ ngày với 10 cán bộ).<br>• **Tiêu chí thành công:** Hoàn tất đăng ký **$\le 5$ phút**; tỷ lệ lỗi quy chế **$< 1\%$**; **0%** vượt sĩ số tối đa; biết kết quả tức thời. |
+| **1. Context** | Các đợt đăng ký đầu kỳ (~500 lớp mở/kỳ) và đợt điều chỉnh tại trường ~10.000 SV mới chuyển sang học chế tín chỉ. |
+| **2. Problem** | Thiếu sĩ số thời gian thực & thiếu kiểm tra quy chế tức thì khi sinh viên tra danh mục tĩnh và điền phiếu giấy. |
+| **3. Alternatives** | Tự dò PDF/bảng tin, tự tính tín chỉ/tiên quyết, nộp Phiếu đăng ký giấy; chờ 3–5 ngày rồi nộp Phiếu điều chỉnh vòng 2–3. |
+| **4. Customers** | Sinh viên chính quy (~10.000 SV), đặc biệt SV năm 1–2 mới chuyển đổi và nhóm đăng ký môn tiên quyết đông người học. |
+| **5. Emotional & Quantifiable Impact** | • **Cảm xúc:** Lo lắng lỡ môn/không đủ tín chỉ; mệt mỏi, bức xúc vì xếp hàng và chờ 3–5 ngày.<br>• **Định lượng (giả định):** 20–30 phút/lượt (sửa 2–3 lần); 15–20% phiếu lỗi/hết chỗ (~1.500–2.000 phiếu); trễ 3–5 ngày. |
+| **6. Alternative Shortcomings** | Tốn thời gian đi lại/chờ đợi; không biết chỗ trống thực tế; dễ sai quy chế không được cảnh báo; biết bị loại lớp quá muộn. |
+
+*(Tiêu chí thành công kế thừa sang Lean UX Canvas: hoàn tất đăng ký $\le 5$ phút, lỗi quy chế $< 1\%$, $0\%$ vượt sĩ số tối đa, biết kết quả tức thời).*
 
 ---
 
@@ -173,18 +177,22 @@ flowchart LR
 
 ## 6. Lean UX Canvas (8 ô) & Giả thuyết Kiểm chứng (TH4)
 
-### 6.1. Bảng Lean UX Canvas (Slide 37–39)
+### 6.1. Bảng Lean UX Canvas *(Bố cục 8 ô chuẩn Slide 37)*
 
-| Ô Canvas | Nội dung |
+![Lean UX Canvas — Hệ thống Đăng ký Tín chỉ Trực tuyến](../../renders/lab-01/lean-ux-canvas.png)
+
+*Hình 1.2. Lean UX Canvas 8 ô theo bố cục Jeff Gothelf (mã nguồn HTML/CSS tại [lean-ux-canvas.html](../../diagrams/lab-01/lean-ux-canvas.html)).*
+
+| Ô Canvas | Tóm tắt nội dung |
 | :--- | :--- |
-| **1. Business Problem** | Quy trình tiếp nhận phiếu giấy và rà soát Excel thủ công ở quy mô ~10.000 SV (~500 lớp/kỳ) gây tỷ lệ lỗi quy chế/hết chỗ 15–20%, quá tải cán bộ nhập liệu và kéo dài thời gian chốt danh sách lớp lên 3–5 ngày. |
-| **2. Business Outcomes** *(Chỉ số đo lường)* | • Rút ngắn thời gian chốt danh sách lớp từ **3–5 ngày xuống $< 1$ ngày**.<br>• Giảm tỷ lệ đăng ký vi phạm quy chế từ **15–20% xuống $< 1\%$** và giữ **0% vượt sĩ số tối đa**.<br>• Thời gian hoàn tất đăng ký của sinh viên **$\le 5$ phút**; đạt $\ge 90\%$ sinh viên tự chốt lịch hợp lệ mà không cần nộp phiếu điều chỉnh thủ công. |
-| **3. Users and Customers** | • **Sinh viên** *(người dùng chính)*: Tra cứu, đăng ký, hủy/đổi lớp và xem TKB.<br>• **Cán bộ Phòng Đào tạo** *(người vận hành / khách hàng nội bộ)*: Mở đợt, cập nhật lớp mở, theo dõi sĩ số và chốt danh sách.<br>• **Giảng viên** *(người thụ hưởng)*: Xem lịch dạy và danh sách lớp chính thức. |
-| **4. User Outcomes & Benefits** | • **Sinh viên:** Thấy ngay số chỗ còn trống, nhận cảnh báo lỗi quy chế cụ thể để chọn lớp thay thế kịp thời, chủ động hủy/đổi lớp an toàn và xem ngay TKB dự kiến.<br>• **Cán bộ Phòng Đào tạo:** Không còn nhập tay phiếu giấy và lọc Excel lặp lại; chủ động điều tiết sĩ số.<br>• **Giảng viên:** Nhận danh sách lớp chính thức sớm và chính xác. |
-| **5. Solution Ideas** | • Cổng web đăng ký tín chỉ hiển thị danh sách lớp mở, lịch học và số chỗ trống theo thời gian thực.<br>• Bộ kiểm tra quy chế tự động (`QT01`–`QT06`) báo lỗi cụ thể từng ràng buộc và khóa sĩ số nguyên tử khi xác nhận.<br>• Chức năng hủy/đổi lớp bảo toàn lớp cũ (`QT07`) và lưới TKB tuần cá nhân.<br>• Phân hệ quản lý đợt, cập nhật lớp mở và chốt danh sách cho Cán bộ Phòng Đào tạo. |
-| **6. Hypotheses** *(Đúng mẫu Slide 37/39)* | • **H1 (Trọng tâm — kiểm chứng `UN03`):** *"Chúng tôi tin rằng **tỷ lệ đăng ký lỗi quy chế giảm xuống $< 1\%$ và thời gian chốt danh sách lớp rút xuống $< 1$ ngày** sẽ đạt được nếu **Sinh viên** đạt được **khả năng tự chốt thời khóa biểu hợp lệ trong $\le 5$ phút mà không phải chờ rà soát nhiều vòng** với **tính năng tra cứu sĩ số thời gian thực, tự động kiểm tra ràng buộc và thông báo lỗi chi tiết ngay khi chọn lớp**."*<br>• **H2 (Bổ trợ `UN04`):** *"Chúng tôi tin rằng **số lượt nộp phiếu điều chỉnh thủ công tại Phòng Đào tạo sẽ giảm mạnh** nếu **Sinh viên** đạt được **sự chủ động hủy hoặc đổi lớp an toàn trong thời gian mở cổng** với **chức năng đổi lớp giữ nguyên lớp cũ khi lớp mới lỗi/hết chỗ và hiển thị trực quan TKB tuần**."* |
-| **7. What We Need to Learn First?** *(Giả định rủi ro nhất)* | • Sinh viên có hiểu rõ thông báo lỗi quy chế (trùng kíp nào, thiếu môn tiên quyết nào, vượt trần tín chỉ hay vừa hết chỗ) để tự đổi sang lớp hợp lệ trong $\le 5$ phút không?<br>• Khi xảy ra tranh chấp chỗ cuối (lúc xem còn 1 chỗ nhưng lúc bấm xác nhận đã hết), sinh viên có phân biệt rõ trạng thái thất bại với các lớp đã đăng ký thành công trong TKB hay không? |
-| **8. MVP & Experiment** | Xây dựng nguyên mẫu tương tác bấm thử (clickable prototype) cho 4 luồng Phân hệ Sinh viên có cài sẵn các kịch bản trùng lịch, thiếu tiên quyết và hết chỗ phút chót; thử nghiệm với 20 sinh viên để đo tỷ lệ hoàn tất, thời gian ($\le 5$ phút), số lỗi và mức hiểu thông báo trước khi xây dựng chính thức. |
+| **1. Business Problem** | Phiếu giấy & rà Excel thủ công (~10.000 SV, ~500 lớp/kỳ) gây 15–20% lỗi quy chế/hết chỗ, tốn ~18.600 phút công và mất 3–5 ngày chốt lớp. |
+| **2. Business Outcomes** | Chốt lớp **$< 1$ ngày**; lỗi quy chế **$< 1\%$**; **$0\%$ vượt sĩ số tối đa**; hoàn tất đăng ký **$\le 5$ phút**; $\ge 90\%$ SV tự chốt lịch hợp lệ. |
+| **3. Users** | **Sinh viên** (~10.000 SV — chính), **Cán bộ Phòng Đào tạo** (vận hành & chốt lớp), **Giảng viên** (nhận lịch dạy & danh sách lớp). |
+| **4. User Outcomes & Benefits** | SV thấy sĩ số thực tế, nhận cảnh báo quy chế tức thì, hủy/đổi lớp an toàn và xem TKB; PĐT bỏ nhập tay Excel; GV nhận danh sách sớm, chuẩn. |
+| **5. Solutions** | Cổng Web ĐKTC (Phân hệ SV: Tra cứu lớp mở thực tế, Đăng ký kiểm tra `QT01`–`QT06` & khóa sĩ số nguyên tử, Hủy/Đổi lớp `QT07`, Xem TKB tuần) + phân hệ quản lý đợt/lớp cho PĐT. |
+| **6. Hypotheses** | • **H1:** *"Chúng tôi tin rằng tỷ lệ lỗi quy chế giảm $< 1\%$ và chốt lớp $< 1$ ngày sẽ đạt được nếu Sinh viên tự chốt TKB hợp lệ trong $\le 5$ phút với tính năng tra cứu sĩ số thời gian thực, kiểm tra ràng buộc và báo lỗi chi tiết ngay khi chọn lớp."*<br>• **H2:** *"Chúng tôi tin rằng số phiếu điều chỉnh thủ công giảm mạnh nếu Sinh viên chủ động hủy/đổi lớp an toàn với chức năng đổi lớp giữ nguyên lớp cũ khi lớp mới lỗi và hiển thị TKB tuần."* |
+| **7. Cần học trước** | SV có hiểu rõ thông báo lỗi quy chế để tự đổi lớp trong $\le 5$ phút không? Khi tranh chấp slot cuối, SV có phân biệt rõ trạng thái thất bại với các lớp đã đăng ký thành công không? |
+| **8. Làm ít nhất để học** | Prototype bấm thử 4 luồng Phân hệ SV cài sẵn 4 kịch bản ngoại lệ (trùng lịch, thiếu tiên quyết, hết slot cuối, đổi lớp lỗi), thử nghiệm 20 SV ($\ge 90\%$ đạt, $\le 5$ phút, 0 lỗi quy chế). |
 
 ### 6.2. Phân biệt Solution – Hypothesis – MVP (Slide 43) & 6 Câu hỏi Giả định (Slide 41)
 

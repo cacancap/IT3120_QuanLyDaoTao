@@ -1,0 +1,192 @@
+<!-- canvas-size: 1440x920 -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lean UX Canvas — Hệ thống Đăng ký Tín chỉ Trực tuyến</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+    }
+    body {
+      margin: 0;
+      padding: 22px;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      overflow: hidden;
+    }
+    .lean-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 1fr 1fr 1.12fr;
+      gap: 18px;
+    }
+    .card {
+      border-radius: 16px;
+      padding: 22px 24px 24px 24px;
+      position: relative;
+      overflow: hidden;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-blue {
+      background: linear-gradient(145deg, #0047B3 0%, #0058D6 100%);
+    }
+    .card-navy {
+      background: linear-gradient(160deg, #0A0454 0%, #14097D 100%);
+    }
+    .card-purple {
+      background: linear-gradient(145deg, #47007D 0%, #5C0899 100%);
+    }
+    .c1 { grid-column: 1; grid-row: 1; }
+    .c2 { grid-column: 3; grid-row: 1; }
+    .c3 { grid-column: 1; grid-row: 2; }
+    .c4 { grid-column: 3; grid-row: 2; }
+    .c5 { grid-column: 2; grid-row: 1 / span 2; }
+    .c6 { grid-column: 1; grid-row: 3; }
+    .c7 { grid-column: 2; grid-row: 3; }
+    .c8 { grid-column: 3; grid-row: 3; }
+
+    .card-num {
+      position: absolute;
+      bottom: -16px;
+      left: 16px;
+      font-size: 98px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.11);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+    .card-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.28;
+      margin: 0 0 12px 0;
+      position: relative;
+      z-index: 1;
+    }
+    .card-content, ul {
+      font-size: 14.5px;
+      line-height: 1.46;
+      color: rgba(255, 255, 255, 0.95);
+      margin: 0;
+      position: relative;
+      z-index: 1;
+    }
+    ul {
+      padding-left: 18px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    li ul {
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="lean-grid">
+    <!-- 1. Business Problem -->
+    <div class="card card-blue c1">
+      <div class="card-title">Business Problem</div>
+      <p class="card-content">
+        Quy trình đăng ký bằng phiếu giấy và rà soát Excel thủ công ở quy mô ~10.000 SV (~500 lớp/kỳ) gây tỷ lệ lỗi quy chế/hết chỗ cao (15–20%), quá tải cán bộ nhập liệu (~18.600 phút công với 10 cán bộ) và kéo dài thời gian chốt danh sách lớp lên 3–5 ngày.
+      </p>
+      <div class="card-num">1</div>
+    </div>
+
+    <!-- 5. Solution Ideas (Center, span 2 rows) -->
+    <div class="card card-navy c5">
+      <div class="card-title">Solutions</div>
+      <ul class="card-content">
+        <li>Xây dựng cổng Web <strong>Đăng ký Tín chỉ Trực tuyến</strong> (trọng tâm Phân hệ Sinh viên) gồm 4 nhóm chức năng lõi:
+          <ul>
+            <li>Tra cứu danh sách lớp mở (lịch học, phòng học, giảng viên, sĩ số trống theo thời gian thực).</li>
+            <li>Đăng ký lớp học phần tích hợp kiểm tra tự động 6 quy tắc (<code>QT01</code>–<code>QT06</code>) và khóa sĩ số nguyên tử, báo rõ từng lý do từ chối.</li>
+            <li>Hủy / Đổi lớp an toàn trong thời hạn mở cổng (<code>QT07</code>: giải phóng slot ngay khi hủy; giữ nguyên lớp cũ nếu lớp mới lỗi hoặc hết chỗ).</li>
+            <li>Xem kết quả đăng ký, tổng số tín chỉ và lưới Thời khóa biểu tuần trực quan.</li>
+          </ul>
+        </li>
+        <li>Phân hệ hỗ trợ Cán bộ Phòng Đào tạo mở đợt, cập nhật lớp mở, theo dõi sĩ số và chốt danh sách chính thức.</li>
+      </ul>
+      <div class="card-num">5</div>
+    </div>
+
+    <!-- 2. Business Outcomes -->
+    <div class="card card-blue c2">
+      <div class="card-title">Business Outcomes</div>
+      <ul class="card-content">
+        <li>Rút ngắn thời gian chốt danh sách lớp từ 3–5 ngày xuống <strong>&lt; 1 ngày</strong>.</li>
+        <li>Giảm tỷ lệ lỗi quy chế từ 15–20% xuống <strong>&lt; 1%</strong> và giữ <strong>0% vượt sĩ số tối đa</strong>.</li>
+        <li>Giảm thời gian hoàn tất đăng ký của sinh viên xuống <strong>≤ 5 phút</strong>; đạt <strong>≥ 90%</strong> SV tự chốt lịch hợp lệ.</li>
+      </ul>
+      <div class="card-num">2</div>
+    </div>
+
+    <!-- 3. Users & Customers -->
+    <div class="card card-blue c3">
+      <div class="card-title">Users</div>
+      <ul class="card-content">
+        <li><strong>Sinh viên</strong> (~10.000 SV — người dùng chính).</li>
+        <li><strong>Cán bộ Phòng Đào tạo</strong> (vận hành đợt, cập nhật lớp mở, chốt danh sách).</li>
+        <li><strong>Giảng viên</strong> (nhận lịch giảng dạy và danh sách lớp chính thức).</li>
+      </ul>
+      <div class="card-num">3</div>
+    </div>
+
+    <!-- 4. User Outcomes & Benefits -->
+    <div class="card card-blue c4">
+      <div class="card-title">User Outcomes &amp; Benefits</div>
+      <ul class="card-content">
+        <li>SV thấy sĩ số thực tế, nhận cảnh báo lỗi quy chế tức thì để đổi lớp kịp thời, chủ động hủy/đổi lớp an toàn và xem ngay TKB dự kiến.</li>
+        <li>Cán bộ Phòng Đào tạo loại bỏ khâu nhập tay phiếu giấy &amp; lọc Excel lặp lại.</li>
+        <li>Giảng viên nhận danh sách lớp chính thức sớm, chính xác.</li>
+      </ul>
+      <div class="card-num">4</div>
+    </div>
+
+    <!-- 6. Hypotheses -->
+    <div class="card card-purple c6">
+      <div class="card-title">Hypotheses</div>
+      <ul class="card-content">
+        <li><strong>H1:</strong> Tin rằng lỗi quy chế giảm &lt; 1% và chốt lớp &lt; 1 ngày nếu SV tự chốt TKB hợp lệ trong ≤ 5 phút nhờ sĩ số thực tế &amp; cảnh báo quy chế tức thì.</li>
+        <li><strong>H2:</strong> Tin rằng số phiếu điều chỉnh thủ công giảm mạnh nếu SV chủ động hủy/đổi lớp an toàn (giữ nguyên lớp cũ khi đổi lỗi) và xem TKB tuần trực quan.</li>
+      </ul>
+      <div class="card-num">6</div>
+    </div>
+
+    <!-- 7. What's the most important thing we need to learn first? -->
+    <div class="card card-purple c7">
+      <div class="card-title">What’s the most important thing we need to learn first?</div>
+      <ul class="card-content">
+        <li>Sinh viên có hiểu rõ thông báo lỗi quy chế (trùng kíp nào, thiếu môn tiên quyết nào, hết chỗ) để tự đổi lớp hợp lệ trong ≤ 5 phút không?</li>
+        <li>Khi tranh chấp chỗ cuối (lúc xem còn 1 chỗ nhưng lúc xác nhận đã hết), SV có phân biệt rõ trạng thái thất bại với các lớp đã đăng ký thành công không?</li>
+      </ul>
+      <div class="card-num">7</div>
+    </div>
+
+    <!-- 8. What's the least amount of work we need to do to learn the next most important thing? -->
+    <div class="card card-purple c8">
+      <div class="card-title">What’s the least amount of work we need to do to learn the next most important thing?</div>
+      <ul class="card-content">
+        <li>Xây dựng nguyên mẫu bấm thử (clickable prototype) cho 4 luồng Phân hệ Sinh viên, cài sẵn 4 kịch bản ngoại lệ (trùng lịch, thiếu tiên quyết, hết chỗ phút chót, đổi lớp lỗi).</li>
+        <li>Thử nghiệm với 20 sinh viên, đo tỷ lệ hoàn tất (≥ 90%), thời gian (≤ 5 phút), 0 lỗi quy chế và mức độ hiểu thông báo lỗi.</li>
+      </ul>
+      <div class="card-num">8</div>
+    </div>
+  </div>
+</body>
+</html>
