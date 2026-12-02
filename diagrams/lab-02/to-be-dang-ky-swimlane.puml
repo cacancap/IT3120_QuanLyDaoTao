@@ -1,0 +1,44 @@
+@startuml to-be-dang-ky-swimlane
+title Quy trình Tương lai (TO-BE): Tra cứu và Đăng ký Lớp học phần Trực tuyến (P02 – P03)
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+
+|#EBF5FB|Sinh viên|
+start
+:1. Truy cập cổng, tìm kiếm và lọc danh sách\nlớp học phần mở (P02);
+
+|#E8F8F5|Hệ thống Đăng ký Tín chỉ|
+:2. Hiển thị danh sách lớp mở kèm lịch học,\nphòng học, giảng viên và số chỗ còn trống hiện tại;
+
+|#EBF5FB|Sinh viên|
+:3. Xem thông tin, chọn mã lớp phù hợp\nvà xác nhận đăng ký (P03);
+
+|#E8F8F5|Hệ thống Đăng ký Tín chỉ|
+:4. Kiểm tra thời hạn mở đợt (QT01) và 4 điều kiện học vụ:\ntiên quyết (QT02), không trùng học phần (QT06),\ngiới hạn tín chỉ (QT03), không trùng lịch học (QT04);
+
+if (Đạt toàn bộ điều kiện quy chế?) then (Vi phạm)
+  #Pink:5a. Từ chối đăng ký và thông báo rõ lý do vi phạm\n(môn tiên quyết còn thiếu, kíp trùng hoặc vượt tín chỉ);
+  |#EBF5FB|Sinh viên|
+  :Xem lý do từ chối và chọn lớp khác phù hợp;
+  stop
+else (Hợp lệ)
+  |#E8F8F5|Hệ thống Đăng ký Tín chỉ|
+  :5. Kiểm tra và giữ chỗ sĩ số lớp học phần (QT05);
+  if (Lớp còn chỗ trống?) then (Hết chỗ)
+    #Pink:6a. Từ chối đăng ký và thông báo lớp đã đủ sĩ số tối đa;
+    |#EBF5FB|Sinh viên|
+    :Xem thông báo hết chỗ và chọn lớp thay thế;
+    stop
+  else (Còn chỗ)
+    |#E8F8F5|Hệ thống Đăng ký Tín chỉ|
+    #PaleGreen:6. Ghi nhận đăng ký và cập nhật giảm 1 chỗ trống của lớp;
+    #PaleGreen:7. Cập nhật kết quả đăng ký, tổng số tín chỉ\nvà Thời khóa biểu cá nhân;
+    |#EBF5FB|Sinh viên|
+    :8. Nhận xác nhận đăng ký thành công\nvà xem Thời khóa biểu cá nhân;
+    stop
+  endif
+endif
+@enduml
