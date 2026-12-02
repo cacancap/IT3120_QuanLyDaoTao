@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Script tự động render toàn bộ mã PlantUML (*.puml) trong thư mục diagrams/ thành ảnh PNG trong thư mục renders/.
 .DESCRIPTION
@@ -20,6 +20,7 @@ Write-Host "====================================================" -ForegroundCol
 if (Test-Path $PlantUmlJar) {
     Write-Host "[INFO] Tìm thấy file plantuml.jar tại: $PlantUmlJar" -ForegroundColor Green
     Write-Host "[INFO] Tiến hành render toàn bộ diagrams..." -ForegroundColor Yellow
+    if (!(Test-Path $RendersDir)) { New-Item -ItemType Directory -Force -Path $RendersDir | Out-Null }
     $resolvedDiagrams = (Resolve-Path $DiagramsDir).Path
     $resolvedRenders = (Resolve-Path $RendersDir).Path
     Get-ChildItem -Path $DiagramsDir -Recurse -Filter *.puml | ForEach-Object {

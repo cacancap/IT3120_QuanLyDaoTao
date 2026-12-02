@@ -25,12 +25,11 @@ Skill này cung cấp các tiêu chuẩn, khuôn mẫu và chỉ dẫn kỹ thu�
 2. **Ngôn ngữ:**
    * Tiêu đề biểu đồ (`title`), chú thích (`note`) và thông báo nghiệp vụ: **Tiếng Việt có dấu**.
    * Tên class, method, attribute: **Tiếng Anh** theo chuẩn `PascalCase` và `camelCase`.
-3. **Phân rã Thư mục Lưu trữ:**
-   * `diagrams/00-overall/`: Domain Model, Use Case tổng quan, Package diagram.
-   * `diagrams/01-cur/`: Sơ đồ thuộc phân hệ CUR (`UC-CUR-01`).
-   * `diagrams/02-sch/`: Sơ đồ thuộc phân hệ SCH (`UC-SCH-01`).
-   * `diagrams/03-reg/`: Sơ đồ thuộc phân hệ REG (`UC-REG-01`).
-   * `diagrams/04-grd/`: Sơ đồ thuộc phân hệ GRD (`UC-GRD-01`).
+3. **Phân rã Thư mục Lưu trữ (theo từng Lab):**
+   * `diagrams/lab-02/`: Use Case tổng quan, BPMN/Activity quy trình `AS-IS` và `TO-BE`.
+   * `diagrams/lab-03/`: Domain Model, Analysis Class Diagram, Object Diagram, Design Class Diagram.
+   * `diagrams/lab-04/`: Sequence Diagram, Communication Diagram, Activity Diagram (Swimlanes), State Machine Diagram.
+   * `diagrams/lab-05/`: Architecture Diagram (Layered / EA View), Component & Dependency Diagram, Package / Deployment Diagram.
 
 ---
 
@@ -38,7 +37,7 @@ Skill này cung cấp các tiêu chuẩn, khuôn mẫu và chỉ dẫn kỹ thu�
 
 ### Mẫu 1: Biểu đồ Trình tự Phân tích theo Mẫu BCE (BCE Sequence Diagram)
 * **Quy chuẩn:** Phải có Actor, Boundary (`boundary`), Control (`control`), Entity (`entity`) và Database (`database`).
-* **Gọi chéo liên module:** Bắt buộc dùng đúng 6 chữ ký hàm trong `docs/interfaces-matrix.md`.
+* **Tính nhất quán:** Tên lớp, phương thức và quy tắc kiểm tra (`QT01`–`QT07`) phải khớp với [Bối cảnh & Phạm vi](file:///d:/SourceCodes/Java_SourceCodes/IT3120_QuanLyDaoTao/docs/boi-canh-va-pham-vi.md) và thiết kế lớp tại `labs/lab-03/`.
 
 ```plantuml
 @startuml UC-REG-01-sequence
@@ -162,7 +161,7 @@ Sau khi tạo hoặc chỉnh sửa file `.puml`, Agent hoặc người dùng có
 ./scripts/render.ps1
 
 # Hoặc kiểm tra cú pháp nhanh qua công cụ dòng lệnh nếu máy có Java:
-java -jar ./scripts/plantuml.jar -syntax diagrams/00-overall/domain-model.puml
+java -jar ./scripts/plantuml.jar -syntax diagrams/lab-03/domain-model.puml
 ```
 
 Toàn bộ ảnh sẽ được đưa vào thư mục `renders/` với cấu trúc thư mục con tương ứng, sẵn sàng để chèn vào báo cáo.
