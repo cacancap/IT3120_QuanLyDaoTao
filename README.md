@@ -4,7 +4,7 @@ Kho lưu trữ hồ sơ phân tích, thiết kế, sơ đồ UML/PlantUML và t�
 
 ## Tài liệu nền tảng & Định hướng
 
-* **Nguồn chuẩn duy nhất (Bối cảnh, bộ số liệu giả định, phạm vi 2 tầng, `QT01`–`QT07`, mã truy vết):** [docs/boi-canh-va-pham-vi.md](docs/boi-canh-va-pham-vi.md)
+* **Nguồn chuẩn duy nhất (Bối cảnh, bộ số liệu giả định, phạm vi 2 tầng, `QT01`–`QT08`, mã truy vết):** [docs/boi-canh-va-pham-vi.md](docs/boi-canh-va-pham-vi.md)
 * **Quy tắc làm việc cho nhóm & agent:** [AGENTS.md](AGENTS.md)
 * **Khung tổng hợp Báo cáo Cuối kỳ (ánh xạ 5 Lab $\leftrightarrow$ Google Docs):** [report/report-outline.md](report/report-outline.md)
 * **Báo cáo nhóm trên Google Docs:** [báo cáo - Google Docs](https://docs.google.com/document/d/1ujy_xP0gYEthWZowK3cPXdjXhvWOyJdSzGeAK5ViKpM/edit?tab=t.eaq0qd5i4vu9)

@@ -58,7 +58,7 @@ Xây dựng cổng đăng ký tín chỉ trực tuyến đồng bộ thời gian
 
 ### 9. Expected Deliverables
 1. Hồ sơ Khám phá Vấn đề (`Lab 01`): `User Needs`, `Problem Statement & Canvas`, `Business Problem`, `Lean UX Canvas`, `MVP Experiment Plan`, `System Request`, `Problem Discovery Report`.
-2. Hồ sơ Nghiệp vụ, Yêu cầu & Chức năng (`Lab 02`): `AS-IS / Pain Points / TO-BE`, `BPMN`, `QT01–QT07`, `BR/FR/NFR`, `Use Case Model`, `Functional Decomposition`, `Traceability Matrix`.
+2. Hồ sơ Nghiệp vụ, Yêu cầu & Chức năng (`Lab 02`): `AS-IS / Pain Points / TO-BE`, `BPMN`, `QT01–QT08`, `BR/FR/NFR`, `Use Case Model`, `Functional Decomposition`, `Traceability Matrix`.
 3. Hồ sơ Phân tích & Thiết kế Cấu trúc (`Lab 03`): `Domain Model`, `Analysis Class & Object Diagram`, `Design Class Diagram (BCE)`, `CRC`, `Collaboration & Self-Review`.
 4. Hồ sơ Phân tích Hành vi (`Lab 04`): `Use Case Scenario`, `Sequence`, `Communication`, `Activity`, `State Machine` & `Method Design`.
 5. Hồ sơ Thiết kế Kiến trúc & Giao diện API (`Lab 05`) cùng Báo cáo tổng hợp cuối kỳ.
@@ -94,7 +94,7 @@ Việc chuyển đổi từ đào tạo niên chế (đăng ký cố định the
 
 ### 4. Research Methodology & Inputs *(Data Origins)*
 Để bảo đảm tính nhất quán và minh bạch phương pháp học thuật OOAD, tài liệu kết hợp ba nguồn đầu vào:
-1. **Quy trình nghiệp vụ tham chiếu học chế tín chỉ đại học:** Chuẩn hóa 7 quy tắc bất biến `QT01`–`QT07` (thời hạn cổng, tiên quyết, giới hạn tín chỉ, trùng lịch, sĩ số tối đa, trùng học phần, an toàn hủy/đổi lớp).
+1. **Quy trình nghiệp vụ tham chiếu học chế tín chỉ đại học:** Chuẩn hóa 8 quy tắc bất biến `QT01`–`QT08` (thời hạn cổng, tiên quyết, giới hạn tín chỉ, trùng lịch, sĩ số tối đa, trùng học phần, an toàn hủy/đổi lớp, khóa chỉ đọc sau khi chốt danh sách).
 2. **Bộ dữ liệu giả định minh họa phương pháp** *(đã khóa chuẩn tại [Bối cảnh & Phạm vi](../../docs/boi-canh-va-pham-vi.md))*: Số liệu quan sát đợt đăng ký phiếu giấy (10.000 phiếu, 20–30 phút/lượt, 15–20% lỗi, 3–5 ngày chốt), khảo sát giả định 50 sinh viên và mô hình tính công suất xử lý 10 cán bộ Phòng Đào tạo (18.600 phút công).
 3. **Kế hoạch kiểm chứng thực nghiệm (`Experiment Plan`):** Thử nghiệm nguyên mẫu tương tác với 20 sinh viên qua 4 kịch bản thực tế (trùng lịch, thiếu tiên quyết, hết slot cuối, đổi lớp an toàn) để đo thời gian hoàn tất, tỷ lệ thành công và mức độ hiểu lỗi trước khi bước vào thiết kế chi tiết.
 

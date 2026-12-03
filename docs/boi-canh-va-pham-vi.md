@@ -83,7 +83,7 @@ Quy trình đăng ký học phần hiện tại diễn ra qua **6 bước thủ 
 
 ---
 
-## 4. Bảy Quy tắc Nghiệp vụ Cốt lõi (`QT01`–`QT07`)
+## 4. Tám Quy tắc Nghiệp vụ Cốt lõi (`QT01`–`QT08`)
 
 Các quy tắc sau được neo từ Lab 02 sang toàn bộ các mô hình thiết kế, hành vi và kiến trúc ở Lab 03–Lab 05:
 
@@ -96,6 +96,7 @@ Các quy tắc sau được neo từ Lab 02 sang toàn bộ các mô hình thi�
 | `QT05` | Giới hạn sĩ số lớp | Sĩ số đã đăng ký của lớp học phần không được vượt quá sĩ số tối đa (`maxSlots`); thao tác kiểm tra và giữ chỗ phải thực hiện nguyên tử (atomic) để chống tranh chấp chỗ cuối. |
 | `QT06` | Không trùng học phần | Trong cùng một học kỳ, sinh viên không được đăng ký đồng thời hai lớp học phần khác nhau của cùng một mã học phần. |
 | `QT07` | Giải phóng chỗ & an toàn đổi lớp | Khi hủy đăng ký lớp thành công, hệ thống giải phóng ngay 1 chỗ trống về sĩ số khả dụng. Khi thực hiện đổi lớp (từ lớp A sang lớp B cùng học phần), nếu lớp B vi phạm điều kiện hoặc hết chỗ thì phải giữ nguyên đăng ký lớp A (rollback toàn vẹn). |
+| `QT08` | Cố định kết quả sau chốt đợt | Sau khi `Cán bộ Phòng Đào tạo` hoàn tất rà soát, xử lý các lớp không đủ sĩ số tối thiểu và xác nhận chốt danh sách chính thức, toàn bộ kết quả đăng ký của đợt được khóa ở chế độ chỉ đọc để cố định danh sách bàn giao cho `Giảng viên`. |
 
 ---
 
@@ -107,7 +108,7 @@ Các quy tắc sau được neo từ Lab 02 sang toàn bộ các mô hình thi�
 | Nhóm vấn đề (Affinity Groups) | `G1`–`G4` | Nhóm các `UN` thành 4 cụm vấn đề chính ở Lab 01 |
 | Quy trình nghiệp vụ (Business Process) | `P01`–`P06` | 6 quy trình nghiệp vụ mức tổ chức |
 | Điểm nghẽn hiện trạng (Pain Points) | `PP01`–`PP05` | Gắn trực tiếp vào từng bước trong quy trình AS-IS ở Lab 02 |
-| Quy tắc nghiệp vụ (Business Rules) | `QT01`–`QT07` | 7 quy tắc bất biến kiểm soát đăng ký tín chỉ |
+| Quy tắc nghiệp vụ (Business Rules) | `QT01`–`QT08` | 8 quy tắc bất biến kiểm soát đăng ký tín chỉ |
 | Yêu cầu nghiệp vụ (Business Req.) | `BR01`–`BR05` | Kết quả tổ chức cần đạt, gắn chỉ tiêu KPI ở mục 2.2 |
 | Yêu cầu chức năng (Functional Req.) | `FR01`–`FR10` | Hành vi hệ thống phải đáp ứng (gắn mức ưu tiên MoSCoW) |
 | Yêu cầu phi chức năng (NFR) | `NFR01`–`NFR06` | Hiệu năng, toàn vẹn đồng thời, khả dụng, dễ sử dụng, bảo mật, bảo trì |

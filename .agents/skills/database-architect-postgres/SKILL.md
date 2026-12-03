@@ -108,7 +108,7 @@ WHERE id = 'SEC_12345'
 ## 5. Kiểm soát Tính Đồng bộ
 
 Khi cập nhật thực thể hoặc ràng buộc dữ liệu, Agent kiểm tra và đồng bộ tại 4 điểm:
-1. Quy ước chuẩn: `docs/boi-canh-va-pham-vi.md` (`QT01`–`QT07`).
+1. Quy ước chuẩn: `docs/boi-canh-va-pham-vi.md` (`QT01`–`QT08`).
 2. Sơ đồ lớp & miền: `diagrams/lab-03/`.
 3. Đặc tả cấu trúc & thiết kế lớp: `labs/lab-03/`.
 4. Quyết định kiến trúc giao dịch đồng thời: `labs/lab-05/`.

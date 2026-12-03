@@ -45,6 +45,6 @@ labs/, report/, diagrams/  ──(Biên soạn & Review)──>  Tài liệu Bá
 
 Khi chuyển tải nội dung lên Google Docs:
 * **Tiêu đề phân cấp:** Tuân thủ đúng phân cấp Heading 1 (Chương), Heading 2 (Mục lớn), Heading 3 (Tiểu mục) như quy định trong `report/report-outline.md`.
-* **Bảng biểu:** Có số thứ tự và tiêu đề đặt **phía trên** bảng (VD: *Bảng 2.1: Danh mục 7 quy tắc nghiệp vụ*).
+* **Bảng biểu:** Có số thứ tự và tiêu đề đặt **phía trên** bảng (VD: *Bảng 2.1: Danh mục 8 quy tắc nghiệp vụ*).
 * **Hình vẽ/Biểu đồ:** Có số thứ tự và tiêu đề đặt **phía dưới** hình (VD: *Hình 4.2: Biểu đồ trình tự UC02 Đăng ký lớp học phần*).
 * **Công thức & chỉ số:** Giữ nhất quán bộ số liệu giả định và đơn vị tính xuyên suốt Chương 1 đến Chương 5.

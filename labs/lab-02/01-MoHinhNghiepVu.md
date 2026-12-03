@@ -113,10 +113,11 @@ Quy trình bắt đầu khi `Cán bộ Phòng Đào tạo` mở đợt đăng k�
 | Lớp vừa hết chỗ đúng lúc xác nhận (`QT05`) | Không ghi nhận đăng ký, giữ nguyên sĩ số và báo lớp đã đủ chỗ. | Bảo đảm **0% vượt sĩ số tối đa**; chọn lớp khác còn chỗ. |
 | Đăng ký thêm lớp khác cùng mã học phần (`QT06`) | Từ chối trùng học phần và gợi ý dùng chức năng Đổi lớp. | Tránh trùng học phần trong Thời khóa biểu. |
 | Đổi lớp nhưng lớp mới hết chỗ hoặc sai quy chế (`QT07`) | Hủy chuyển lớp, thông báo lý do không thể đổi và giữ nguyên lớp cũ. | Sinh viên không bị mất chỗ ở lớp cũ. |
+| Lớp không đủ sĩ số tối thiểu cuối đợt hoặc yêu cầu sửa sau khi đã chốt đợt (`QT08`) | Cán bộ Phòng Đào tạo hủy lớp thiếu sĩ số trước khi chốt; sau khi chốt chính thức, hệ thống khóa toàn bộ kết quả ở chế độ chỉ đọc. | Không mở lớp thiếu sĩ số; danh sách giao Giảng viên được cố định hoàn toàn. |
 
 ---
 
-## 6. Quy tắc nghiệp vụ (`QT01`–`QT07`)
+## 6. Quy tắc nghiệp vụ (`QT01`–`QT08`)
 
 | Mã | Quy tắc | Liên quan |
 | :---: | :--- | :---: |
@@ -127,3 +128,4 @@ Quy trình bắt đầu khi `Cán bộ Phòng Đào tạo` mở đợt đăng k�
 | **`QT05`** | Số sinh viên đăng ký thành công không được vượt quá sĩ số tối đa; giữ chỗ phải nhất quán khi tranh chấp chỗ cuối. | `P03`, `P04`, `P06` |
 | **`QT06`** | Không được đăng ký đồng thời hai lớp khác nhau của cùng một mã học phần trong cùng học kỳ. | `P03` |
 | **`QT07`** | Hủy lớp thành công phải giải phóng ngay 1 chỗ trống; khi đổi lớp, nếu lớp mới vi phạm quy chế hoặc hết chỗ thì giữ nguyên lớp cũ. | `P04` |
+| **`QT08`** | Sau khi Cán bộ Phòng Đào tạo xử lý lớp thiếu sĩ số và xác nhận chốt danh sách chính thức, toàn bộ kết quả đăng ký của đợt bị khóa chỉ đọc. | `P05`, `P06` |

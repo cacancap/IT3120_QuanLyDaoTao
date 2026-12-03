@@ -37,7 +37,7 @@ Skill này cung cấp các tiêu chuẩn, khuôn mẫu và chỉ dẫn kỹ thu�
 
 ### Mẫu 1: Biểu đồ Trình tự Phân tích theo Mẫu BCE (BCE Sequence Diagram)
 * **Quy chuẩn:** Phải có Actor, Boundary (`boundary`), Control (`control`), Entity/Repository (`entity`/`database`).
-* **Tính nhất quán:** Tên lớp, phương thức và quy tắc kiểm tra (`QT01`–`QT07`) phải khớp với [Bối cảnh & Phạm vi](docs/boi-canh-va-pham-vi.md) và thiết kế lớp tại `labs/lab-03/`.
+* **Tính nhất quán:** Tên lớp, phương thức và quy tắc kiểm tra (`QT01`–`QT08`) phải khớp với [Bối cảnh & Phạm vi](docs/boi-canh-va-pham-vi.md) và thiết kế lớp tại `labs/lab-03/`.
 
 ```plantuml
 @startuml uc02-dang-ky-lop-sequence

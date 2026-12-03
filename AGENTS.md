@@ -3,7 +3,7 @@
 ## 1. Phạm vi đề tài và nguồn tham chiếu
 
 * **Đề tài:** Phân tích và Thiết kế **Hệ thống Đăng ký Tín chỉ Trực tuyến** (*Online Credit Registration System*) cho một trường đại học đào tạo theo học chế tín chỉ.
-* **Nguồn chuẩn duy nhất (Single Source of Truth):** Luôn bám sát [Bối cảnh, Phạm vi và Quy ước Chuẩn](docs/boi-canh-va-pham-vi.md) về bối cảnh, bộ số liệu giả định, phạm vi 2 tầng, 7 quy tắc nghiệp vụ `QT01`–`QT07` và quy ước mã truy vết.
+* **Nguồn chuẩn duy nhất (Single Source of Truth):** Luôn bám sát [Bối cảnh, Phạm vi và Quy ước Chuẩn](docs/boi-canh-va-pham-vi.md) về bối cảnh, bộ số liệu giả định, phạm vi 2 tầng, 8 quy tắc nghiệp vụ `QT01`–`QT08` và quy ước mã truy vết.
 * **Phạm vi 2 tầng:**
   * *Mức tổng quan toàn hệ thống:* 3 tác nhân chuẩn (`Sinh viên`, `Cán bộ Phòng Đào tạo`, `Giảng viên`) và 6 quy trình (`P01`–`P06`) từ mở đợt đến chốt danh sách lớp.
   * *Mức thiết kế & đặc tả chi tiết trọng tâm:* **Phân hệ Sinh viên** với 4 Use Case lõi (*Tra cứu lớp học phần mở*, *Đăng ký lớp học phần*, *Hủy/Đổi lớp học phần*, *Xem kết quả & Thời khóa biểu cá nhân*).
@@ -34,7 +34,7 @@ Nhóm gồm sinh viên đang học Phân tích và Thiết kế Hướng đối 
 
 ### Lab 02 — Nghiệp vụ, Yêu cầu và Chức năng (`labs/lab-02/`)
 * `Stakeholder & Actor List` (phân loại Primary / Secondary / External) và `JTBD`.
-* Mô hình `AS-IS`, bảng `Pain Points` (`PP01`–`PP05`), mô hình `TO-BE` (có sơ đồ quy trình / BPMN Swimlane + phân tích GAP), bảng luồng ngoại lệ và 7 quy tắc nghiệp vụ `QT01`–`QT07`.
+* Mô hình `AS-IS`, bảng `Pain Points` (`PP01`–`PP05`), mô hình `TO-BE` (có sơ đồ quy trình / BPMN Swimlane + phân tích GAP), bảng luồng ngoại lệ và 8 quy tắc nghiệp vụ `QT01`–`QT08`.
 * Danh mục `Business Requirements` (`BR01`–`BR05`), `Functional Requirements` (`FR01`–`FR10`, ưu tiên MoSCoW), `Non-functional Requirements` (`NFR01`–`NFR06`, có tiêu chí kiểm chứng) và mô tả phạm vi/ranh giới hệ thống.
 * `Business Use Case` (`BUC01`–`BUC06`), `System Use Case List` (`UC01`–`UC10`), sơ đồ `Use Case Diagram (UML)` (có `<<include>>`/`<<extend>>`) và **đặc tả chi tiết 4 UC cốt lõi Phân hệ Sinh viên**.
 * Cây phân rã chức năng (`Functional Decomposition` tối thiểu **10 System Functions**, đề xuất `F01`–`F14`), `System Function List` và **Ma trận truy vết toàn diện** `BR -> FR/NFR -> UC -> Functions`.

@@ -7,7 +7,7 @@
 
 ## Đầu vào kế thừa
 
-* `BR01`–`BR05`, `QT01`–`QT07`, `System Functions F01`–`F14`, và đặc tả 4 Use Case cốt lõi Phân hệ Sinh viên từ Lab 02 (luồng trọng tâm thiết kế chi tiết: **Đăng ký lớp học phần**).
+* `BR01`–`BR05`, `QT01`–`QT08`, `System Functions F01`–`F14`, và đặc tả 4 Use Case cốt lõi Phân hệ Sinh viên từ Lab 02 (luồng trọng tâm thiết kế chi tiết: **Đăng ký lớp học phần**).
 
 ## Checklist đầu ra bắt buộc (theo `Lab03_OOAD.md`)
 
