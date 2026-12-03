@@ -1,0 +1,44 @@
+@startuml use-case-tong-quan
+title Sơ đồ Use Case Tổng quan — Hệ thống Đăng ký Tín chỉ Trực tuyến
+left to right direction
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+
+actor "Sinh viên" as SinhVien
+actor "Cán bộ Phòng Đào tạo" as CanBoPDT
+actor "Giảng viên" as GiangVien
+
+rectangle "Hệ thống Đăng ký Tín chỉ Trực tuyến" {
+    usecase "UC01 — Tra cứu lớp học phần mở" as UC01
+    usecase "UC02 — Đăng ký lớp học phần" as UC02
+    usecase "UC03 — Kiểm tra điều kiện đăng ký" as UC03
+    usecase "UC04 — Hủy / Đổi lớp đã đăng ký" as UC04
+    usecase "UC05 — Xem kết quả & Thời khóa biểu" as UC05
+
+    usecase "UC06 — Cấu hình đợt đăng ký" as UC06
+    usecase "UC07 — Quản lý danh mục lớp học phần mở" as UC07
+    usecase "UC08 — Theo dõi tình hình sĩ số đăng ký" as UC08
+    usecase "UC09 — Chốt danh sách & hủy lớp thiếu sĩ số" as UC09
+
+    usecase "UC10 — Xem lịch giảng dạy & danh sách lớp chính thức" as UC10
+}
+
+SinhVien -- UC01
+SinhVien -- UC02
+SinhVien -- UC04
+SinhVien -- UC05
+
+UC06 -- CanBoPDT
+UC07 -- CanBoPDT
+UC08 -- CanBoPDT
+UC09 -- CanBoPDT
+
+UC10 -- GiangVien
+
+UC02 ..> UC03 : <<include>>
+UC04 ..> UC03 : <<include>>
+UC04 ..> UC05 : <<extend>>
+@enduml

@@ -110,8 +110,8 @@ Các quy tắc sau được neo từ Lab 02 sang toàn bộ các mô hình thi�
 | Điểm nghẽn hiện trạng (Pain Points) | `PP01`–`PP05` | Gắn trực tiếp vào từng bước trong quy trình AS-IS ở Lab 02 |
 | Quy tắc nghiệp vụ (Business Rules) | `QT01`–`QT08` | 8 quy tắc bất biến kiểm soát đăng ký tín chỉ |
 | Yêu cầu nghiệp vụ (Business Req.) | `BR01`–`BR05` | Kết quả tổ chức cần đạt, gắn chỉ tiêu KPI ở mục 2.2 |
-| Yêu cầu chức năng (Functional Req.) | `FR01`–`FR10` | Hành vi hệ thống phải đáp ứng (gắn mức ưu tiên MoSCoW) |
-| Yêu cầu phi chức năng (NFR) | `NFR01`–`NFR06` | Hiệu năng, toàn vẹn đồng thời, khả dụng, dễ sử dụng, bảo mật, bảo trì |
+| Yêu cầu chức năng (Functional Req.) | `FR01`–`FR12` | Hành vi hệ thống phải đáp ứng (gắn mức ưu tiên MoSCoW) |
+| Yêu cầu phi chức năng (NFR) | `NFR01`–`NFR07` | Hiệu năng, toàn vẹn đồng thời, khả dụng, dễ sử dụng, bảo mật, bảo trì, sao lưu & truy vết |
 | Business Use Case | `BUC01`–`BUC06` | Ánh xạ từ `P01`–`P06` |
 | System Use Case | `UC01`–`UC10` | Tổng quan toàn hệ thống; trọng tâm đặc tả sâu 4 UC Phân hệ Sinh viên |
 | Chức năng hệ thống (System Functions) | `F01`–`F14` | Cây phân rã chức năng cấp lá ($\ge 10$ chức năng) ở Lab 02 |
