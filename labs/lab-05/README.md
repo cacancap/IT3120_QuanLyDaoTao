@@ -7,14 +7,14 @@
 
 ## Đầu vào kế thừa
 
-* `System Function List F01`–`F14` và `NFR01`–`NFR06` từ Lab 02.
+* `System Function List F01`–`F14` và `NFR01`–`NFR07` từ Lab 02.
 * `Domain Model` & `Design Classes` từ Lab 03.
 * Các mô hình hành vi và `Method Design` từ Lab 04.
 
 ## Checklist 07 sản phẩm bắt buộc (theo `Lab05_Architecture_Design.md`) & Phần mở rộng Báo cáo
 
 ### Phần 1 — Bộ 07 sản phẩm cốt lõi theo `Lab05_Architecture_Design.md`
-- [ ] **1. `Quality Attribute–Architecture Implication Matrix`** (chọn $\ge 3$ thuộc tính chất lượng từ `NFR01`–`NFR06`: *Performance, Reliability/Data Integrity, Security, Maintainability, Scalability*).
+- [ ] **1. `Quality Attribute–Architecture Implication Matrix`** (chọn $\ge 3$ thuộc tính chất lượng từ `NFR01`–`NFR07`: *Performance, Reliability/Data Integrity, Security, Maintainability, Scalability*).
 - [ ] **2. `Architecture Diagram`** (`diagrams/lab-05/`): mô hình Layered Architecture (Presentation / Application-Business / Data Access / Data Store) và góc nhìn Enterprise Architecture (EA View 3 tầng).
 - [ ] **3. `Layer / Component Responsibility Matrix`**.
 - [ ] **4. `Dependency Diagram`** (hoặc thể hiện rõ trên Architecture Diagram) kèm giải thích các phụ thuộc chính.

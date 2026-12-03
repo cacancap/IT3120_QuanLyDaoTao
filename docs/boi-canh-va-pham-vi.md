@@ -68,11 +68,12 @@ Quy trình đăng ký học phần hiện tại diễn ra qua **6 bước thủ 
   * `P06`: Theo dõi sĩ số và chốt danh sách lớp chính thức (`Cán bộ Phòng Đào tạo` / `Giảng viên` nhận danh sách)
 
 ### 3.2. Tầng trọng tâm thiết kế chi tiết (Dùng cho đặc tả UC, Lab 03 Phần B, Lab 04, API Lab 05)
-* **Trọng tâm:** **Phân hệ Sinh viên** với **4 Use Case cốt lõi**:
-  1. Tra cứu danh sách lớp học phần mở và số chỗ còn trống theo thời gian thực.
-  2. Đăng ký lớp học phần *(kiểm tra tự động và đồng bộ thời gian thực các quy tắc `QT01`–`QT06`)*.
-  3. Hủy hoặc đổi lớp học phần trong thời gian mở cổng *(`QT01`, `QT07`)*.
-  4. Xem kết quả đăng ký và Thời khóa biểu cá nhân theo tuần.
+* **Đặc tả chi tiết 4 Use Case đại diện tại Lab 02 (`UC02`, `UC04`, `UC07`, `UC09`):**
+  1. `UC02` — Đăng ký lớp học phần *(Phân hệ Sinh viên; kiểm tra tự động và đồng bộ thời gian thực các quy tắc `QT01`–`QT06`)*.
+  2. `UC04` — Hủy / Đổi lớp đã đăng ký *(Phân hệ Sinh viên; trong thời gian mở cổng `QT01`, `QT07`)*.
+  3. `UC07` — Quản lý danh mục lớp học phần mở *(Phân hệ Cán bộ Phòng Đào tạo; cấu hình lớp mở, chỉ tiêu `minSlots`/`maxSlots`)*.
+  4. `UC09` — Chốt danh sách & hủy lớp thiếu sĩ số *(Phân hệ Cán bộ Phòng Đào tạo; khóa chỉ đọc theo `QT08`)*.
+* **Trọng tâm thiết kế hướng đối tượng & API (Lab 03 Phần B, Lab 04, API Lab 05):** Giữ trọng tâm ở **Phân hệ Sinh viên** với luồng cốt lõi **Đăng ký lớp học phần (`UC02`)** và 4 UC lõi Phân hệ Sinh viên (*Tra cứu lớp mở `UC01`*, *Đăng ký lớp học phần `UC02`*, *Hủy/Đổi lớp `UC04`*, *Xem kết quả & Thời khóa biểu `UC05`*).
 
 ### 3.3. Ngoài phạm vi (Out-of-Scope)
 * Quản lý chương trình đào tạo và xây dựng cây học phần.
@@ -112,8 +113,7 @@ Các quy tắc sau được neo từ Lab 02 sang toàn bộ các mô hình thi�
 | Yêu cầu nghiệp vụ (Business Req.) | `BR01`–`BR05` | Kết quả tổ chức cần đạt, gắn chỉ tiêu KPI ở mục 2.2 |
 | Yêu cầu chức năng (Functional Req.) | `FR01`–`FR12` | Hành vi hệ thống phải đáp ứng (gắn mức ưu tiên MoSCoW) |
 | Yêu cầu phi chức năng (NFR) | `NFR01`–`NFR07` | Hiệu năng, toàn vẹn đồng thời, khả dụng, dễ sử dụng, bảo mật, bảo trì, sao lưu & truy vết |
-| Business Use Case | `BUC01`–`BUC06` | Ánh xạ từ `P01`–`P06` |
-| System Use Case | `UC01`–`UC10` | Tổng quan toàn hệ thống; trọng tâm đặc tả sâu 4 UC Phân hệ Sinh viên |
+| System Use Case | `UC01`–`UC10` | Tổng quan toàn hệ thống; đặc tả chi tiết 4 UC đại diện (`UC02`, `UC04`, `UC07`, `UC09`) |
 | Chức năng hệ thống (System Functions) | `F01`–`F14` | Cây phân rã chức năng cấp lá ($\ge 10$ chức năng) ở Lab 02 |
 
 ---

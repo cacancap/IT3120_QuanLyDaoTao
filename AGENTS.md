@@ -6,7 +6,7 @@
 * **Nguồn chuẩn duy nhất (Single Source of Truth):** Luôn bám sát [Bối cảnh, Phạm vi và Quy ước Chuẩn](docs/boi-canh-va-pham-vi.md) về bối cảnh, bộ số liệu giả định, phạm vi 2 tầng, 8 quy tắc nghiệp vụ `QT01`–`QT08` và quy ước mã truy vết.
 * **Phạm vi 2 tầng:**
   * *Mức tổng quan toàn hệ thống:* 3 tác nhân chuẩn (`Sinh viên`, `Cán bộ Phòng Đào tạo`, `Giảng viên`) và 6 quy trình (`P01`–`P06`) từ mở đợt đến chốt danh sách lớp.
-  * *Mức thiết kế & đặc tả chi tiết trọng tâm:* **Phân hệ Sinh viên** với 4 Use Case lõi (*Tra cứu lớp học phần mở*, *Đăng ký lớp học phần*, *Hủy/Đổi lớp học phần*, *Xem kết quả & Thời khóa biểu cá nhân*).
+  * *Mức thiết kế & đặc tả chi tiết trọng tâm:* Đặc tả chi tiết 4 Use Case đại diện tại Lab 02 (`UC02`, `UC04`, `UC07`, `UC09`); thiết kế hướng đối tượng, hành vi và REST API (Lab 03–05) giữ trọng tâm ở **Phân hệ Sinh viên** (*Tra cứu lớp mở*, *Đăng ký lớp học phần*, *Hủy/Đổi lớp học phần*, *Xem kết quả & Thời khóa biểu cá nhân*).
 * **Đề bài từng Lab & khung báo cáo:** Đối chiếu đầy đủ với 5 đề bài tại `docs/specs/` ([Lab 01](docs/specs/Lab01_OOAD.md) · [Lab 02](docs/specs/Lab02_OOAD.md) · [Lab 03](docs/specs/Lab03_OOAD.md) · [Lab 04](docs/specs/Lab04_Behaviour_Analysis.md) · [Lab 05](docs/specs/Lab05_Architecture_Design.md)) và [Khung Báo cáo Cuối kỳ](report/report-outline.md).
 
 ## 2. Nguyên tắc giả định nhất quán
@@ -35,8 +35,8 @@ Nhóm gồm sinh viên đang học Phân tích và Thiết kế Hướng đối 
 ### Lab 02 — Nghiệp vụ, Yêu cầu và Chức năng (`labs/lab-02/`)
 * `Stakeholder & Actor List` (phân loại Primary / Secondary / External) và `JTBD`.
 * Mô hình `AS-IS`, bảng `Pain Points` (`PP01`–`PP05`), mô hình `TO-BE` (có sơ đồ quy trình / BPMN Swimlane + phân tích GAP), bảng luồng ngoại lệ và 8 quy tắc nghiệp vụ `QT01`–`QT08`.
-* Danh mục `Business Requirements` (`BR01`–`BR05`), `Functional Requirements` (`FR01`–`FR10`, ưu tiên MoSCoW), `Non-functional Requirements` (`NFR01`–`NFR06`, có tiêu chí kiểm chứng) và mô tả phạm vi/ranh giới hệ thống.
-* `Business Use Case` (`BUC01`–`BUC06`), `System Use Case List` (`UC01`–`UC10`), sơ đồ `Use Case Diagram (UML)` (có `<<include>>`/`<<extend>>`) và **đặc tả chi tiết 4 UC cốt lõi Phân hệ Sinh viên**.
+* Danh mục `Business Requirements` (`BR01`–`BR05`), `Functional Requirements` (`FR01`–`FR12`, ưu tiên MoSCoW), `Non-functional Requirements` (`NFR01`–`NFR07`, có tiêu chí kiểm chứng) và mô tả phạm vi/ranh giới hệ thống.
+* `System Use Case List` (`UC01`–`UC10`), sơ đồ `Use Case Diagram (UML)` (có `<<include>>`/`<<extend>>`) và **đặc tả chi tiết 4 UC đại diện (`UC02`, `UC04`, `UC07`, `UC09`)**.
 * Cây phân rã chức năng (`Functional Decomposition` tối thiểu **10 System Functions**, đề xuất `F01`–`F14`), `System Function List` và **Ma trận truy vết toàn diện** `BR -> FR/NFR -> UC -> Functions`.
 
 ### Lab 03 — Phân tích miền và Thiết kế lớp (`labs/lab-03/`)

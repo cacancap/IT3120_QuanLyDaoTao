@@ -39,6 +39,5 @@ UC09 -- CanBoPDT
 UC10 -- GiangVien
 
 UC02 ..> UC03 : <<include>>
-UC04 ..> UC03 : <<include>>
 UC04 ..> UC05 : <<extend>>
 @enduml

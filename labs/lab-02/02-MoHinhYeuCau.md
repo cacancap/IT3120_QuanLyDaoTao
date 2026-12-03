@@ -20,10 +20,10 @@
 
 | Mã | Yêu cầu nghiệp vụ | Chỉ tiêu đánh giá (KPI) | Pain Point & UN gốc | Process |
 | :---: | :--- | :--- | :--- | :---: |
-| **`BR01`** | Chuyển đổi quy trình đăng ký và điều chỉnh học phần sang trực tuyến, loại bỏ khâu nộp phiếu giấy và nhập tay Excel. | $\ge 90\%$ sinh viên tự hoàn tất đăng ký trực tuyến trong hạn; thời gian hoàn tất trung bình **$\le 5$ phút/lượt** (giảm từ 20–30 phút). | `PP01`, `PP03` · `UN01`, `UN02` | `P02`, `P03`, `P04` |
-| **`BR02`** | Tự động hóa kiểm tra quy chế đào tạo (`QT01`–`QT06`) và kiểm soát sĩ số nguyên tử ngay tại thời điểm đăng ký/điều chỉnh. | **100%** yêu cầu được kiểm tra tự động trước khi lưu; tỷ lệ lỗi quy chế giảm từ 15–20% xuống **$< 1\%$**; **0%** vượt sĩ số tối đa. | `PP02` · `UN03`, `UN06`, `UN08` | `P03`, `P04` |
+| **`BR01`** | Chuyển đổi toàn diện quy trình đăng ký và hủy/đổi học phần sang trực tuyến, loại bỏ khâu nộp phiếu giấy và nhập tay Excel. | $\ge 90\%$ sinh viên tự hoàn tất đăng ký và điều chỉnh trực tuyến trong hạn; thời gian hoàn tất trung bình **$\le 5$ phút/lượt** (giảm từ 20–30 phút). | `PP01`, `PP03`, `PP05` · `UN01`, `UN02`, `UN04` | `P02`, `P03`, `P04` |
+| **`BR02`** | Tự động hóa kiểm tra quy chế đào tạo (`QT01`–`QT07`), kiểm soát sĩ số nguyên tử và bảo toàn lớp cũ khi hủy/đổi lớp. | **100%** yêu cầu đăng ký/đổi lớp được kiểm tra tự động trước khi lưu; tỷ lệ lỗi quy chế giảm từ 15–20% xuống **$< 1\%$**; **0%** vượt sĩ số tối đa; đổi lớp lỗi luôn giữ nguyên lớp cũ. | `PP02`, `PP05` · `UN03`, `UN04`, `UN06`, `UN08` | `P03`, `P04` |
 | **`BR03`** | Minh bạch hóa danh mục lớp mở, số chỗ còn trống và Thời khóa biểu cá nhân theo thời gian thực. | Phản hồi tra cứu lớp mở **$\le 2$ giây**; sĩ số trống và Thời khóa biểu cập nhật tức thời ngay sau mỗi thao tác thành công. | `PP01`, `PP04` · `UN01`, `UN05`, `UN07` | `P02`, `P05` |
-| **`BR04`** | Tập trung hóa cấu hình đợt/lớp mở cho Phòng Đào tạo và cho phép Sinh viên tự hủy/đổi lớp an toàn trong hạn (`QT07`). | Mọi thay đổi lớp mở/sĩ số có hiệu lực tức thời; đổi lớp lỗi luôn giữ nguyên lớp cũ (không phát sinh phiếu điều chỉnh giấy). | `PP05` · `UN04`, `UN06`, `UN07` | `P01`, `P04` |
+| **`BR04`** | Tập trung hóa việc cấu hình đợt đăng ký, quy tắc học vụ và danh mục lớp học phần mở cho Cán bộ Phòng Đào tạo. | Mọi thiết lập khung giờ đợt, chỉ tiêu lớp mở và cập nhật sĩ số tối đa có hiệu lực tức thời, đồng bộ ngay lên cổng đăng ký. | `PP03`, `PP05` · `UN06`, `UN07` | `P01` |
 | **`BR05`** | Hỗ trợ theo dõi sĩ số, xử lý lớp thiếu sĩ số tối thiểu, chốt kết quả chỉ đọc (`QT08`) và bàn giao danh sách chính thức. | Rút thời gian chốt danh sách lớp từ 3–5 ngày xuống **$< 1$ ngày**; Giảng viên nhận lịch dạy và danh sách chính xác ngay sau chốt đợt. | `PP03`, `PP04` · `UN08`, `UN09`, `UN10` | `P06` |
 
 ---
@@ -52,9 +52,9 @@
 | BR | FR liên quan | Giải thích liên kết |
 | :---: | :--- | :--- |
 | **`BR01`** | `FR01`, `FR03`, `FR06` | Toàn bộ luồng sinh viên tự tra cứu, đăng ký mới và hủy/đổi lớp trực tuyến thay thế phiếu giấy và nhập liệu thủ công. |
-| **`BR02`** | `FR03`, `FR04`, `FR05`, `FR06` | Hệ thống tự động kiểm tra đầy đủ `QT01`–`QT07` và giữ chỗ nguyên tử trước khi lưu hoặc chuyển đổi bản ghi đăng ký. |
+| **`BR02`** | `FR03`, `FR04`, `FR05`, `FR06` | Hệ thống tự động kiểm tra đầy đủ `QT01`–`QT07`, giữ chỗ nguyên tử và bảo toàn lớp cũ khi đổi lớp không thành công. |
 | **`BR03`** | `FR01`, `FR02`, `FR07` | Hiển thị tức thời danh mục lớp mở, chỗ trống thực tế, kết quả đăng ký và lưới Thời khóa biểu tuần. |
-| **`BR04`** | `FR06`, `FR08`, `FR09` | Cán bộ Phòng Đào tạo cấu hình tập trung đợt/lớp mở đồng bộ ngay; Sinh viên tự hủy/đổi lớp an toàn trong hạn. |
+| **`BR04`** | `FR08`, `FR09` | Cán bộ Phòng Đào tạo cấu hình tập trung đợt đăng ký, quy tắc học vụ và quản lý danh mục lớp học phần mở đồng bộ tức thời. |
 | **`BR05`** | `FR10`, `FR11`, `FR12` | Hỗ trợ theo dõi sĩ số, hủy lớp thiếu sĩ số, khóa chốt danh sách chỉ đọc trong $< 1$ ngày và cung cấp danh sách chính thức cho Giảng viên. |
 
 ### 3.3. Yêu cầu Phi chức năng (`NFR01`–`NFR07`)
@@ -71,9 +71,7 @@
 
 ---
 
-## 4. Stakeholders, Actors & Business Use Cases (`BUC01`–`BUC06`)
-
-### 4.1. Phân loại Stakeholders & Actors
+## 4. Stakeholders & Actors
 
 | Bên liên quan | Phân loại | Actor hệ thống | Vai trò và trách nhiệm |
 | :--- | :--- | :--- | :--- |
@@ -82,19 +80,6 @@
 | **Giảng viên** | Primary | `Giảng viên` | Tra cứu lịch giảng dạy và xem/tải danh sách sinh viên chính thức của các lớp được phân công sau khi chốt đợt. |
 | **Ban Giám hiệu / Khoa chuyên môn** | Secondary | *(Không tương tác trực tiếp)* | Phê duyệt kế hoạch mở đợt, điều phối mở thêm lớp/hủy lớp đặc thù và giám sát chất lượng vận hành. |
 | **Hệ thống Hồ sơ & Kết quả học tập ngoài** | External | *(Không tích hợp trực tiếp ở phiên bản này)* | Dữ liệu tài khoản và bảng điểm tiên quyết được đồng bộ sẵn vào CSDL nội bộ trước khi mở đợt. |
-
-### 4.2. Danh sách Business Use Cases (`BUC01`–`BUC06`) & Quan hệ
-
-| Mã | Business Use Case | Tác nhân | Mục tiêu / Kết quả | Process |
-| :---: | :--- | :--- | :--- | :---: |
-| **`BUC01`** | Chuẩn bị dữ liệu đợt đăng ký | Cán bộ Phòng Đào tạo | Khung thời gian đợt, hạn mức tín chỉ và ~500 lớp mở sẵn sàng phục vụ đăng ký. | `P01` |
-| **`BUC02`** | Tra cứu lớp học phần mở | Sinh viên | Sinh viên nắm được lịch học và số chỗ trống thực tế để chọn lớp phù hợp. | `P02` |
-| **`BUC03`** | Đăng ký học phần hợp lệ | Sinh viên | Lớp học phần hợp lệ quy chế (`QT01`–`QT06`) được ghi nhận vào lịch học và trừ 1 chỗ. | `P03` |
-| **`BUC04`** | Điều chỉnh và hủy học phần | Sinh viên | Lớp hủy được hoàn chỗ ngay; đổi lớp hợp lệ giữ an toàn lớp cũ nếu lớp mới lỗi (`QT07`). | `P04` |
-| **`BUC05`** | Theo dõi kết quả và Thời khóa biểu | Sinh viên | Sinh viên nắm rõ danh sách lớp đã đăng ký, tổng tín chỉ và lịch học tuần. | `P05` |
-| **`BUC06`** | Điều tiết sĩ số và chốt danh sách lớp | Cán bộ Phòng Đào tạo, Giảng viên | Lớp thiếu sĩ số được xử lý; kết quả khóa chỉ đọc (`QT08`) và bàn giao cho Giảng viên. | `P06` |
-
-**Quan hệ giữa các Business Use Case:** `BUC01` cung cấp dữ liệu lớp mở & quy chế cho `BUC02`, `BUC03`, `BUC04`; `BUC02` cung cấp thông tin chọn lớp cho `BUC03`; `BUC04` có thể xảy ra sau `BUC03`; `BUC03`, `BUC04` cập nhật dữ liệu cho `BUC05`; `BUC06` tổng hợp từ `BUC03`, `BUC04` để chốt và cố định trạng thái hiển thị của `BUC05`.
 
 ---
 
@@ -105,7 +90,6 @@
 * **Mã nguồn PlantUML:** [use-case-tong-quan.puml](../../diagrams/lab-02/use-case-tong-quan.puml) *(ảnh kết xuất: `renders/lab-02/use-case-tong-quan.png`)*.
 * **Quan hệ cấu trúc UML:**
   * `UC02` **`<<include>>`** `UC03`: Mọi thao tác đăng ký lớp học phần đều bắt buộc chạy qua bước kiểm tra quy chế (`QT01`–`QT06`).
-  * `UC04` **`<<include>>`** `UC03`: Khi sinh viên chọn nhánh Đổi lớp trong `UC04`, hệ thống bắt buộc kiểm tra điều kiện học vụ và chỗ trống của lớp mới qua `UC03`.
   * `UC04` **`<<extend>>`** `UC05`: Từ màn hình xem kết quả & Thời khóa biểu (`UC05`), sinh viên có thể tùy chọn thực hiện hủy hoặc đổi lớp đã đăng ký (`UC04`) khi đợt còn mở.
 
 ### 5.2. Danh mục 10 System Use Cases (`UC01`–`UC10`)
@@ -169,7 +153,7 @@
 | **Tiền điều kiện** | Đợt đăng ký (hoặc điều chỉnh) đang mở (`OPEN`); Sinh viên có ít nhất 1 lớp học phần đang ở trạng thái `REGISTERED` trong học kỳ hiện tại. |
 | **Hậu điều kiện** | *Nếu Hủy:* bản ghi lớp cũ chuyển `CANCELLED`, chỗ trống lớp cũ tăng `+1`. *Nếu Đổi:* lớp cũ chuyển `CANCELLED` (`+1` chỗ), lớp mới lưu `REGISTERED` (`-1` chỗ); tổng tín chỉ và Thời khóa biểu cập nhật tức thời. |
 | **Sự kiện kích hoạt** | Sinh viên bấm `"Hủy lớp"` hoặc `"Đổi lớp"` tại một lớp đã đăng ký trên màn hình `UC05`. |
-| **Quy tắc liên quan** | `QT01` (Hạn mở cổng), `QT02`–`QT05` (khi Đổi lớp qua `UC03`), `QT07` (Hoàn chỗ tức thời & giữ lớp cũ nếu đổi lỗi), `QT08` (Chặn sau chốt đợt). |
+| **Quy tắc liên quan** | `QT01` (Hạn mở cổng), `QT02`–`QT05` (kiểm tra điều kiện lớp mới khi Đổi lớp), `QT07` (Hoàn chỗ tức thời & giữ lớp cũ nếu đổi lỗi), `QT08` (Chặn sau chốt đợt). |
 
 **Luồng sự kiện chính (Basic Flow — Hủy lớp học phần):**
 
@@ -186,7 +170,7 @@
 
 | Nhánh | Mô tả tình huống & cách xử lý |
 | :---: | :--- |
-| **`1a`** | **Nhánh Đổi lớp (`Swap`) theo `QT07`:** Sinh viên bấm `"Đổi lớp"` ở lớp cũ `A` $\rightarrow$ Hệ thống liệt kê các lớp khác cùng mã học phần còn chỗ $\rightarrow$ Sinh viên chọn lớp mới `B` và xác nhận $\rightarrow$ Hệ thống chạy `UC03` kiểm tra `B` (bỏ qua `QT06` và lịch của chính lớp `A`). Nếu `B` hợp lệ và còn chỗ: trong 1 giao dịch nguyên tử, giữ chỗ `B` (`-1` chỗ) và hủy `A` (`+1` chỗ). Nếu `B` lỗi hoặc hết chỗ: hoàn tác giữ nguyên lớp `A` và báo rõ lý do. |
+| **`1a`** | **Nhánh Đổi lớp (`Swap`) theo `QT07`:** Sinh viên bấm `"Đổi lớp"` ở lớp cũ `A` $\rightarrow$ Hệ thống liệt kê các lớp khác cùng mã học phần còn chỗ $\rightarrow$ Sinh viên chọn lớp mới `B` và xác nhận $\rightarrow$ Hệ thống kiểm tra điều kiện lớp mới `B` (`QT02`–`QT05`, bỏ qua `QT06` và lịch của chính lớp `A`). Nếu `B` hợp lệ và còn chỗ: trong 1 giao dịch nguyên tử, giữ chỗ `B` (`-1` chỗ) và hủy `A` (`+1` chỗ). Nếu `B` lỗi hoặc hết chỗ: hoàn tác giữ nguyên lớp `A` và báo rõ lý do. |
 | **`3a`** | **Sinh viên bấm `"Hủy bỏ / Đóng"` hộp thoại:** Hệ thống đóng hộp thoại và giữ nguyên kết quả hiện tại. |
 | **`4a`** | **Cổng đã đóng (`QT01`) hoặc đã chốt danh sách (`QT08`):** Hệ thống từ chối thao tác và thông báo hết thời hạn điều chỉnh. |
 | **`4b`** | **Tổng tín chỉ còn lại thấp hơn mức tối thiểu (`QT03`):** Hệ thống từ chối hủy và gợi ý dùng `"Đổi lớp"` hoặc đăng ký bù học phần khác trước khi rút. |
@@ -269,8 +253,8 @@
 
 | BR | FR liên quan | NFR liên quan | System Use Case | Độ bao phủ & Mục tiêu đáp ứng |
 | :---: | :--- | :--- | :--- | :--- |
-| **`BR01`** | `FR01`, `FR03`, `FR06` | `NFR01`, `NFR03`, `NFR04` | `UC01`, `UC02`, `UC04` | Số hóa toàn bộ luồng chọn, đăng ký và điều chỉnh trực tuyến ($\le 5$ phút/lượt). |
-| **`BR02`** | `FR03`, `FR04`, `FR05`, `FR06` | `NFR01`, `NFR02`, `NFR06` | `UC02`, `UC03`, `UC04` | Kiểm tra tự động `QT01`–`QT07`, khóa chỗ nguyên tử (lỗi $< 1\%$, 0% vượt sĩ số). |
+| **`BR01`** | `FR01`, `FR03`, `FR06` | `NFR01`, `NFR03`, `NFR04` | `UC01`, `UC02`, `UC04` | Số hóa toàn bộ luồng chọn, đăng ký và hủy/đổi lớp trực tuyến ($\le 5$ phút/lượt). |
+| **`BR02`** | `FR03`, `FR04`, `FR05`, `FR06` | `NFR01`, `NFR02`, `NFR06` | `UC02`, `UC03`, `UC04` | Kiểm tra tự động `QT01`–`QT07`, khóa chỗ nguyên tử và bảo toàn lớp cũ (lỗi $< 1\%$, 0% vượt sĩ số). |
 | **`BR03`** | `FR01`, `FR02`, `FR07` | `NFR01`, `NFR04` | `UC01`, `UC05` | Hiển thị tức thời lớp mở, chỗ trống ($\le 2$ giây), kết quả đăng ký và Thời khóa biểu tuần. |
-| **`BR04`** | `FR06`, `FR08`, `FR09` | `NFR02`, `NFR05`, `NFR07` | `UC04`, `UC06`, `UC07` | Cấu hình tập trung đợt/lớp mở đồng bộ ngay; Sinh viên hủy/đổi lớp bảo toàn lớp cũ (`QT07`). |
+| **`BR04`** | `FR08`, `FR09` | `NFR05`, `NFR07` | `UC06`, `UC07` | Cấu hình tập trung đợt đăng ký và quản lý lớp học phần mở đồng bộ tức thời cho Phòng Đào tạo. |
 | **`BR05`** | `FR10`, `FR11`, `FR12` | `NFR05`, `NFR07` | `UC08`, `UC09`, `UC10` | Theo dõi sĩ số, hủy lớp thiếu sĩ số, khóa chốt chỉ đọc (`QT08`) trong $< 1$ ngày và giao Giảng viên. |
