@@ -16,84 +16,84 @@ skinparam object {
 }
 
 together {
-  object "cb01 : CanBoDaoTao" as cb01 {
-    maCanBo = "CB01"
-    hoTen = "Nguyễn Văn An"
-    donVi = "Phòng Đào tạo"
+  object "staff01 : AcademicStaff" as staff01 {
+    staffId = "CB01"
+    fullName = "Nguyễn Văn An"
+    department = "Phòng Đào tạo"
   }
 
-  object "dot20252 : DotDangKy" as dot20252 {
-    maDot = "DOT_20252_1"
-    hocKy = "20252"
-    thoiGianMo = "2026-01-05 08:00"
-    thoiGianDong = "2026-01-12 17:00"
-    tinChiToiThieu = 12
-    tinChiToiDa = 24
-    trangThai = "OPEN"
+  object "period20252 : RegistrationPeriod" as period20252 {
+    periodId = "DOT_20252_1"
+    semesterId = "20252"
+    openAt = "2026-01-05 08:00"
+    closeAt = "2026-01-12 17:00"
+    minCredits = 12
+    maxCredits = 24
+    status = "OPEN"
   }
 
-  object "sv20225001 : SinhVien" as sv1 {
-    maSV = "20225001"
-    hoTen = "Trần Minh Quân"
-    nganhHoc = "Công nghệ thông tin"
-    khoaHoc = "K67"
-  }
-}
-
-together {
-  object "pdk001 : PhieuDangKyHocPhan" as pdk1 {
-    maDangKy = "PDK_0001"
-    thoiGianDangKy = "2026-01-06 09:15:12"
-    trangThai = "REGISTERED"
-  }
-
-  object "kq01 : KetQuaHocTap" as kq01 {
-    maKetQua = "KQ001"
-    hocKy = "20242"
-    diemSo = 8.5
-    trangThaiDat = true
+  object "sv20225001 : Student" as sv20225001 {
+    studentId = "20225001"
+    fullName = "Trần Minh Quân"
+    major = "Công nghệ thông tin"
+    cohort = "K67"
   }
 }
 
 together {
-  object "lhp152301 : LopHocPhan" as lhp1 {
-    maLop = "152301"
-    giangVien = "TS. Lê Hoàng Nam"
-    siSoToiThieu = 20
-    siSoToiDa = 60
-    siSoHienTai = 45
-    trangThai = "OPEN"
+  object "reg001 : Registration" as reg001 {
+    registrationId = "PDK_0001"
+    registeredAt = "2026-01-06 09:15:12"
+    status = "REGISTERED"
   }
 
-  object "lh01 : LichHoc" as lh01 {
-    thu = 3
-    tietBatDau = 1
-    tietKetThuc = 3
-    tuanHoc = "25-32, 34-41"
-    phongHoc = "D3-301"
-  }
-
-  object "hpMain : HocPhan" as hpMain {
-    maHocPhan = "IT3120"
-    tenHocPhan = "Phân tích và Thiết kế Hệ thống"
-    soTinChi = 3
-  }
-
-  object "hpPre : HocPhan" as hpPre {
-    maHocPhan = "IT3011"
-    tenHocPhan = "Cấu trúc dữ liệu & Giải thuật"
-    soTinChi = 4
+  object "record01 : AcademicRecord" as record01 {
+    recordId = "KQ001"
+    semesterId = "20242"
+    grade = 8.5
+    passed = true
   }
 }
 
-cb01 -- dot20252 : cấu hình / mở
-cb01 -- lhp1 : quản lý mở
-dot20252 o-- lhp1 : tổ chức
-sv1 -- pdk1 : thực hiện
-pdk1 -- lhp1 : đăng ký vào
-lhp1 *-- lh01 : có khung giờ
-hpMain -- lhp1 : mở thành
-sv1 *-- kq01 : sở hữu
-kq01 -- hpPre : ghi nhận của
-hpPre -- hpMain : là tiên quyết của
+together {
+  object "sec152301 : ClassSection" as sec152301 {
+    sectionId = "152301"
+    instructorName = "TS. Lê Hoàng Nam"
+    minSlots = 20
+    maxSlots = 60
+    enrolledCount = 45
+    status = "OPEN"
+  }
+
+  object "slot01 : ScheduleSlot" as slot01 {
+    dayOfWeek = 3
+    startPeriod = 1
+    endPeriod = 3
+    weekPattern = "25-32, 34-41"
+    room = "D3-301"
+  }
+
+  object "courseMain : Course" as courseMain {
+    courseId = "IT3120"
+    courseName = "Phân tích và Thiết kế Hệ thống"
+    credits = 3
+  }
+
+  object "coursePre : Course" as coursePre {
+    courseId = "IT3011"
+    courseName = "Cấu trúc dữ liệu & Giải thuật"
+    credits = 4
+  }
+}
+
+staff01 -- period20252 : cấu hình / mở
+staff01 -- sec152301 : quản lý mở
+period20252 o-- sec152301 : tổ chức
+sv20225001 -- reg001 : thực hiện
+reg001 -- sec152301 : đăng ký vào
+sec152301 *-- slot01 : có khung giờ
+courseMain -- sec152301 : mở thành
+sv20225001 *-- record01 : sở hữu
+record01 -- coursePre : ghi nhận của
+coursePre -- courseMain : là tiên quyết của
 @enduml

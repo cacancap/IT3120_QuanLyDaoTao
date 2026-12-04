@@ -9,8 +9,8 @@ skinparam roundcorner 8
 
 package "Boundary Layer (UI)" {
   class RegistrationPage <<boundary>> {
-    + displayOpenSections(list: List<LopHocPhan>): void
-    + onSubmitRegister(maSV: String, maLop: String, maDot: String): void
+    + displayOpenSections(list: List<ClassSection>): void
+    + onSubmitRegister(studentId: String, sectionId: String, periodId: String): void
     + showResult(result: ActionResult): void
     + renderTimetable(view: TimetableView): void
   }
@@ -23,25 +23,25 @@ package "Controller Layer" {
     - periodRepo: IPeriodRepository
     - sectionRepo: ISectionRepository
     - regRepo: IRegistrationRepository
-    + searchOpenSections(maDot: String, keyword: String): List<LopHocPhan>
-    + registerSection(maSV: String, maLop: String, maDot: String): ActionResult
-    + dropSection(maSV: String, maLop: String, maDot: String): ActionResult
-    + switchSection(maSV: String, maLopCu: String, maLopMoi: String, maDot: String): ActionResult
-    + getStudentTimetable(maSV: String, maDot: String): TimetableView
+    + searchOpenSections(periodId: String, keyword: String): List<ClassSection>
+    + registerSection(studentId: String, sectionId: String, periodId: String): ActionResult
+    + dropSection(studentId: String, sectionId: String, periodId: String): ActionResult
+    + switchSection(studentId: String, oldSectionId: String, newSectionId: String, periodId: String): ActionResult
+    + getStudentTimetable(studentId: String, periodId: String): TimetableView
   }
 
   class TrainingAdminController {
     - rosterService: RosterAndReportService
     - periodRepo: IPeriodRepository
     - sectionRepo: ISectionRepository
-    + configurePeriod(maCanBo: String, dto: PeriodConfigDTO): DotDangKy
-    + addNewSection(maDot: String, lopMoi: LopHocPhan): void
-    + updateSection(maDot: String, lopCapNhat: LopHocPhan): void
-    + adjustSectionCapacity(maLop: String, newMax: int): void
-    + viewEnrollmentStatistics(maDot: String): List<SectionStatDTO>
-    + viewUnderEnrolledSections(maDot: String): List<LopHocPhan>
-    + decideUnderEnrolledSection(maLop: String, keepOpen: boolean): void
-    + finalizeRegistrationPeriod(maDot: String): List<ClassRosterDTO>
+    + configurePeriod(staffId: String, dto: PeriodConfigDTO): RegistrationPeriod
+    + addNewSection(periodId: String, newSection: ClassSection): void
+    + updateSection(periodId: String, updatedSection: ClassSection): void
+    + adjustSectionCapacity(sectionId: String, newMax: int): void
+    + viewEnrollmentStatistics(periodId: String): List<SectionStatDTO>
+    + viewUnderEnrolledSections(periodId: String): List<ClassSection>
+    + decideUnderEnrolledSection(sectionId: String, keepOpen: boolean): void
+    + finalizeRegistrationPeriod(periodId: String): List<ClassRosterDTO>
   }
 }
 
@@ -58,41 +58,41 @@ package "Service Layer" {
     - periodRepo: IPeriodRepository
     - sectionRepo: ISectionRepository
     - regRepo: IRegistrationRepository
-    + generateEnrollmentStats(maDot: String): List<SectionStatDTO>
-    + getUnderEnrolledSections(maDot: String): List<LopHocPhan>
-    + closeSectionAndCancelRegistrations(maLop: String): int
-    + confirmSectionKeepOpen(maLop: String): void
-    + finalizePeriodAndExportRosters(maDot: String): List<ClassRosterDTO>
+    + generateEnrollmentStats(periodId: String): List<SectionStatDTO>
+    + getUnderEnrolledSections(periodId: String): List<ClassSection>
+    + closeSectionAndCancelRegistrations(sectionId: String): int
+    + confirmSectionKeepOpen(sectionId: String): void
+    + finalizePeriodAndExportRosters(periodId: String): List<ClassRosterDTO>
   }
 }
 
 package "Repository Layer (DIP Interfaces & SQL Implementations)" {
   interface IStudentRepository <<interface>> {
-    + findById(maSV: String): SinhVien
-    + findAcademicRecords(maSV: String): List<KetQuaHocTap>
+    + findById(studentId: String): Student
+    + findAcademicRecords(studentId: String): List<AcademicRecord>
   }
 
   interface IPeriodRepository <<interface>> {
-    + findById(maDot: String): DotDangKy
-    + findActivePeriod(): DotDangKy
-    + save(dot: DotDangKy): DotDangKy
+    + findById(periodId: String): RegistrationPeriod
+    + findActivePeriod(): RegistrationPeriod
+    + save(period: RegistrationPeriod): RegistrationPeriod
   }
 
   interface ISectionRepository <<interface>> {
-    + findById(maLop: String): LopHocPhan
-    + searchOpenSections(maDot: String, keyword: String): List<LopHocPhan>
-    + findAllByPeriod(maDot: String): List<LopHocPhan>
-    + findUnderEnrolledByPeriod(maDot: String): List<LopHocPhan>
-    + atomicIncrementEnrollment(maLop: String): boolean
-    + atomicDecrementEnrollment(maLop: String): boolean
-    + save(lop: LopHocPhan): LopHocPhan
+    + findById(sectionId: String): ClassSection
+    + searchOpenSections(periodId: String, keyword: String): List<ClassSection>
+    + findAllByPeriod(periodId: String): List<ClassSection>
+    + findUnderEnrolledByPeriod(periodId: String): List<ClassSection>
+    + atomicIncrementEnrollment(sectionId: String): boolean
+    + atomicDecrementEnrollment(sectionId: String): boolean
+    + save(section: ClassSection): ClassSection
   }
 
   interface IRegistrationRepository <<interface>> {
-    + findActiveByStudentAndPeriod(maSV: String, maDot: String): List<PhieuDangKyHocPhan>
-    + findActiveBySection(maLop: String): List<PhieuDangKyHocPhan>
-    + save(phieu: PhieuDangKyHocPhan): PhieuDangKyHocPhan
-    + batchUpdateStatusBySection(maLop: String, status: TrangThaiPhieu): int
+    + findActiveByStudentAndPeriod(studentId: String, periodId: String): List<Registration>
+    + findActiveBySection(sectionId: String): List<Registration>
+    + save(registration: Registration): Registration
+    + batchUpdateStatusBySection(sectionId: String, status: RegistrationStatus): int
   }
 
   class SqlStudentRepository {

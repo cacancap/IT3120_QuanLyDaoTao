@@ -7,73 +7,73 @@ skinparam defaultFontSize 12
 skinparam roundcorner 8
 hide methods
 
-class CanBoDaoTao {
-  - maCanBo
-  - hoTen
-  - donVi
+class AcademicStaff {
+  - staffId
+  - fullName
+  - department
 }
 
-class DotDangKy {
-  - maDot
-  - hocKy
-  - thoiGianMo
-  - thoiGianDong
-  - tinChiToiThieu
-  - tinChiToiDa
-  - trangThai
+class RegistrationPeriod {
+  - periodId
+  - semesterId
+  - openAt
+  - closeAt
+  - minCredits
+  - maxCredits
+  - status
 }
 
-class SinhVien {
-  - maSV
-  - hoTen
-  - nganhHoc
-  - khoaHoc
+class Student {
+  - studentId
+  - fullName
+  - major
+  - cohort
 }
 
-class KetQuaHocTap {
-  - maKetQua
-  - hocKy
-  - diemSo
-  - trangThaiDat
+class AcademicRecord {
+  - recordId
+  - semesterId
+  - grade
+  - passed
 }
 
-class HocPhan {
-  - maHocPhan
-  - tenHocPhan
-  - soTinChi
+class Course {
+  - courseId
+  - courseName
+  - credits
 }
 
-class LopHocPhan {
-  - maLop
-  - giangVien
-  - siSoToiThieu
-  - siSoToiDa
-  - siSoHienTai
-  - trangThai
+class ClassSection {
+  - sectionId
+  - instructorName
+  - minSlots
+  - maxSlots
+  - enrolledCount
+  - status
 }
 
-class LichHoc <<Value Object>> {
-  - thu
-  - tietBatDau
-  - tietKetThuc
-  - tuanHoc
-  - phongHoc
+class ScheduleSlot <<Value Object>> {
+  - dayOfWeek
+  - startPeriod
+  - endPeriod
+  - weekPattern
+  - room
 }
 
-class PhieuDangKyHocPhan {
-  - maDangKy
-  - thoiGianDangKy
-  - trangThai
+class Registration {
+  - registrationId
+  - registeredAt
+  - status
 }
 
-CanBoDaoTao "1" -- "0..*" DotDangKy : cấu hình / mở >
-CanBoDaoTao "1..*" -- "0..*" LopHocPhan : quản lý mở / hủy >
-DotDangKy "1" o-- "0..*" LopHocPhan : tổ chức >
-HocPhan "0..*" -- "0..*" HocPhan : là tiên quyết của >
-HocPhan "1" -- "0..*" LopHocPhan : mở thành >
-LopHocPhan "1" *-- "1..*" LichHoc : có khung giờ >
-SinhVien "1" *-- "0..*" KetQuaHocTap : sở hữu >
-KetQuaHocTap "0..*" -- "1" HocPhan : ghi nhận của >
-SinhVien "1" -- "0..*" PhieuDangKyHocPhan : thực hiện >
-PhieuDangKyHocPhan "0..*" -- "1" LopHocPhan : đăng ký vào >
+AcademicStaff "1" -- "0..*" RegistrationPeriod : cấu hình / mở >
+AcademicStaff "1..*" -- "0..*" ClassSection : quản lý mở / hủy >
+RegistrationPeriod "1" o-- "0..*" ClassSection : tổ chức >
+Course "0..*" -- "0..*" Course : là tiên quyết của >
+Course "1" -- "0..*" ClassSection : mở thành >
+ClassSection "1" *-- "1..*" ScheduleSlot : có khung giờ >
+Student "1" *-- "0..*" AcademicRecord : sở hữu >
+AcademicRecord "0..*" -- "1" Course : ghi nhận của >
+Student "1" -- "0..*" Registration : thực hiện >
+Registration "0..*" -- "1" ClassSection : đăng ký vào >
 @enduml

@@ -16,5 +16,5 @@
 - [ ] **2. Sequence Diagram** (PlantUML trong `diagrams/lab-04/`): thể hiện rõ Lifeline, Activation, `alt`/`opt` kiểm tra điều kiện và khóa slot; kèm bảng đối chiếu `Sequence Message <-> Operation` với Lab 03.
 - [ ] **3. Communication Diagram**: sử dụng cùng tập Objects & Messages với Sequence Diagram, đánh số thứ tự phân cấp.
 - [ ] **4. Activity Diagram (Swimlanes)**: phân làn rõ trách nhiệm (`Sinh viên`, `Hệ thống / Bộ kiểm tra quy chế`, `CSDL`), có Decision Nodes và nhánh xử lý song song (`Fork/Join`) nếu phù hợp.
-- [ ] **5. State Machine Diagram**: mô hình hóa vòng đời đối tượng **`LopHocPhan`** (và/hoặc **`PhieuDangKy`**) kèm **State Transition Table** (`Trạng thái nguồn | Trigger | Guard | Action | Trạng thái đích`).
+- [ ] **5. State Machine Diagram**: mô hình hóa vòng đời đối tượng **`ClassSection`** (và/hoặc **`Registration`**) kèm **State Transition Table** (`Trạng thái nguồn | Trigger | Guard | Action | Trạng thái đích`).
 - [ ] **Chuyển tiếp Method Design** *(Mục 10 của spec)*: đặc tả 5 nội dung cho các phương thức trọng tâm (`Responsibility`, `Parameters`, `Return Value`, `Pre/Postconditions`, `Algorithm/Logic`).

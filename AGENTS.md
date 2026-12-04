@@ -49,7 +49,7 @@ Nhóm gồm sinh viên đang học Phân tích và Thiết kế Hướng đối 
   2. `Sequence Diagram` (có `alt`/`opt` xử lý ngoại lệ và đối chiếu Message $\leftrightarrow$ Operation với Lab 03).
   3. `Communication Diagram` (dùng cùng tập Objects/Messages với Sequence Diagram, đánh số phân cấp).
   4. `Activity Diagram` (có Swimlanes, Decision Nodes, nhánh xử lý song song `Fork/Join` nếu phù hợp).
-  5. `State Machine Diagram` (vòng đời `LopHocPhan` và/hoặc `PhieuDangKy` kèm `State Transition Table`) + chuyển tiếp sang `Method Design` cho các phương thức lõi.
+  5. `State Machine Diagram` (vòng đời `ClassSection` và/hoặc `Registration` kèm `State Transition Table`) + chuyển tiếp sang `Method Design` cho các phương thức lõi.
 
 ### Lab 05 — Thiết kế kiến trúc & Giao diện API (`labs/lab-05/`)
 * Đủ **7 sản phẩm bắt buộc** của `Lab05_Architecture_Design.md`:
