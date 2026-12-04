@@ -67,8 +67,8 @@ class PhieuDangKyHocPhan {
 }
 
 CanBoDaoTao "1" -- "0..*" DotDangKy : cấu hình / mở >
-CanBoDaoTao "1" -- "0..*" LopHocPhan : quản lý mở / hủy >
-DotDangKy "1" o-- "1..*" LopHocPhan : tổ chức trong >
+CanBoDaoTao "1..*" -- "0..*" LopHocPhan : quản lý mở / hủy >
+DotDangKy "1" o-- "0..*" LopHocPhan : tổ chức >
 HocPhan "0..*" -- "0..*" HocPhan : là tiên quyết của >
 HocPhan "1" -- "0..*" LopHocPhan : mở thành >
 LopHocPhan "1" *-- "1..*" LichHoc : có khung giờ >

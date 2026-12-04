@@ -1,0 +1,151 @@
+@startuml design-class-domain
+title Sơ đồ Lớp Thiết kế — Tầng Thực thể miền (Domain Layer & Enums)
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+
+abstract class NguoiDung <<abstract>> {
+  # maNguoiDung: String
+  # hoTen: String
+  # email: String
+  + getMaNguoiDung(): String
+  + getHoTen(): String
+  + getEmail(): String
+  + {abstract} getVaiTro(): String
+}
+
+class SinhVien {
+  - nganhHoc: String
+  - khoaHoc: String
+  - dsKetQua: List<KetQuaHocTap>
+  + getVaiTro(): String
+  + getDsMaHocPhanDaDat(): Set<String>
+  + daDatHocPhan(maHocPhan: String): boolean
+}
+
+class CanBoDaoTao {
+  - donVi: String
+  + getVaiTro(): String
+  + getDonVi(): String
+}
+
+class DotDangKy {
+  - maDot: String
+  - hocKy: String
+  - thoiGianMo: LocalDateTime
+  - thoiGianDong: LocalDateTime
+  - tinChiToiThieu: int
+  - tinChiToiDa: int
+  - trangThai: TrangThaiDot
+  + isOpen(thoiDiem: LocalDateTime): boolean
+  + isWithinMaxCredits(tongTinChi: int): boolean
+  + isWithinMinCredits(tongTinChi: int): boolean
+  + updateConfig(mo: LocalDateTime, dong: LocalDateTime, minTC: int, maxTC: int): void
+  + closePeriod(): void
+  + finalizePeriod(): void
+}
+
+class HocPhan {
+  - maHocPhan: String
+  - tenHocPhan: String
+  - soTinChi: int
+  - dsTienQuyet: List<HocPhan>
+  + getMaHocPhan(): String
+  + getSoTinChi(): int
+  + getDsTienQuyet(): List<HocPhan>
+  + checkPrerequisites(maHPDaDat: Set<String>): boolean
+}
+
+class KetQuaHocTap {
+  - maKetQua: String
+  - hocPhan: HocPhan
+  - hocKy: String
+  - diemSo: double
+  - trangThaiDat: boolean
+  + isPassed(): boolean
+  + getMaHocPhan(): String
+}
+
+class LopHocPhan {
+  - maLop: String
+  - dotDangKy: DotDangKy
+  - hocPhan: HocPhan
+  - giangVien: String
+  - siSoToiThieu: int
+  - siSoToiDa: int
+  - siSoHienTai: int
+  - trangThai: TrangThaiLop
+  - dsLichHoc: List<LichHoc>
+  + hasAvailableSlot(): boolean
+  + getRemainingSlots(): int
+  + incrementEnrollment(): void
+  + decrementEnrollment(): void
+  + isUnderEnrolled(): boolean
+  + updateMaxCapacity(newMax: int): void
+  + confirmOpen(): void
+  + cancelSection(): void
+  + hasScheduleConflict(other: LopHocPhan): boolean
+}
+
+class LichHoc <<Value Object>> {
+  - thu: int
+  - tietBatDau: int
+  - tietKetThuc: int
+  - tuanHoc: String
+  - phongHoc: String
+  + conflictsWith(other: LichHoc): boolean
+  + toDisplayString(): String
+}
+
+class PhieuDangKyHocPhan {
+  - maDangKy: String
+  - sinhVien: SinhVien
+  - lopHocPhan: LopHocPhan
+  - thoiGianDangKy: LocalDateTime
+  - trangThai: TrangThaiPhieu
+  + isActive(): boolean
+  + markAsDropped(): void
+  + markAsCancelledByAdmin(): void
+}
+
+package "Enums Trạng thái" {
+  enum TrangThaiDot {
+    DRAFT
+    OPEN
+    CLOSED
+    FINALIZED
+  }
+
+  enum TrangThaiLop {
+    OPEN
+    CONFIRMED
+    CANCELLED
+  }
+
+  enum TrangThaiPhieu {
+    REGISTERED
+    DROPPED
+    CANCELLED
+  }
+}
+
+NguoiDung <|-- SinhVien
+NguoiDung <|-- CanBoDaoTao
+
+CanBoDaoTao "1" -- "0..*" DotDangKy : cấu hình / mở >
+CanBoDaoTao "1..*" -- "0..*" LopHocPhan : quản lý mở / hủy >
+DotDangKy "1" o-- "0..*" LopHocPhan : tổ chức >
+HocPhan "0..*" -- "0..*" HocPhan : là tiên quyết của >
+HocPhan "1" -- "0..*" LopHocPhan : mở thành >
+LopHocPhan "1" *-- "1..*" LichHoc : có khung giờ >
+SinhVien "1" *-- "0..*" KetQuaHocTap : sở hữu >
+KetQuaHocTap "0..*" -- "1" HocPhan : ghi nhận của >
+SinhVien "1" -- "0..*" PhieuDangKyHocPhan : thực hiện >
+PhieuDangKyHocPhan "0..*" -- "1" LopHocPhan : đăng ký vào >
+
+DotDangKy ..> TrangThaiDot
+LopHocPhan ..> TrangThaiLop
+PhieuDangKyHocPhan ..> TrangThaiPhieu
+@enduml

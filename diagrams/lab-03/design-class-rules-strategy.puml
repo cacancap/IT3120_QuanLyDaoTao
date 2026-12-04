@@ -1,0 +1,61 @@
+@startuml design-class-rules-strategy
+title Sơ đồ Lớp Thiết kế — Bộ Kiểm tra Quy chế Học vụ (Strategy Pattern & OCP)
+left to right direction
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+
+class RuleValidationService {
+  - registrationRules: List<IRegistrationRule>
+  - adjustmentRules: List<IRegistrationRule>
+  + validateRegistration(context: ValidationContext): ValidationResult
+  + validateDropOrSwitch(context: ValidationContext): ValidationResult
+  + registerRule(rule: IRegistrationRule): void
+}
+
+interface IRegistrationRule <<interface>> {
+  + validate(context: ValidationContext): ValidationResult
+  + getRuleCode(): String
+}
+
+class PeriodOpenRule {
+  + validate(context: ValidationContext): ValidationResult
+  + getRuleCode(): String
+}
+
+class PrerequisiteRule {
+  + validate(context: ValidationContext): ValidationResult
+  + getRuleCode(): String
+}
+
+class CreditLimitRule {
+  + validate(context: ValidationContext): ValidationResult
+  + getRuleCode(): String
+}
+
+class ScheduleConflictRule {
+  + validate(context: ValidationContext): ValidationResult
+  + getRuleCode(): String
+}
+
+class CapacityRule {
+  + validate(context: ValidationContext): ValidationResult
+  + getRuleCode(): String
+}
+
+class DuplicateCourseRule {
+  + validate(context: ValidationContext): ValidationResult
+  + getRuleCode(): String
+}
+
+RuleValidationService o--> "1..*" IRegistrationRule : áp dụng
+
+IRegistrationRule <|.. PeriodOpenRule
+IRegistrationRule <|.. PrerequisiteRule
+IRegistrationRule <|.. CreditLimitRule
+IRegistrationRule <|.. ScheduleConflictRule
+IRegistrationRule <|.. CapacityRule
+IRegistrationRule <|.. DuplicateCourseRule
+@enduml

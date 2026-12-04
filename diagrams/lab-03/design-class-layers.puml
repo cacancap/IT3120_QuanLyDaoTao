@@ -1,0 +1,134 @@
+@startuml design-class-layers
+title Sơ đồ Lớp Thiết kế — Tầng Điều phối, Nghiệp vụ và Truy cập dữ liệu (Controller – Service – Repository & DIP)
+left to right direction
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+
+package "Boundary Layer (UI)" {
+  class RegistrationPage <<boundary>> {
+    + displayOpenSections(list: List<LopHocPhan>): void
+    + onSubmitRegister(maSV: String, maLop: String, maDot: String): void
+    + showResult(result: ActionResult): void
+    + renderTimetable(view: TimetableView): void
+  }
+}
+
+package "Controller Layer" {
+  class RegistrationController {
+    - ruleService: RuleValidationService
+    - studentRepo: IStudentRepository
+    - periodRepo: IPeriodRepository
+    - sectionRepo: ISectionRepository
+    - regRepo: IRegistrationRepository
+    + searchOpenSections(maDot: String, keyword: String): List<LopHocPhan>
+    + registerSection(maSV: String, maLop: String, maDot: String): ActionResult
+    + dropSection(maSV: String, maLop: String, maDot: String): ActionResult
+    + switchSection(maSV: String, maLopCu: String, maLopMoi: String, maDot: String): ActionResult
+    + getStudentTimetable(maSV: String, maDot: String): TimetableView
+  }
+
+  class TrainingAdminController {
+    - rosterService: RosterAndReportService
+    - periodRepo: IPeriodRepository
+    - sectionRepo: ISectionRepository
+    + configurePeriod(maCanBo: String, dto: PeriodConfigDTO): DotDangKy
+    + addNewSection(maDot: String, lopMoi: LopHocPhan): void
+    + updateSection(maDot: String, lopCapNhat: LopHocPhan): void
+    + adjustSectionCapacity(maLop: String, newMax: int): void
+    + viewEnrollmentStatistics(maDot: String): List<SectionStatDTO>
+    + viewUnderEnrolledSections(maDot: String): List<LopHocPhan>
+    + decideUnderEnrolledSection(maLop: String, keepOpen: boolean): void
+    + finalizeRegistrationPeriod(maDot: String): List<ClassRosterDTO>
+  }
+}
+
+package "Service Layer" {
+  class RuleValidationService {
+    - registrationRules: List<IRegistrationRule>
+    - adjustmentRules: List<IRegistrationRule>
+    + validateRegistration(context: ValidationContext): ValidationResult
+    + validateDropOrSwitch(context: ValidationContext): ValidationResult
+    + registerRule(rule: IRegistrationRule): void
+  }
+
+  class RosterAndReportService {
+    - periodRepo: IPeriodRepository
+    - sectionRepo: ISectionRepository
+    - regRepo: IRegistrationRepository
+    + generateEnrollmentStats(maDot: String): List<SectionStatDTO>
+    + getUnderEnrolledSections(maDot: String): List<LopHocPhan>
+    + closeSectionAndCancelRegistrations(maLop: String): int
+    + confirmSectionKeepOpen(maLop: String): void
+    + finalizePeriodAndExportRosters(maDot: String): List<ClassRosterDTO>
+  }
+}
+
+package "Repository Layer (DIP Interfaces & SQL Implementations)" {
+  interface IStudentRepository <<interface>> {
+    + findById(maSV: String): SinhVien
+    + findAcademicRecords(maSV: String): List<KetQuaHocTap>
+  }
+
+  interface IPeriodRepository <<interface>> {
+    + findById(maDot: String): DotDangKy
+    + findActivePeriod(): DotDangKy
+    + save(dot: DotDangKy): DotDangKy
+  }
+
+  interface ISectionRepository <<interface>> {
+    + findById(maLop: String): LopHocPhan
+    + searchOpenSections(maDot: String, keyword: String): List<LopHocPhan>
+    + findAllByPeriod(maDot: String): List<LopHocPhan>
+    + findUnderEnrolledByPeriod(maDot: String): List<LopHocPhan>
+    + atomicIncrementEnrollment(maLop: String): boolean
+    + atomicDecrementEnrollment(maLop: String): boolean
+    + save(lop: LopHocPhan): LopHocPhan
+  }
+
+  interface IRegistrationRepository <<interface>> {
+    + findActiveByStudentAndPeriod(maSV: String, maDot: String): List<PhieuDangKyHocPhan>
+    + findActiveBySection(maLop: String): List<PhieuDangKyHocPhan>
+    + save(phieu: PhieuDangKyHocPhan): PhieuDangKyHocPhan
+    + batchUpdateStatusBySection(maLop: String, status: TrangThaiPhieu): int
+  }
+
+  class SqlStudentRepository {
+    - dataSource: DataSource
+  }
+
+  class SqlPeriodRepository {
+    - dataSource: DataSource
+  }
+
+  class SqlSectionRepository {
+    - dataSource: DataSource
+  }
+
+  class SqlRegistrationRepository {
+    - dataSource: DataSource
+  }
+}
+
+RegistrationPage ..> RegistrationController
+RegistrationController --> RuleValidationService
+RegistrationController --> IStudentRepository
+RegistrationController --> IPeriodRepository
+RegistrationController --> ISectionRepository
+RegistrationController --> IRegistrationRepository
+
+TrainingAdminController --> RosterAndReportService
+TrainingAdminController --> IPeriodRepository
+TrainingAdminController --> ISectionRepository
+
+RosterAndReportService --> IPeriodRepository
+RosterAndReportService --> ISectionRepository
+RosterAndReportService --> IRegistrationRepository
+
+IStudentRepository <|.. SqlStudentRepository
+IPeriodRepository <|.. SqlPeriodRepository
+ISectionRepository <|.. SqlSectionRepository
+IRegistrationRepository <|.. SqlRegistrationRepository
+@enduml

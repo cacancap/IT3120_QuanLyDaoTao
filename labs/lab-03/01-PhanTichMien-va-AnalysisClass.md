@@ -60,7 +60,7 @@ Từ đặc tả quy trình `P01`–`P06` và 4 Use Case đại diện (`UC02`, 
 flowchart TD
     CBDT["Cán bộ Phòng Đào tạo"] -->|"cấu hình / mở"| Dot["Đợt đăng ký"]
     CBDT -->|"quản lý mở / hủy"| LHP["Lớp học phần"]
-    Dot -->|"tổ chức trong"| LHP
+    Dot -->|"tổ chức"| LHP
     HP["Học phần"] -->|"là tiên quyết của"| HP
     HP -->|"mở thành"| LHP
     LHP -->|"có khung giờ"| LH["Lịch học (Value Object)"]
@@ -75,8 +75,8 @@ flowchart TD
 | STT | Lớp 1 | Multiplicity | Lớp 2 | Loại quan hệ | Giải thích ý nghĩa hai đầu quan hệ |
 | :---: | :--- | :---: | :--- | :--- | :--- |
 | **1** | **Cán bộ Phòng Đào tạo** | `1` — `0..*` | **Đợt đăng ký** | Association | Một cán bộ Phòng Đào tạo có thể chưa cấu hình hoặc cấu hình nhiều đợt đăng ký qua các học kỳ; mỗi đợt do một cán bộ khởi tạo. |
-| **2** | **Cán bộ Phòng Đào tạo** | `1` — `0..*` | **Lớp học phần** | Association | Một cán bộ có thể quản lý nhiều lớp học phần mở; mỗi lớp học phần thuộc trách nhiệm quản lý của một cán bộ. |
-| **3** | **Đợt đăng ký** | `1` — `1..*` | **Lớp học phần** | Aggregation | Một đợt đăng ký tổ chức từ một đến nhiều lớp học phần mở; mỗi lớp học phần mở đều thuộc một đợt đăng ký xác định. |
+| **2** | **Cán bộ Phòng Đào tạo** | `1..*` — `0..*` | **Lớp học phần** | Association | Nhiều cán bộ Phòng Đào tạo có thể phối hợp quản lý, điều chỉnh danh mục lớp học phần mở; mỗi lớp học phần do ít nhất một cán bộ phụ trách quản lý. |
+| **3** | **Đợt đăng ký** | `1` — `0..*` | **Lớp học phần** | Aggregation | Mỗi `Đợt đăng ký` đại diện cho kỳ tổ chức đăng ký của một học kỳ (gồm cả đợt chính và đợt điều chỉnh) và tổ chức `0` (khi mới khởi tạo ở `F01`) hoặc nhiều lớp học phần mở; mỗi lớp học phần mở đều thuộc về một đợt đăng ký xác định. |
 | **4** | **Học phần** *(tiên quyết)* | `0..*` — `0..*` | **Học phần** *(môn sau)* | Self-Association | Một học phần có thể yêu cầu nhiều học phần tiên quyết hoặc là tiên quyết cho nhiều học phần khác (`QT02`). |
 | **5** | **Học phần** | `1` — `0..*` | **Lớp học phần** | Association | Một học phần có thể chưa mở lớp trong kỳ hoặc được mở thành nhiều lớp học phần; mỗi lớp chỉ thuộc đúng một học phần (`QT06`). |
 | **6** | **Lớp học phần** | `1` — `1..*` | **Lịch học** *(Value Object)* | Composition | Mỗi lớp học phần có ít nhất một (hoặc nhiều buổi/tuần) khung giờ học; lịch học không tồn tại độc lập khi lớp bị xóa (`QT04`). |
@@ -89,14 +89,19 @@ flowchart TD
 
 ## 5. Sơ đồ Lớp Phân tích (`UML Analysis Class Diagram`)
 
-* **Mã nguồn PlantUML:** [analysis-class-diagram.puml](../../diagrams/lab-03/analysis-class-diagram.puml) *(ảnh kết xuất: `renders/lab-03/analysis-class-diagram.png`)*.
+![Sơ đồ Lớp Phân tích — Analysis Class Diagram](../../renders/lab-03/analysis-class-diagram.png)
+
+*Hình 3.1. Sơ đồ Lớp Phân tích miền Hệ thống Đăng ký Tín chỉ Trực tuyến (mã nguồn PlantUML: [analysis-class-diagram.puml](../../diagrams/lab-03/analysis-class-diagram.puml)).*
+
 * **Đặc điểm mức phân tích:** Sơ đồ biểu diễn chuẩn UML gồm 8 lớp miền (`CanBoDaoTao`, `DotDangKy`, `SinhVien`, `KetQuaHocTap`, `HocPhan`, `LopHocPhan`, `LichHoc <<Value Object>>`, `PhieuDangKyHocPhan`), tên thuộc tính phân tích và 10 mối quan hệ kèm `Multiplicity` khớp Bảng 4.2, **chưa đưa kiểu dữ liệu cài đặt hay phương thức kỹ thuật** (sẽ chuyển đổi ở Phần B).
 
 ---
 
 ## 6. Mô hình Đối tượng Thực nghiệm (`Object Diagram Snapshot`)
 
-* **Mã nguồn PlantUML:** [object-diagram-snapshot.puml](../../diagrams/lab-03/object-diagram-snapshot.puml) *(ảnh kết xuất: `renders/lab-03/object-diagram-snapshot.png`)*.
+![Biểu đồ Đối tượng Thực nghiệm — Object Diagram](../../renders/lab-03/object-diagram-snapshot.png)
+
+*Hình 3.2. Biểu đồ Đối tượng Thực nghiệm cho kịch bản sinh viên `20225001` đăng ký lớp `152301` (`IT3120`) (mã nguồn PlantUML: [object-diagram-snapshot.puml](../../diagrams/lab-03/object-diagram-snapshot.puml)).*
 
 **Kịch bản kiểm chứng cụ thể tại thời điểm chạy:**
 1. **Bối cảnh mở đợt & mở lớp:** `cb01 : CanBoDaoTao` cấu hình `dot20252 : DotDangKy` (`hocKy = "20252"`, `tinChiToiThieu = 12`, `tinChiToiDa = 24`, `trangThai = "OPEN"`) và mở `lhp152301 : LopHocPhan` của môn `hpMain : HocPhan` (`IT3120` — 3 tín chỉ, yêu cầu tiên quyết môn `hpPre : HocPhan` `IT3011`), với `lh01 : LichHoc` (*Thứ 3, tiết 1–3, phòng D3-301*), `siSoToiDa = 60`, `siSoHienTai = 44`.
@@ -118,7 +123,7 @@ flowchart TD
 | **`F08`** | Tổng hợp kết quả đăng ký & dựng lưới Thời khóa biểu tuần | `SinhVien`, `PhieuDangKyHocPhan`, `LopHocPhan`, `HocPhan`, `LichHoc` | Đạt |
 | **`F09`** | Kiểm tra thời hạn mở cổng & điều kiện học vụ (`QT01`–`QT04`, `QT06`) | `SinhVien`, `KetQuaHocTap`, `DotDangKy`, `HocPhan`, `LopHocPhan`, `LichHoc`, `PhieuDangKyHocPhan` | Đạt |
 | **`F10`** | Khóa & cập nhật sĩ số nguyên tử, lưu bản ghi đăng ký (`QT05`) | `SinhVien`, `LopHocPhan`, `PhieuDangKyHocPhan` | Đạt |
-| **`F11`** | Xử lý hủy lớp & hoàn trả chỗ trống tức thời (`QT07`) | `SinhVien`, `DotDangKy`, `LopHocPhan`, `PhieuDangKyHocPhan` | Đạt |
+| **`F11`** | Xử lý hủy lớp & hoàn trả chỗ trống tức thời (`QT07`) | `SinhVien`, `DotDangKy`, `HocPhan`, `LopHocPhan`, `PhieuDangKyHocPhan` | Đạt |
 | **`F12`** | Xử lý đổi lớp nguyên tử bảo toàn lớp cũ (`QT07`) | `SinhVien`, `DotDangKy`, `HocPhan`, `LopHocPhan`, `LichHoc`, `PhieuDangKyHocPhan` | Đạt |
 
 **Kết luận kiểm tra Phần A:** Toàn bộ **12/12 `System Functions` (`F01`–`F12`)** đều có đầy đủ các khái niệm và thuộc tính hỗ trợ từ tập 8 `Domain Concepts`; ngược lại, cả 8 khái niệm miền đều phục vụ ít nhất một chức năng hệ thống (không dư thừa khái niệm ngoài phạm vi), sẵn sàng chuyển sang **Phần B — Thiết kế Lớp Phần mềm (`Object / Class Design`)**.
