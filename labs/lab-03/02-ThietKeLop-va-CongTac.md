@@ -181,54 +181,9 @@
 
 ---
 
-## 6. Đánh giá Chất lượng Thiết kế, Tự đánh giá & Truy vết
+## 6. Tự đánh giá Thiết kế & Checklist 10 Tiêu chí
 
-### 6.1. Đánh giá theo SOLID, GRASP và Cohesion / Coupling
-
-| Nguyên lý / Tiêu chí | Cách thể hiện cụ thể trong thiết kế | Hiệu quả kỹ thuật đạt được |
-| :--- | :--- | :--- |
-| **SRP** *(Single Responsibility)* | Tách 4 tầng (`Boundary`, `Controller`, `Service & Rule`, `Repository`, `Domain`); tách `RegistrationController` (Sinh viên) và `TrainingAdminController` (Phòng Đào tạo); mỗi quy chế `QT01`–`QT06` nằm ở 1 lớp Rule riêng. | Tránh *God Class*; đổi SQL chỉ sửa `Sql*Repository`, đổi quy chế chỉ sửa lớp Rule tương ứng. |
-| **OCP** *(Open/Closed)* | Áp dụng *Strategy Pattern* với `IRegistrationRule` cho `RuleValidationService`. | Thêm quy chế mới (như kiểm tra điều kiện ngành/khóa) chỉ cần thêm lớp cài đặt `IRegistrationRule` và đăng ký qua `registerRule()`. |
-| **LSP** *(Liskov Substitution)* | `SinhVien` và `CanBoDaoTao` kế thừa `NguoiDung`; 6 lớp Rule và 4 `Sql*Repository` tuân thủ chặt hợp đồng interface cha. | Mọi thành phần gọi `NguoiDung`, `IRegistrationRule` hoặc `I*Repository` hoạt động đồng nhất theo đa hình. |
-| **ISP** *(Interface Segregation)* | Tách 4 interface Repository chuyên biệt (`IStudentRepository`, `IPeriodRepository`, `ISectionRepository`, `IRegistrationRepository`) thay vì 1 interface khổng lồ. | `TrainingAdminController` và `RosterAndReportService` không phụ thuộc dư thừa vào `IStudentRepository`. |
-| **DIP** *(Dependency Inversion)* | Tầng điều phối và dịch vụ chỉ phụ thuộc vào `<<interface>>` (`I*Repository`, `IRegistrationRule`) thay vì `Sql*Repository`. | Dễ viết Unit Test với Mock/Stub cho 6 quy chế và luồng đăng ký mà không cần bật DB thật. |
-| **GRASP — Information Expert** | `DotDangKy` tự kiểm tra `isOpen()`/hạn mức tín chỉ; `HocPhan` kiểm tra `checkPrerequisites()`; `LopHocPhan` tự kiểm tra chỗ trống/thiếu sĩ số; `LichHoc` tự kiểm tra `conflictsWith()`. | Logic nằm sát dữ liệu sở hữu, tránh *Feature Envy* (lạm dụng gọi getter ở Service). |
-| **High Cohesion & Low Coupling** | Domain Layer không phụ thuộc ngược vào Controller/Service/Repository; chiều phụ thuộc một chiều không chu trình: `Boundary -> Controller -> Service -> Repository Interface -> Domain`. | Dễ bảo trì từng tầng và mở đường trực tiếp cho Layered Architecture ở Lab 05. |
-
-### 6.2. Ma trận Truy vết Đáp ứng Yêu cầu (`UC01`–`UC09`, `F01`–`F12`, `QT01`–`QT08`)
-
-#### Bảng 6.2a. Ma trận Truy vết Ca sử dụng (`UC01`–`UC09`) & Chức năng (`F01`–`F12`) $\rightarrow$ Design Classes
-
-| Mã UC | System Functions | Lớp điều phối & Nghiệp vụ xử lý | Thực thể miền & Repository tham gia |
-| :---: | :---: | :--- | :--- |
-| **`UC01`** | `F06`, `F07` | `RegistrationController.searchOpenSections()` | `ISectionRepository`, `LopHocPhan`, `HocPhan`, `LichHoc` |
-| **`UC02`**, **`UC03`** | `F09`, `F10` | `RegistrationController.registerSection()`, `RuleValidationService.validateRegistration()`, 6 lớp `IRegistrationRule` | `IStudentRepository`, `IPeriodRepository`, `ISectionRepository`, `IRegistrationRepository`, `SinhVien`, `KetQuaHocTap`, `DotDangKy`, `LopHocPhan`, `HocPhan`, `LichHoc`, `PhieuDangKyHocPhan` |
-| **`UC04`** | `F09`, `F11`, `F12` | `RegistrationController.dropSection()`, `RegistrationController.switchSection()`, `RuleValidationService.validateDropOrSwitch()` | `IPeriodRepository`, `ISectionRepository`, `IRegistrationRepository`, `DotDangKy`, `LopHocPhan`, `HocPhan`, `LichHoc`, `PhieuDangKyHocPhan` |
-| **`UC05`** | `F08` | `RegistrationController.getStudentTimetable()` | `IRegistrationRepository`, `PhieuDangKyHocPhan`, `LopHocPhan`, `HocPhan`, `LichHoc` |
-| **`UC06`** | `F01` | `TrainingAdminController.configurePeriod()` | `IPeriodRepository`, `CanBoDaoTao`, `DotDangKy` |
-| **`UC07`** | `F02` | `TrainingAdminController.addNewSection()`, `updateSection()`, `adjustSectionCapacity()` | `IPeriodRepository`, `ISectionRepository`, `CanBoDaoTao`, `LopHocPhan`, `LichHoc` |
-| **`UC08`** | `F03` | `TrainingAdminController.viewEnrollmentStatistics()`, `viewUnderEnrolledSections()`, `RosterAndReportService.generateEnrollmentStats()`, `getUnderEnrolledSections()` | `ISectionRepository`, `IRegistrationRepository`, `LopHocPhan` (`isUnderEnrolled()`), `HocPhan` |
-| **`UC09`** | `F04`, `F05` | `TrainingAdminController.decideUnderEnrolledSection()`, `finalizeRegistrationPeriod()`, `RosterAndReportService.closeSectionAndCancelRegistrations()`, `confirmSectionKeepOpen()`, `finalizePeriodAndExportRosters()` | `IPeriodRepository`, `ISectionRepository`, `IRegistrationRepository`, `DotDangKy` (`closePeriod()`, `finalizePeriod()`), `LopHocPhan` (`cancelSection()`, `confirmOpen()`), `PhieuDangKyHocPhan` (`markAsCancelledByAdmin()`) |
-
-#### Bảng 6.2b. Ma trận Truy vết 8 Quy tắc Nghiệp vụ (`QT01`–`QT08`) vào Cơ chế Thực thi
-
-| Mã QT | Lớp & Phương thức thực thi trực tiếp |
-| :---: | :--- |
-| **`QT01`** | `PeriodOpenRule.validate()` $\rightarrow$ `DotDangKy.isOpen(thoiDiem)` |
-| **`QT02`** | `PrerequisiteRule.validate()` $\rightarrow$ `SinhVien.getDsMaHocPhanDaDat()`, `HocPhan.checkPrerequisites()` |
-| **`QT03`** | `CreditLimitRule.validate()` $\rightarrow$ `DotDangKy.isWithinMaxCredits()`, `isWithinMinCredits()` |
-| **`QT04`** | `ScheduleConflictRule.validate()` $\rightarrow$ `LopHocPhan.hasScheduleConflict()`, `LichHoc.conflictsWith()` |
-| **`QT05`** | `CapacityRule.validate()` $\rightarrow$ `LopHocPhan.hasAvailableSlot()`, `SqlSectionRepository.atomicIncrementEnrollment()` (`WHERE si_so_hien_tai < si_so_toi_da`) |
-| **`QT06`** | `DuplicateCourseRule.validate()` $\rightarrow$ đối chiếu `HocPhan.getMaHocPhan()` trên các `PhieuDangKyHocPhan` đang `REGISTERED` |
-| **`QT07`** | `RegistrationController.dropSection()` / `switchSection()` $\rightarrow$ `PhieuDangKyHocPhan.markAsDropped()`, `SqlSectionRepository.atomicDecrementEnrollment()` *(trong cùng ACID Transaction)* |
-| **`QT08`** | `RosterAndReportService.finalizePeriodAndExportRosters()` $\rightarrow$ `DotDangKy.finalizePeriod()` *(khóa chỉ đọc trạng thái `FINALIZED`)* |
-
-### 6.3. Nhận diện Rủi ro Kỹ thuật và Phương án Kiểm soát
-
-* **Rủi ro tranh chấp đồng thời (`Race Condition`) tại chỗ cuối (`QT05`):** Nếu chỉ kiểm tra `CapacityRule` ở bộ nhớ ứng dụng, hai sinh viên cùng bấm đăng ký chỗ cuối đồng thời đều thấy còn 1 chỗ. Phương án kiểm soát là dùng `ISectionRepository.atomicIncrementEnrollment(maLop)` thực thi câu lệnh cập nhật nguyên tử có điều kiện (`UPDATE ... SET si_so_hien_tai = si_so_hien_tai + 1 WHERE ma_lop = ? AND si_so_hien_tai < si_so_toi_da`) ngay trong giao dịch CSDL.
-* **Toàn vẹn giao dịch khi đổi lớp (`QT07`) và hủy lớp thiếu sĩ số (`UC09`):** `switchSection()` (giữ chỗ lớp mới + hủy phiếu cũ + hoàn chỗ lớp cũ) và `closeSectionAndCancelRegistrations()` (chuyển lớp `CANCELLED` + hủy hàng loạt phiếu liên quan) phải nằm trong một giao dịch ACID để rollback toàn phần nếu một bước gặp sự cố.
-
-### 6.4. Bảng Tự Đánh giá Thiết kế (5 Vấn đề Phát hiện & Điều chỉnh)
+### 6.1. Bảng Tự Đánh giá Thiết kế (5 Vấn đề Phát hiện & Điều chỉnh)
 
 | STT | Vấn đề phát hiện trong quá trình thiết kế | Cách điều chỉnh | Lý do kỹ thuật |
 | :---: | :--- | :--- | :--- |
@@ -238,7 +193,7 @@
 | **4** | Kiểm tra `LopHocPhan.hasAvailableSlot()` tại tầng Service rồi mới lưu sẽ không chống được tranh chấp chỗ cuối khi 1.500–2.000 SV truy cập đồng thời (`NFR01`, `NFR02`). | Giữ `CapacityRule` để lọc sớm các lớp đã đầy rõ ràng, nhưng giao quyền chốt giữ chỗ cuối cùng cho `ISectionRepository.atomicIncrementEnrollment()` ở tầng CSDL. | Bảo đảm tuyệt đối **0% vượt sĩ số tối đa (`QT05`)** mà không gây nghẽn khóa bảng diện rộng. |
 | **5** | `RegistrationController` hiện gọi trực tiếp `RuleValidationService` và 4 `I*Repository` để điều phối đăng ký, hủy/đổi lớp (thay vì thêm lớp trung gian `RegistrationService`). | **Giữ `RegistrationController` gọn cho phạm vi 4 UC lõi** nhưng tách sẵn hợp đồng `RuleValidationService` và `I*Repository` để dễ tách thêm `RegistrationService` khi mở rộng sang Lab 05 hoặc khi thêm luồng thông báo/học phí. | Cân bằng giữa độ gọn của mô hình học thuật OOAD (tránh lớp trung gian rỗng *pass-through*) và khả năng nâng cấp kiến trúc phân tầng ở Lab 05. |
 
-### 6.5. Checklist Tự Đánh giá Thiết kế (10 Tiêu chí chuẩn `Lab03_OOAD.md`)
+### 6.2. Checklist Tự Đánh giá Thiết kế (10 Tiêu chí chuẩn `Lab03_OOAD.md`)
 
 1. [x] Mỗi lớp có trách nhiệm nghiệp vụ duy nhất, phân định rõ giữa 4 tầng (`Boundary`, `Controller`, `Service & Rule`, `Repository`, `Domain`).
 2. [x] Không bỏ sót trách nhiệm nào trong luồng tra cứu, đăng ký, hủy/đổi lớp, cấu hình đợt, điều tiết sĩ số và chốt danh sách (`F01`–`F12`, `UC01`–`UC09`).
@@ -249,4 +204,4 @@
 7. [x] Bao quát đầy đủ 4 nhóm ngoại lệ cốt lõi (`QT01`/`QT08`, `QT02`–`QT04`/`QT06`, tranh chấp `QT05`, lỗi giao dịch `NFR02`).
 8. [x] Thiết kế nhất quán hoàn toàn với Use Case (`UC01`–`UC09`), `System Functions` (`F01`–`F12`) và 8 Domain Concepts ở Phần A.
 9. [x] Phân bổ đúng tầng kiến trúc làm đầu vào trực tiếp cho Sequence/Communication/State Machine ở Lab 04 và Layered/REST API ở Lab 05.
-10. [x] Mọi quyết định bổ sung, tinh chỉnh hoặc đánh đổi lớp đều có lý do kỹ thuật rõ ràng trong Mục 1 và Mục 6.4.
+10. [x] Mọi quyết định bổ sung, tinh chỉnh hoặc đánh đổi lớp đều có lý do kỹ thuật rõ ràng trong Mục 1 và Mục 6.1.
