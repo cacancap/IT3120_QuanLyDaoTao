@@ -114,7 +114,7 @@ Các quy tắc sau được neo từ Lab 02 sang toàn bộ các mô hình thi�
 | Yêu cầu chức năng (Functional Req.) | `FR01`–`FR12` | Hành vi hệ thống phải đáp ứng (gắn mức ưu tiên MoSCoW) |
 | Yêu cầu phi chức năng (NFR) | `NFR01`–`NFR07` | Hiệu năng, toàn vẹn đồng thời, khả dụng, dễ sử dụng, bảo mật, bảo trì, sao lưu & truy vết |
 | System Use Case | `UC01`–`UC10` | Tổng quan toàn hệ thống; đặc tả chi tiết 4 UC đại diện (`UC02`, `UC04`, `UC07`, `UC09`) |
-| Chức năng hệ thống (System Functions) | `F01`–`F14` | Cây phân rã chức năng cấp lá ($\ge 10$ chức năng) ở Lab 02 |
+| Chức năng hệ thống (System Functions) | `F01`–`F13` | Cây phân rã chức năng cấp lá ($\ge 10$ chức năng) ở Lab 02 |
 
 ---
 

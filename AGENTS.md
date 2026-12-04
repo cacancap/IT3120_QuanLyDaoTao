@@ -37,7 +37,7 @@ Nhóm gồm sinh viên đang học Phân tích và Thiết kế Hướng đối 
 * Mô hình `AS-IS`, bảng `Pain Points` (`PP01`–`PP05`), mô hình `TO-BE` (có sơ đồ quy trình / BPMN Swimlane + phân tích GAP), bảng luồng ngoại lệ và 8 quy tắc nghiệp vụ `QT01`–`QT08`.
 * Danh mục `Business Requirements` (`BR01`–`BR05`), `Functional Requirements` (`FR01`–`FR12`, ưu tiên MoSCoW), `Non-functional Requirements` (`NFR01`–`NFR07`, có tiêu chí kiểm chứng) và mô tả phạm vi/ranh giới hệ thống.
 * `System Use Case List` (`UC01`–`UC10`), sơ đồ `Use Case Diagram (UML)` (có `<<include>>`/`<<extend>>`) và **đặc tả chi tiết 4 UC đại diện (`UC02`, `UC04`, `UC07`, `UC09`)**.
-* Cây phân rã chức năng (`Functional Decomposition` tối thiểu **10 System Functions**, đề xuất `F01`–`F14`), `System Function List` và **Ma trận truy vết toàn diện** `BR -> FR/NFR -> UC -> Functions`.
+* Cây phân rã chức năng (`Functional Decomposition` tối thiểu **10 System Functions**, đề xuất `F01`–`F13`), `System Function List` và **Ma trận truy vết toàn diện** `BR -> FR/NFR -> UC -> Functions`.
 
 ### Lab 03 — Phân tích miền và Thiết kế lớp (`labs/lab-03/`)
 * **Phần A (Structural Analysis):** `Noun/Verb Extraction` $\rightarrow$ `Noun Dictionary` $\rightarrow$ `Domain Model / Concept Map` $\rightarrow$ `Multiplicity` $\rightarrow$ `Analysis Class Diagram` $\rightarrow$ `Object Diagram` (kịch bản cụ thể) $\rightarrow$ Đối chiếu `System Functions` với `Domain Concepts`.
