@@ -9,10 +9,10 @@
 ## 1. Phạm vi và Ranh giới Hệ thống
 
 * **Trong phạm vi (In-Scope — 2 tầng):**
-  * *Tầng tổng quan toàn hệ thống:* Hỗ trợ 3 tác nhân chính (`Sinh viên`, `Cán bộ Phòng Đào tạo`, `Giảng viên`) bao phủ trọn vòng đời từ cấu hình đợt đăng ký, công bố lớp mở, tra cứu, đăng ký/hủy/đổi lớp, xem thời khóa biểu đến theo dõi sĩ số và chốt danh sách lớp chính thức.
+  * *Tầng tổng quan toàn hệ thống:* Hỗ trợ 2 tác nhân tương tác chính (`Sinh viên`, `Cán bộ Phòng Đào tạo`) bao phủ trọn vòng đời từ cấu hình đợt đăng ký, công bố lớp mở, tra cứu, đăng ký/hủy/đổi lớp, xem thời khóa biểu đến theo dõi sĩ số, chốt và xuất danh sách lớp chính thức.
   * *Tầng trọng tâm thiết kế chi tiết:* **Phân hệ Sinh viên** kết hợp các luồng quản lý lớp mở và chốt danh sách của `Cán bộ Phòng Đào tạo` (`UC02`, `UC04`, `UC07`, `UC09`).
   * *Giả định đầu vào:* Hồ sơ sinh viên, tài khoản xác thực và lịch sử học phần đã đạt (dùng kiểm tra tiên quyết `QT02`) được đồng bộ sẵn trong cơ sở dữ liệu nội bộ của hệ thống trước khi mở đợt.
-* **Ngoài phạm vi (Out-of-Scope):** Xây dựng chương trình đào tạo, nhập điểm và xét cảnh báo học vụ, thu học phí/cổng thanh toán trực tuyến, xếp thời khóa biểu và phòng học tự động, ứng dụng di động gốc.
+* **Ngoài phạm vi (Out-of-Scope):** Phân hệ đăng nhập và tra cứu riêng cho Giảng viên (Giảng viên chỉ nhận danh sách lớp xuất ra ngoại tuyến sau `QT08`; thông tin giảng viên chỉ lưu dạng thuộc tính mô tả trên lớp học phần), xây dựng chương trình đào tạo, nhập điểm và xét cảnh báo học vụ, thu học phí/cổng thanh toán trực tuyến, xếp thời khóa biểu và phòng học tự động, ứng dụng di động gốc.
 
 ---
 
@@ -24,13 +24,13 @@
 | **`BR02`** | Tự động hóa kiểm tra quy chế đào tạo (`QT01`–`QT07`), kiểm soát sĩ số nguyên tử và bảo toàn lớp cũ khi hủy/đổi lớp. | **100%** yêu cầu đăng ký/đổi lớp được kiểm tra tự động trước khi lưu; tỷ lệ lỗi quy chế giảm từ 15–20% xuống **$< 1\%$**; **0%** vượt sĩ số tối đa; đổi lớp lỗi luôn giữ nguyên lớp cũ. | `PP02`, `PP05` · `UN03`, `UN04`, `UN06`, `UN08` | `P03`, `P04` |
 | **`BR03`** | Minh bạch hóa danh mục lớp mở, số chỗ còn trống và Thời khóa biểu cá nhân theo thời gian thực. | Phản hồi tra cứu lớp mở **$\le 2$ giây**; sĩ số trống và Thời khóa biểu cập nhật tức thời ngay sau mỗi thao tác thành công. | `PP01`, `PP04` · `UN01`, `UN05`, `UN07` | `P02`, `P05` |
 | **`BR04`** | Tập trung hóa việc cấu hình đợt đăng ký, quy tắc học vụ và danh mục lớp học phần mở cho Cán bộ Phòng Đào tạo. | Mọi thiết lập khung giờ đợt, chỉ tiêu lớp mở và cập nhật sĩ số tối đa có hiệu lực tức thời, đồng bộ ngay lên cổng đăng ký. | `PP03`, `PP05` · `UN06`, `UN07` | `P01` |
-| **`BR05`** | Hỗ trợ theo dõi sĩ số, xử lý lớp thiếu sĩ số tối thiểu, chốt kết quả chỉ đọc (`QT08`) và bàn giao danh sách chính thức. | Rút thời gian chốt danh sách lớp từ 3–5 ngày xuống **$< 1$ ngày**; Giảng viên nhận lịch dạy và danh sách chính xác ngay sau chốt đợt. | `PP03`, `PP04` · `UN08`, `UN09`, `UN10` | `P06` |
+| **`BR05`** | Hỗ trợ theo dõi sĩ số, xử lý lớp thiếu sĩ số tối thiểu, chốt kết quả chỉ đọc (`QT08`) và xuất danh sách lớp chính thức. | Rút thời gian chốt danh sách lớp từ 3–5 ngày xuống **$< 1$ ngày**; xuất tệp danh sách chính thức chính xác ngay sau chốt đợt. | `PP03`, `PP04` · `UN08` | `P06` |
 
 ---
 
-## 3. Yêu cầu Hệ thống (`FR01`–`FR12` & `NFR01`–`NFR07`)
+## 3. Yêu cầu Hệ thống (`FR01`–`FR11` & `NFR01`–`NFR07`)
 
-### 3.1. Yêu cầu Chức năng (`FR01`–`FR12`)
+### 3.1. Yêu cầu Chức năng (`FR01`–`FR11`)
 
 | Mã | Tên chức năng | Mô tả hành vi hệ thống | Tác nhân | Ưu tiên |
 | :---: | :--- | :--- | :--- | :---: |
@@ -45,7 +45,6 @@
 | **`FR09`** | Quản lý danh mục lớp học phần mở | Thêm, sửa, nhập hàng loạt hoặc cập nhật thông tin lớp mở (mã lớp, lịch học, phòng học, giảng viên, sĩ số tối thiểu/tối đa) đồng bộ tức thời. | Cán bộ Phòng Đào tạo | Must |
 | **`FR10`** | Theo dõi tình hình sĩ số đăng ký | Xem thống kê số lượng đã đăng ký so với sĩ số tối thiểu/tối đa của từng lớp theo thời gian thực để phát hiện lớp đầy hoặc lớp vắng. | Cán bộ Phòng Đào tạo | Should |
 | **`FR11`** | Chốt danh sách và hủy lớp không đủ sĩ số | Đóng cổng đăng ký, lọc và hủy lớp không đạt sĩ số tối thiểu (gỡ khỏi lịch sinh viên liên quan), khóa kết quả chỉ đọc (`QT08`) và xuất danh sách chính thức. | Cán bộ Phòng Đào tạo | Must |
-| **`FR12`** | Xem lịch giảng dạy và danh sách sinh viên lớp | Cho phép Giảng viên xem lịch giảng dạy cá nhân và danh sách sinh viên chính thức của các lớp học phần được phân công sau khi chốt đợt. | Giảng viên | Should |
 
 ### 3.2. Ánh xạ Business Requirements $\leftrightarrow$ Functional Requirements
 
@@ -55,7 +54,7 @@
 | **`BR02`** | `FR03`, `FR04`, `FR05`, `FR06` | Hệ thống tự động kiểm tra đầy đủ `QT01`–`QT07`, giữ chỗ nguyên tử và bảo toàn lớp cũ khi đổi lớp không thành công. |
 | **`BR03`** | `FR01`, `FR02`, `FR07` | Hiển thị tức thời danh mục lớp mở, chỗ trống thực tế, kết quả đăng ký và lưới Thời khóa biểu tuần. |
 | **`BR04`** | `FR08`, `FR09` | Cán bộ Phòng Đào tạo cấu hình tập trung đợt đăng ký, quy tắc học vụ và quản lý danh mục lớp học phần mở đồng bộ tức thời. |
-| **`BR05`** | `FR10`, `FR11`, `FR12` | Hỗ trợ theo dõi sĩ số, hủy lớp thiếu sĩ số, khóa chốt danh sách chỉ đọc trong $< 1$ ngày và cung cấp danh sách chính thức cho Giảng viên. |
+| **`BR05`** | `FR10`, `FR11` | Hỗ trợ theo dõi sĩ số, hủy lớp thiếu sĩ số, khóa chốt danh sách chỉ đọc và xuất tệp danh sách chính thức trong $< 1$ ngày. |
 
 ### 3.3. Yêu cầu Phi chức năng (`NFR01`–`NFR07`)
 
@@ -65,7 +64,7 @@
 | **`NFR02`** | Toàn vẹn & Đồng thời | Giao dịch đăng ký/hủy/đổi lớp bảo đảm tính nguyên tử (atomic): **0% vượt sĩ số tối đa** khi tranh chấp chỗ cuối (`QT05`), giữ nguyên lớp cũ nếu đổi lớp thất bại (`QT07`), chống gửi trùng lặp. | Kiểm thử đồng thời gửi 50 yêu cầu vào lớp chỉ còn 1 chỗ trống; xác nhận chỉ đúng 1 yêu cầu thành công. |
 | **`NFR03`** | Khả dụng | Duy trì thời gian hoạt động **$\ge 99\%$** trong suốt khung giờ mở đợt đăng ký/điều chỉnh; có cơ chế giới hạn lưu lượng tránh sập hệ thống khi tải tăng đột biến. | Giám sát uptime và kiểm thử tải đột biến (spike test) kèm cơ chế phục hồi dịch vụ. |
 | **`NFR04`** | Dễ sử dụng | Sinh viên hoàn tất một lượt đăng ký hợp lệ trong **$\le 5$ phút**; thông báo lỗi nêu rõ nguyên nhân (mã môn thiếu, kíp trùng, hết chỗ); Thời khóa biểu hiển thị trực quan theo tuần. | Thử nghiệm thực tế với 20 sinh viên (theo kế hoạch MVP Lab 01); đo thời gian và mức hiểu lỗi. |
-| **`NFR05`** | Bảo mật & Phân quyền | Truyền tải dữ liệu qua HTTPS/TLS; phân quyền chặt theo 3 vai trò (`Sinh viên`, `Cán bộ Phòng Đào tạo`, `Giảng viên`); khóa chỉnh sửa ở tầng máy chủ sau khi chốt đợt (`QT08`). | Kiểm tra cấu hình HTTPS và kiểm thử truy cập trái phép chức năng quản trị hoặc dữ liệu sinh viên khác. |
+| **`NFR05`** | Bảo mật & Phân quyền | Truyền tải dữ liệu qua HTTPS/TLS; phân quyền chặt theo 2 vai trò (`Sinh viên`, `Cán bộ Phòng Đào tạo`); khóa chỉnh sửa ở tầng máy chủ sau khi chốt đợt (`QT08`). | Kiểm tra cấu hình HTTPS và kiểm thử truy cập trái phép chức năng quản trị hoặc dữ liệu sinh viên khác. |
 | **`NFR06`** | Bảo trì & Mở rộng | Kiến trúc phân lớp rõ ràng, tách riêng khối kiểm tra quy chế học vụ khỏi giao diện và tầng dữ liệu để dễ cập nhật khi quy chế thay đổi. | Thử bổ sung hoặc sửa một quy tắc kiểm tra học vụ mà không phải sửa giao diện hay tầng lưu trữ. |
 | **`NFR07`** | Sao lưu & Truy vết | Sao lưu dữ liệu hằng ngày và tự động trước/sau khi chốt danh sách (`QT08`); ghi nhật ký (audit log) đầy đủ mọi thao tác đăng ký, hủy/đổi lớp và sửa sĩ số. | Kiểm tra lịch sao lưu, thử khôi phục dữ liệu và đối soát nhật ký thao tác mẫu. |
 
@@ -76,14 +75,14 @@
 | Bên liên quan | Phân loại | Actor hệ thống | Vai trò và trách nhiệm |
 | :--- | :--- | :--- | :--- |
 | **Sinh viên** | Primary | `Sinh viên` | Trực tiếp tra cứu lớp mở, đăng ký, hủy/đổi lớp và theo dõi kết quả cùng Thời khóa biểu cá nhân. |
-| **Cán bộ Phòng Đào tạo** | Primary | `Cán bộ Phòng Đào tạo` | Cấu hình đợt đăng ký, quản lý danh mục lớp mở, theo dõi sĩ số, hủy lớp thiếu sĩ số và chốt danh sách chính thức. |
-| **Giảng viên** | Primary | `Giảng viên` | Tra cứu lịch giảng dạy và xem/tải danh sách sinh viên chính thức của các lớp được phân công sau khi chốt đợt. |
+| **Cán bộ Phòng Đào tạo** | Primary | `Cán bộ Phòng Đào tạo` | Cấu hình đợt đăng ký, quản lý danh mục lớp mở, theo dõi sĩ số, hủy lớp thiếu sĩ số, chốt và xuất danh sách chính thức. |
+| **Giảng viên** | Secondary | *(Không tương tác trực tiếp)* | Bên thụ hưởng nhận lịch dạy và danh sách sinh viên chính thức xuất ra ngoại tuyến sau khi chốt đợt. |
 | **Ban Giám hiệu / Khoa chuyên môn** | Secondary | *(Không tương tác trực tiếp)* | Phê duyệt kế hoạch mở đợt, điều phối mở thêm lớp/hủy lớp đặc thù và giám sát chất lượng vận hành. |
 | **Hệ thống Hồ sơ & Kết quả học tập ngoài** | External | *(Không tích hợp trực tiếp ở phiên bản này)* | Dữ liệu tài khoản và bảng điểm tiên quyết được đồng bộ sẵn vào CSDL nội bộ trước khi mở đợt. |
 
 ---
 
-## 5. Mô hình Use Case Hệ thống (`UC01`–`UC10`)
+## 5. Mô hình Use Case Hệ thống (`UC01`–`UC09`)
 
 ### 5.1. Sơ đồ Use Case Tổng quan
 
@@ -92,7 +91,7 @@
   * `UC02` **`<<include>>`** `UC03`: Mọi thao tác đăng ký lớp học phần đều bắt buộc chạy qua bước kiểm tra quy chế (`QT01`–`QT06`).
   * `UC04` **`<<extend>>`** `UC05`: Từ màn hình xem kết quả & Thời khóa biểu (`UC05`), sinh viên có thể tùy chọn thực hiện hủy hoặc đổi lớp đã đăng ký (`UC04`) khi đợt còn mở.
 
-### 5.2. Danh mục 10 System Use Cases (`UC01`–`UC10`)
+### 5.2. Danh mục 9 System Use Cases (`UC01`–`UC09`)
 
 | Mã UC | Tên Use Case | Tác nhân chính | FR liên quan | Ưu tiên | Mô tả tóm tắt |
 | :---: | :--- | :--- | :---: | :---: | :--- |
@@ -105,7 +104,6 @@
 | **`UC07`** | Quản lý danh mục lớp học phần mở | Cán bộ Phòng Đào tạo | `FR09` | Must | Thêm, sửa, nhập hàng loạt lớp mở và điều chỉnh sĩ số tối đa đồng bộ tức thời. |
 | **`UC08`** | Theo dõi tình hình sĩ số đăng ký | Cán bộ Phòng Đào tạo | `FR10` | Should | Xem thống kê tỷ lệ lấp đầy từng lớp theo thời gian thực để điều tiết mở/tăng chỗ. |
 | **`UC09`** | Chốt danh sách & hủy lớp thiếu sĩ số | Cán bộ Phòng Đào tạo | `FR11` | Must | Đóng cổng, lọc và hủy lớp thiếu sĩ số tối thiểu, khóa chỉ đọc (`QT08`) và xuất danh sách. |
-| **`UC10`** | Xem lịch giảng dạy & danh sách lớp chính thức | Giảng viên | `FR12` | Should | Xem lịch giảng dạy và tải danh sách sinh viên chính thức sau khi đợt được chốt. |
 
 ### 5.3. Đặc tả chi tiết 4 Use Case cốt lõi (`UC02`, `UC04`, `UC07`, `UC09`)
 
@@ -218,7 +216,7 @@
 | Mục | Nội dung đặc tả chi tiết |
 | :--- | :--- |
 | **Mã & Tên Use Case** | `UC09` — Chốt danh sách và hủy lớp không đủ sĩ số (*Finalize Registration & Cancel Under-enrolled Sections*) |
-| **Tác nhân chính** | Cán bộ Phòng Đào tạo *(Giảng viên nhận kết quả qua `UC10`)* |
+| **Tác nhân chính** | Cán bộ Phòng Đào tạo |
 | **Tiền điều kiện** | Đợt đăng ký đã kết thúc thời hạn hoặc sẵn sàng đóng cổng; hệ thống đã ghi nhận dữ liệu đăng ký của sinh viên. |
 | **Hậu điều kiện** | Đợt chuyển trạng thái `FINALIZED` (chỉ đọc theo `QT08`); các lớp bị hủy chuyển `CANCELLED` và gỡ khỏi Thời khóa biểu sinh viên liên quan; danh sách lớp chính thức được kết xuất. |
 | **Sự kiện kích hoạt** | Cán bộ mở màn hình quản lý đợt và bắt đầu quy trình đóng cổng, rà soát chốt danh sách. |
@@ -235,7 +233,7 @@
 | **5** | Cán bộ Phòng Đào tạo | Rà soát, tích chọn các lớp cần hủy và bấm `"Xác nhận hủy lớp"`. |
 | **6** | Hệ thống | Chuyển trạng thái các lớp được chọn sang `CANCELLED`, gỡ lớp khỏi danh sách đăng ký của sinh viên liên quan, tính lại tổng tín chỉ và ghi nhật ký. |
 | **7** | Cán bộ Phòng Đào tạo | Bấm nút `"Chốt và xuất danh sách lớp chính thức"`. |
-| **8** | Hệ thống | Sao lưu dữ liệu (`NFR07`), chuyển trạng thái đợt sang `FINALIZED` (khóa chỉ đọc theo `QT08`), kết xuất danh sách chính thức và mở quyền xem cho `Giảng viên` (`UC10`). |
+| **8** | Hệ thống | Sao lưu dữ liệu (`NFR07`), chuyển trạng thái đợt sang `FINALIZED` (khóa chỉ đọc theo `QT08`) và kết xuất tệp danh sách chính thức phục vụ bàn giao ngoại tuyến. |
 
 **Luồng mở rộng / Ngoại lệ (Alternative & Exception Flows):**
 
@@ -257,4 +255,4 @@
 | **`BR02`** | `FR03`, `FR04`, `FR05`, `FR06` | `NFR01`, `NFR02`, `NFR06` | `UC02`, `UC03`, `UC04` | Kiểm tra tự động `QT01`–`QT07`, khóa chỗ nguyên tử và bảo toàn lớp cũ (lỗi $< 1\%$, 0% vượt sĩ số). |
 | **`BR03`** | `FR01`, `FR02`, `FR07` | `NFR01`, `NFR04` | `UC01`, `UC05` | Hiển thị tức thời lớp mở, chỗ trống ($\le 2$ giây), kết quả đăng ký và Thời khóa biểu tuần. |
 | **`BR04`** | `FR08`, `FR09` | `NFR05`, `NFR07` | `UC06`, `UC07` | Cấu hình tập trung đợt đăng ký và quản lý lớp học phần mở đồng bộ tức thời cho Phòng Đào tạo. |
-| **`BR05`** | `FR10`, `FR11`, `FR12` | `NFR05`, `NFR07` | `UC08`, `UC09`, `UC10` | Theo dõi sĩ số, hủy lớp thiếu sĩ số, khóa chốt chỉ đọc (`QT08`) trong $< 1$ ngày và giao Giảng viên. |
+| **`BR05`** | `FR10`, `FR11` | `NFR05`, `NFR07` | `UC08`, `UC09` | Theo dõi sĩ số, hủy lớp thiếu sĩ số, khóa chốt chỉ đọc (`QT08`) và xuất danh sách chính thức trong $< 1$ ngày. |

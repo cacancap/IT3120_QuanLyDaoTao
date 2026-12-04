@@ -18,13 +18,13 @@ Hướng giải quyết được xem xét là xây dựng **Hệ thống Đăng 
 
 | Tầng phạm vi | Đối tượng & Nội dung bao phủ | Mục đích sử dụng |
 | :--- | :--- | :--- |
-| **Tầng 1 — Tổng quan toàn hệ thống** | **3 Tác nhân:** `Sinh viên`, `Cán bộ Phòng Đào tạo`, `Giảng viên`.<br>**6 Quy trình (`P01`–`P06`):** Mở đợt $\rightarrow$ Tra cứu lớp $\rightarrow$ Đăng ký & kiểm tra quy chế $\rightarrow$ Hủy/Đổi lớp $\rightarrow$ Theo dõi kết quả & TKB $\rightarrow$ Theo dõi sĩ số & Chốt danh sách. | Dùng cho `User Needs`, `Business Modeling`, `Use Case tổng quan`, `Domain Model`. |
+| **Tầng 1 — Tổng quan toàn hệ thống** | **2 Tác nhân chính:** `Sinh viên`, `Cán bộ Phòng Đào tạo`.<br>**6 Quy trình (`P01`–`P06`):** Mở đợt $\rightarrow$ Tra cứu lớp $\rightarrow$ Đăng ký & kiểm tra quy chế $\rightarrow$ Hủy/Đổi lớp $\rightarrow$ Theo dõi kết quả & TKB $\rightarrow$ Theo dõi sĩ số, Chốt & xuất danh sách bàn giao ngoại tuyến cho giảng viên. | Dùng cho `User Needs`, `Business Modeling`, `Use Case tổng quan`, `Domain Model`. |
 | **Tầng 2 — Trọng tâm thiết kế chi tiết** | **Phân hệ Sinh viên** với **4 Use Case lõi:** Tra cứu lớp mở; Đăng ký lớp học phần (`QT01`–`QT06`); Hủy/Đổi lớp học phần (`QT01`, `QT07`); Xem kết quả & Thời khóa biểu cá nhân. | Dùng cho đặc tả UC chi tiết, Design Class & Collaboration (Lab 03), Behavioral Models (Lab 04), REST API (Lab 05). |
-| **Ngoài phạm vi (Out-of-Scope)** | Xây dựng chương trình đào tạo; nhập điểm & xét cảnh báo học vụ; thu học phí & kế toán; xếp TKB/phòng tự động; ứng dụng mobile gốc; triển khai đa vùng. | Giới hạn ranh giới để mô hình thiết kế tập trung và khả thi. |
+| **Ngoài phạm vi (Out-of-Scope)** | Phân hệ đăng nhập/tra cứu riêng cho Giảng viên (chỉ nhận danh sách xuất ngoại tuyến); xây dựng chương trình đào tạo; nhập điểm & xét cảnh báo học vụ; thu học phí & kế toán; xếp TKB/phòng tự động; ứng dụng mobile gốc; triển khai đa vùng. | Giới hạn ranh giới để mô hình thiết kế tập trung và khả thi. |
 
 ---
 
-## 2. Các bên liên quan & 10 Nhu cầu Người dùng (`UN01`–`UN10`)
+## 2. Các bên liên quan & 8 Nhu cầu Người dùng (`UN01`–`UN08`)
 
 > **Khái niệm môn học:** **Nhu cầu người dùng (*User Need*)** mô tả kỳ vọng, mục tiêu và lý do mà người dùng muốn đạt được ở góc nhìn nghiệp vụ (*tập trung vào hành động/mục tiêu*), chưa phải danh sách tính năng kỹ thuật của phần mềm. Tài liệu dùng làm đầu vào trực tiếp để xác định `User Problem Statement` ở Mục 4 và `Business Requirements` ở Lab 02.
 
@@ -33,10 +33,11 @@ Hướng giải quyết được xem xét là xây dựng **Hệ thống Đăng 
 | STT | Bên liên quan | Vai trò | Lợi ích kỳ vọng |
 | :---: | :--- | :--- | :--- |
 | 1 | **Sinh viên** | Người sử dụng trực tiếp chính trong các đợt đăng ký đầu kỳ và điều chỉnh. | Nắm được chỗ trống lớp mở, đăng ký/điều chỉnh lớp nhanh, nhận cảnh báo quy chế tức thì và theo dõi TKB cá nhân. |
-| 2 | **Cán bộ Phòng Đào tạo** | Đơn vị tổ chức, vận hành quy chế tín chỉ và quản lý kế hoạch lớp học phần toàn trường. | Thiết lập đợt và quy tắc tập trung, cập nhật lớp mở đồng bộ, giảm tải nhập liệu Excel và chốt danh sách lớp đúng hạn. |
-| 3 | **Giảng viên** | Người trực tiếp giảng dạy các lớp học phần trong học kỳ. | Nhận lịch giảng dạy và danh sách sinh viên chính thức của lớp phụ trách nhanh chóng, chính xác sau khi chốt đợt. |
+| 2 | **Cán bộ Phòng Đào tạo** | Đơn vị tổ chức, vận hành quy chế tín chỉ và quản lý kế hoạch lớp học phần toàn trường. | Thiết lập đợt và quy tắc tập trung, cập nhật lớp mở đồng bộ, giảm tải nhập liệu Excel và chốt/xuất danh sách lớp đúng hạn. |
 
-### 2.2. Danh sách 10 User Needs (`UN01`–`UN10`)
+*(Ghi chú: `Giảng viên` là bên thụ hưởng gián tiếp nhận danh sách lớp xuất ra ngoại tuyến sau chốt đợt, không phải người dùng tương tác trực tiếp trên hệ thống ở phạm vi đồ án này).*
+
+### 2.2. Danh sách 8 User Needs (`UN01`–`UN08`)
 
 Mỗi nhu cầu được phát biểu theo mẫu chuẩn POV (*Point of View*): *"Là `<người dùng>`, tôi cần `<mục tiêu>` để `<lý do>`"*:
 
@@ -49,9 +50,7 @@ Mỗi nhu cầu được phát biểu theo mẫu chuẩn POV (*Point of View*): 
 | **UN05** | Sinh viên | Tôi cần xem ngay danh sách các lớp đã đăng ký thành công, tổng số tín chỉ và thời khóa biểu dự kiến, để đối chiếu và theo dõi lịch học chính xác. | Phải chờ 3–5 ngày mới có danh sách tạm và dễ phát sinh sai lệch khi nhập tay từ phiếu giấy. |
 | **UN06** | Cán bộ Phòng Đào tạo | Tôi cần thiết lập khung thời gian mở/đóng đợt, giới hạn tín chỉ và quy tắc học phần tiên quyết tập trung, để đảm bảo sinh viên đăng ký đúng quy chế đào tạo. | Quy tắc kiểm tra nằm rời rạc, cán bộ phải đối chiếu thủ công từng điều kiện trên nhiều file Excel. |
 | **UN07** | Cán bộ Phòng Đào tạo | Tôi cần cập nhật danh sách lớp mở, lịch học, phòng học hoặc điều chỉnh sĩ số tối đa tại một nơi duy nhất, để thông tin được đồng bộ ngay tới toàn bộ sinh viên. | Sửa file PDF/bảng tin thủ công dễ gây lệch phiên bản giữa thông báo cũ và mới. |
-| **UN08** | Cán bộ Phòng Đào tạo | Tôi cần giảm tối đa việc nhập tay từ phiếu giấy vào Excel và kiểm tra ràng buộc quy chế thủ công, để rút ngắn thời gian chốt danh sách và hạn chế sai sót dữ liệu. | Nhập và lọc thủ công ~10.000 phiếu kéo dài 3–5 ngày, gây quá tải nhân sự đầu kỳ. |
-| **UN09** | Giảng viên | Tôi cần nhận lịch giảng dạy và danh sách sinh viên chính thức của các lớp phụ trách nhanh chóng, chính xác sau khi chốt đăng ký, để chủ động chuẩn bị giảng dạy. | Danh sách lớp bàn giao chậm do chờ Phòng Đào tạo xử lý xong các vòng phiếu điều chỉnh. |
-| **UN10** | Cán bộ Phòng Đào tạo | Tôi cần theo dõi tình trạng lớp đầy hoặc lớp chưa đủ sĩ số tối thiểu kịp thời trong đợt đăng ký, để chủ động mở thêm chỗ, gộp/hủy lớp và chốt danh sách chính thức đúng hạn. | Chỉ biết chính xác sĩ số từng lớp sau khi thu và nhập xong toàn bộ phiếu giấy cuối đợt. |
+| **UN08** | Cán bộ Phòng Đào tạo | Tôi cần theo dõi tình trạng lớp đầy hoặc lớp thiếu sĩ số tối thiểu, tự động kiểm tra ràng buộc quy chế và tổng hợp chốt danh sách trong $< 1$ ngày, để giảm quá tải nhập tay Excel và hạn chế sai sót dữ liệu. | Nhập và lọc thủ công ~10.000 phiếu kéo dài 3–5 ngày; chỉ biết sĩ số chính xác từng lớp sau khi nhập xong cuối đợt. |
 
 ### 2.3. Nhóm nhu cầu Affinity (`G1`–`G4`)
 
@@ -59,14 +58,14 @@ Mỗi nhu cầu được phát biểu theo mẫu chuẩn POV (*Point of View*): 
 | :--- | :---: | :--- |
 | **G1. Minh bạch thông tin lớp mở & sĩ số** | `UN01`, `UN07` | Danh mục lớp phát hành dạng bảng tin/PDF tĩnh khiến sinh viên không biết chỗ trống theo thời gian thực và cán bộ khó cập nhật đồng bộ khi lịch hoặc sĩ số thay đổi. |
 | **G2. Đăng ký, điều chỉnh lớp & kiểm tra quy chế** | `UN02`, `UN03`, `UN04` | Đăng ký bằng phiếu giấy và tự đối chiếu thủ công tốn thời gian, thiếu kiểm tra tức thì 4 ràng buộc (`QT02`–`QT06`), gây 15–20% phiếu lỗi/hết chỗ và phải điều chỉnh nhiều vòng. |
-| **G3. Xác nhận kết quả & theo dõi lịch học/dạy** | `UN05`, `UN09` | Độ trễ 3–5 ngày nhập liệu và tổng hợp thủ công khiến sinh viên không biết sớm thời khóa biểu chắc chắn, còn giảng viên nhận danh sách lớp chính thức muộn. |
-| **G4. Vận hành đợt, kiểm soát dữ liệu & chốt lớp** | `UN06`, `UN08`, `UN10` | Cán bộ Phòng Đào tạo quá tải khi nhập tay ~10.000 phiếu giấy vào Excel, rà soát điều kiện rời rạc và thiếu dữ liệu sĩ số kịp thời để điều tiết lớp. |
+| **G3. Xác nhận kết quả & Thời khóa biểu** | `UN05` | Độ trễ 3–5 ngày nhập liệu và tổng hợp thủ công khiến sinh viên không biết sớm kết quả đăng ký và thời khóa biểu chính thức. |
+| **G4. Vận hành đợt, kiểm soát dữ liệu & chốt lớp** | `UN06`, `UN08` | Cán bộ Phòng Đào tạo quá tải khi nhập tay ~10.000 phiếu giấy vào Excel, rà soát điều kiện rời rạc và thiếu dữ liệu sĩ số kịp thời để điều tiết, chốt lớp. |
 
 ---
 
 ## 3. Chứng minh Nhu cầu Trọng tâm (`UN03`) — Minh họa Phương pháp
 
-Trong 10 nhu cầu trên, nhóm chọn **`UN03`** (*biết ngay lỗi hết chỗ, trùng lịch, vượt tín chỉ, thiếu tiên quyết khi chọn lớp*) làm **nhu cầu trọng tâm ưu tiên số 1**, vì đây là nút thắt trực tiếp tạo ra tỷ lệ sai sót đầu vào (15–20%), làm phát sinh các vòng phiếu điều chỉnh và kéo dài thời gian chốt lớp của toàn trường.
+Trong 8 nhu cầu trên, nhóm chọn **`UN03`** (*biết ngay lỗi hết chỗ, trùng lịch, vượt tín chỉ, thiếu tiên quyết khi chọn lớp*) làm **nhu cầu trọng tâm ưu tiên số 1**, vì đây là nút thắt trực tiếp tạo ra tỷ lệ sai sót đầu vào (15–20%), làm phát sinh các vòng phiếu điều chỉnh và kéo dài thời gian chốt lớp của toàn trường.
 
 > **Ghi chú minh bạch:** Toàn bộ số liệu dưới đây là **số liệu giả định minh họa phương pháp** theo [Bối cảnh & Phạm vi](../../docs/boi-canh-va-pham-vi.md#2-bộ-số-liệu-giả-định-nhất-quán) để làm cơ sở định lượng cho Canvas, Business Requirements và NFR ở các Lab sau.
 
@@ -187,8 +186,8 @@ flowchart LR
 | :--- | :--- |
 | **1. Business Problem** | Phiếu giấy & rà Excel thủ công (~10.000 SV, ~500 lớp/kỳ) gây 15–20% lỗi quy chế/hết chỗ, tốn ~18.600 phút công và mất 3–5 ngày chốt lớp. |
 | **2. Business Outcomes** | Chốt lớp **$< 1$ ngày**; lỗi quy chế **$< 1\%$**; **$0\%$ vượt sĩ số tối đa**; hoàn tất đăng ký **$\le 5$ phút**; $\ge 90\%$ SV tự chốt lịch hợp lệ. |
-| **3. Users** | **Sinh viên** (~10.000 SV — chính), **Cán bộ Phòng Đào tạo** (vận hành & chốt lớp), **Giảng viên** (nhận lịch dạy & danh sách lớp). |
-| **4. User Outcomes & Benefits** | SV thấy sĩ số thực tế, nhận cảnh báo quy chế tức thì, hủy/đổi lớp an toàn và xem TKB; PĐT bỏ nhập tay Excel; GV nhận danh sách sớm, chuẩn. |
+| **3. Users** | **Sinh viên** (~10.000 SV — chính) và **Cán bộ Phòng Đào tạo** (vận hành đợt, cập nhật lớp mở, chốt & xuất danh sách). *(Giảng viên chỉ nhận danh sách xuất ngoại tuyến sau chốt đợt).* |
+| **4. User Outcomes & Benefits** | Sinh viên thấy sĩ số thực tế, nhận cảnh báo quy chế tức thì, hủy/đổi lớp an toàn và xem TKB; Cán bộ Phòng Đào tạo bỏ nhập tay Excel, điều tiết sĩ số kịp thời và chốt/xuất danh sách chính thức trong $< 1$ ngày. |
 | **5. Solutions** | Cổng Web ĐKTC (Phân hệ SV: Tra cứu lớp mở thực tế, Đăng ký kiểm tra `QT01`–`QT06` & khóa sĩ số nguyên tử, Hủy/Đổi lớp `QT07`, Xem TKB tuần) + phân hệ quản lý đợt/lớp cho PĐT. |
 | **6. Hypotheses** | • **H1:** *"Chúng tôi tin rằng tỷ lệ lỗi quy chế giảm $< 1\%$ và chốt lớp $< 1$ ngày sẽ đạt được nếu Sinh viên tự chốt TKB hợp lệ trong $\le 5$ phút với tính năng tra cứu sĩ số thời gian thực, kiểm tra ràng buộc và báo lỗi chi tiết ngay khi chọn lớp."*<br>• **H2:** *"Chúng tôi tin rằng số phiếu điều chỉnh thủ công giảm mạnh nếu Sinh viên chủ động hủy/đổi lớp an toàn với chức năng đổi lớp giữ nguyên lớp cũ khi lớp mới lỗi và hiển thị TKB tuần."* |
 | **7. Cần học trước** | SV có hiểu rõ thông báo lỗi quy chế để tự đổi lớp trong $\le 5$ phút không? Khi tranh chấp slot cuối, SV có phân biệt rõ trạng thái thất bại với các lớp đã đăng ký thành công không? |

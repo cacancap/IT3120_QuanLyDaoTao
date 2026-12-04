@@ -55,17 +55,16 @@ Quy trình đăng ký học phần hiện tại diễn ra qua **6 bước thủ 
 Để vừa đảm bảo mô hình nghiệp vụ đầy đủ, cân đối như báo cáo mẫu, vừa giữ khối lượng đặc tả thiết kế vừa sức nhóm, phạm vi đề tài được chia thành **2 tầng rõ ràng**:
 
 ### 3.1. Tầng tổng quan toàn hệ thống (Dùng cho Lab 01, tổng quan Lab 02, Domain Model Lab 03)
-* **3 Tác nhân chính (tên chuẩn thống nhất trên mọi tài liệu):**
+* **2 Tác nhân chính (Primary Actors — tên chuẩn thống nhất trên mọi tài liệu):**
   1. **Sinh viên** *(Primary Actor trọng tâm)*: Tra cứu lớp học phần mở, đăng ký, hủy/đổi lớp và theo dõi thời khóa biểu cá nhân.
-  2. **Cán bộ Phòng Đào tạo** *(Primary Actor quản trị nghiệp vụ)*: Khởi tạo đợt đăng ký, công bố/điều chỉnh danh sách lớp học phần mở, theo dõi tình hình sĩ số và chốt danh sách lớp chính thức.
-  3. **Giảng viên** *(Actor thụ hưởng / tra cứu)*: Xem lịch giảng dạy và danh sách sinh viên chính thức của các lớp học phần được phân công sau khi chốt đợt.
+  2. **Cán bộ Phòng Đào tạo** *(Primary Actor quản trị nghiệp vụ)*: Khởi tạo đợt đăng ký, công bố/điều chỉnh danh sách lớp học phần mở, theo dõi tình hình sĩ số, chốt danh sách lớp chính thức và xuất danh sách bàn giao ngoại tuyến cho giảng viên.
 * **6 Quy trình nghiệp vụ tổng quan (`P01`–`P06`):**
   * `P01`: Chuẩn bị và mở đợt đăng ký học phần (`Cán bộ Phòng Đào tạo`)
   * `P02`: Tra cứu danh sách lớp học phần mở (`Sinh viên`)
   * `P03`: Đăng ký lớp học phần và kiểm tra quy chế tự động (`Sinh viên`)
   * `P04`: Hủy / Đổi lớp học phần đã đăng ký (`Sinh viên`)
   * `P05`: Theo dõi kết quả đăng ký và Thời khóa biểu cá nhân (`Sinh viên`)
-  * `P06`: Theo dõi sĩ số và chốt danh sách lớp chính thức (`Cán bộ Phòng Đào tạo` / `Giảng viên` nhận danh sách)
+  * `P06`: Theo dõi sĩ số và chốt danh sách lớp chính thức (`Cán bộ Phòng Đào tạo`; xuất danh sách bàn giao ngoại tuyến cho giảng viên)
 
 ### 3.2. Tầng trọng tâm thiết kế chi tiết (Dùng cho đặc tả UC, Lab 03 Phần B, Lab 04, API Lab 05)
 * **Đặc tả chi tiết 4 Use Case đại diện tại Lab 02 (`UC02`, `UC04`, `UC07`, `UC09`):**
@@ -76,6 +75,7 @@ Quy trình đăng ký học phần hiện tại diễn ra qua **6 bước thủ 
 * **Trọng tâm thiết kế hướng đối tượng & API (Lab 03 Phần B, Lab 04, API Lab 05):** Giữ trọng tâm ở **Phân hệ Sinh viên** với luồng cốt lõi **Đăng ký lớp học phần (`UC02`)** và 4 UC lõi Phân hệ Sinh viên (*Tra cứu lớp mở `UC01`*, *Đăng ký lớp học phần `UC02`*, *Hủy/Đổi lớp `UC04`*, *Xem kết quả & Thời khóa biểu `UC05`*).
 
 ### 3.3. Ngoài phạm vi (Out-of-Scope)
+* Phân hệ đăng nhập và tra cứu trực tiếp dành riêng cho `Giảng viên` (`Giảng viên` chỉ là bên thụ hưởng nhận danh sách xuất ra ngoại tuyến sau `P06`/`QT08`; thông tin giảng viên phụ trách chỉ lưu ở dạng thuộc tính mô tả trên từng lớp học phần).
 * Quản lý chương trình đào tạo và xây dựng cây học phần.
 * Nhập điểm, tính GPA/CPA và xử lý cảnh báo học vụ.
 * Thu học phí, tích hợp cổng thanh toán trực tuyến và hạch toán kế toán.
@@ -97,7 +97,7 @@ Các quy tắc sau được neo từ Lab 02 sang toàn bộ các mô hình thi�
 | `QT05` | Giới hạn sĩ số lớp | Sĩ số đã đăng ký của lớp học phần không được vượt quá sĩ số tối đa (`maxSlots`); thao tác kiểm tra và giữ chỗ phải thực hiện nguyên tử (atomic) để chống tranh chấp chỗ cuối. |
 | `QT06` | Không trùng học phần | Trong cùng một học kỳ, sinh viên không được đăng ký đồng thời hai lớp học phần khác nhau của cùng một mã học phần. |
 | `QT07` | Giải phóng chỗ & an toàn đổi lớp | Khi hủy đăng ký lớp thành công, hệ thống giải phóng ngay 1 chỗ trống về sĩ số khả dụng. Khi thực hiện đổi lớp (từ lớp A sang lớp B cùng học phần), nếu lớp B vi phạm điều kiện hoặc hết chỗ thì phải giữ nguyên đăng ký lớp A (rollback toàn vẹn). |
-| `QT08` | Cố định kết quả sau chốt đợt | Sau khi `Cán bộ Phòng Đào tạo` hoàn tất rà soát, xử lý các lớp không đủ sĩ số tối thiểu và xác nhận chốt danh sách chính thức, toàn bộ kết quả đăng ký của đợt được khóa ở chế độ chỉ đọc để cố định danh sách bàn giao cho `Giảng viên`. |
+| `QT08` | Cố định kết quả sau chốt đợt | Sau khi `Cán bộ Phòng Đào tạo` hoàn tất rà soát, xử lý các lớp không đủ sĩ số tối thiểu và xác nhận chốt danh sách chính thức, toàn bộ kết quả đăng ký của đợt được khóa ở chế độ chỉ đọc để cố định danh sách xuất ra ngoại tuyến phục vụ giảng dạy. |
 
 ---
 
@@ -105,16 +105,16 @@ Các quy tắc sau được neo từ Lab 02 sang toàn bộ các mô hình thi�
 
 | Tầng mô hình | Ký hiệu mã | Phạm vi & Ghi chú |
 | --- | --- | --- |
-| Nhu cầu người dùng (User Needs) | `UN01`–`UN10` | `UN01–UN05`: Sinh viên; `UN06–UN08`: Cán bộ Phòng Đào tạo; `UN09–UN10`: Giảng viên / Tổng hợp |
+| Nhu cầu người dùng (User Needs) | `UN01`–`UN08` | `UN01–UN05`: Sinh viên; `UN06–UN08`: Cán bộ Phòng Đào tạo |
 | Nhóm vấn đề (Affinity Groups) | `G1`–`G4` | Nhóm các `UN` thành 4 cụm vấn đề chính ở Lab 01 |
 | Quy trình nghiệp vụ (Business Process) | `P01`–`P06` | 6 quy trình nghiệp vụ mức tổ chức |
 | Điểm nghẽn hiện trạng (Pain Points) | `PP01`–`PP05` | Gắn trực tiếp vào từng bước trong quy trình AS-IS ở Lab 02 |
 | Quy tắc nghiệp vụ (Business Rules) | `QT01`–`QT08` | 8 quy tắc bất biến kiểm soát đăng ký tín chỉ |
 | Yêu cầu nghiệp vụ (Business Req.) | `BR01`–`BR05` | Kết quả tổ chức cần đạt, gắn chỉ tiêu KPI ở mục 2.2 |
-| Yêu cầu chức năng (Functional Req.) | `FR01`–`FR12` | Hành vi hệ thống phải đáp ứng (gắn mức ưu tiên MoSCoW) |
+| Yêu cầu chức năng (Functional Req.) | `FR01`–`FR11` | Hành vi hệ thống phải đáp ứng (gắn mức ưu tiên MoSCoW) |
 | Yêu cầu phi chức năng (NFR) | `NFR01`–`NFR07` | Hiệu năng, toàn vẹn đồng thời, khả dụng, dễ sử dụng, bảo mật, bảo trì, sao lưu & truy vết |
-| System Use Case | `UC01`–`UC10` | Tổng quan toàn hệ thống; đặc tả chi tiết 4 UC đại diện (`UC02`, `UC04`, `UC07`, `UC09`) |
-| Chức năng hệ thống (System Functions) | `F01`–`F13` | Cây phân rã chức năng cấp lá ($\ge 10$ chức năng) ở Lab 02 |
+| System Use Case | `UC01`–`UC09` | Tổng quan toàn hệ thống (2 tác nhân); đặc tả chi tiết 4 UC đại diện (`UC02`, `UC04`, `UC07`, `UC09`) |
+| Chức năng hệ thống (System Functions) | `F01`–`F12` | Cây phân rã chức năng cấp lá ($\ge 10$ chức năng) ở Lab 02 |
 
 ---
 

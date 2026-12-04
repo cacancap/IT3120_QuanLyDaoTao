@@ -1,0 +1,84 @@
+@startuml object-diagram-snapshot
+title Biểu đồ Đối tượng Thực nghiệm (Object Diagram) — Kịch bản Đăng ký Lớp IT3120
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+
+object "cb01 : CanBoDaoTao" as cb01 {
+  maCanBo = "CB01"
+  hoTen = "Nguyễn Văn An"
+  donVi = "Phòng Đào tạo"
+}
+
+object "dot20252 : DotDangKy" as dot20252 {
+  maDot = "DOT_20252_1"
+  hocKy = "20252"
+  thoiGianMo = "2026-01-05 08:00"
+  thoiGianDong = "2026-01-12 17:00"
+  tinChiToiThieu = 12
+  tinChiToiDa = 24
+  trangThai = "OPEN"
+}
+
+object "hpPre : HocPhan" as hpPre {
+  maHocPhan = "IT3011"
+  tenHocPhan = "Cấu trúc dữ liệu & Giải thuật"
+  soTinChi = 4
+}
+
+object "hpMain : HocPhan" as hpMain {
+  maHocPhan = "IT3120"
+  tenHocPhan = "Phân tích và Thiết kế Hệ thống"
+  soTinChi = 3
+}
+
+object "sv20225001 : SinhVien" as sv1 {
+  maSV = "20225001"
+  hoTen = "Trần Minh Quân"
+  nganhHoc = "Công nghệ thông tin"
+  khoaHoc = "K67"
+}
+
+object "kq01 : KetQuaHocTap" as kq01 {
+  maKetQua = "KQ001"
+  hocKy = "20242"
+  diemSo = 8.5
+  trangThaiDat = true
+}
+
+object "lhp152301 : LopHocPhan" as lhp1 {
+  maLop = "152301"
+  giangVien = "TS. Lê Hoàng Nam"
+  siSoToiThieu = 20
+  siSoToiDa = 60
+  siSoHienTai = 45
+  trangThai = "OPEN"
+}
+
+object "lh01 : LichHoc" as lh01 {
+  thu = 3
+  tietBatDau = 1
+  tietKetThuc = 3
+  tuanHoc = "25-32, 34-41"
+  phongHoc = "D3-301"
+}
+
+object "pdk001 : PhieuDangKyHocPhan" as pdk1 {
+  maDangKy = "PDK_0001"
+  thoiGianDangKy = "2026-01-06 09:15:12"
+  trangThai = "REGISTERED"
+}
+
+cb01 -- dot20252 : cấu hình / mở
+cb01 -- lhp1 : quản lý mở
+dot20252 o-- lhp1 : tổ chức trong
+hpPre -- hpMain : là tiên quyết của
+hpMain -- lhp1 : mở thành
+lhp1 *-- lh01 : có khung giờ
+sv1 *-- kq01 : sở hữu
+kq01 -- hpPre : ghi nhận của
+sv1 -- pdk1 : thực hiện
+pdk1 -- lhp1 : đăng ký vào
+@enduml

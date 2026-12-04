@@ -27,14 +27,13 @@ Xây dựng cổng đăng ký tín chỉ trực tuyến đồng bộ thời gian
 
 ### 5. Business Benefits
 * **Lợi ích vận hành:** Loại bỏ khâu nhập tay ~10.000 phiếu giấy vào Excel và rà soát lặp lại; tiết kiệm hàng trăm giờ công lao động của cán bộ Phòng Đào tạo và văn phòng Khoa mỗi học kỳ; rút thời gian chốt lớp xuống $< 1$ ngày.
-* **Lợi ích chất lượng & trải nghiệm:** Sinh viên chủ động xem sĩ số thực tế, nhận cảnh báo lỗi quy chế tức thì và hủy/đổi lớp an toàn; Giảng viên nhận danh sách sinh viên chính thức sớm và chính xác; chấm dứt tình trạng lớp vượt sĩ số tối đa.
+* **Lợi ích chất lượng & trải nghiệm:** Sinh viên chủ động xem sĩ số thực tế, nhận cảnh báo lỗi quy chế tức thì và hủy/đổi lớp an toàn; Phòng Đào tạo xuất và bàn giao danh sách lớp chính thức ngoại tuyến cho giảng viên sớm và chính xác; chấm dứt tình trạng lớp vượt sĩ số tối đa.
 * **Lợi ích chiến lược:** Chuẩn hóa dữ liệu đào tạo tín chỉ tập trung, giúp Phòng Đào tạo nắm bắt nhu cầu học phần theo thời gian thực để điều tiết mở thêm lớp hoặc gộp/hủy lớp vắng kịp thời.
 
 ### 6. High-level Requirements
 * **Tầng tổng quan toàn hệ thống:**
-  * Hỗ trợ 3 vai trò: `Sinh viên`, `Cán bộ Phòng Đào tạo`, `Giảng viên`.
-  * Hỗ trợ `Cán bộ Phòng Đào tạo` thiết lập đợt đăng ký (thời gian mở/đóng, giới hạn tín chỉ), cập nhật danh sách lớp học phần mở, theo dõi sĩ số và chốt danh sách lớp chính thức (`P01`, `P06`).
-  * Hỗ trợ `Giảng viên` xem lịch giảng dạy và danh sách sinh viên chính thức sau khi chốt đợt (`P06`).
+  * Hỗ trợ 2 tác nhân tương tác chính: `Sinh viên`, `Cán bộ Phòng Đào tạo` (phân hệ đăng nhập/tra cứu trực tuyến riêng cho giảng viên nằm ngoài phạm vi; danh sách lớp chính thức được kết xuất ngoại tuyến sau khi chốt đợt).
+  * Hỗ trợ `Cán bộ Phòng Đào tạo` thiết lập đợt đăng ký (thời gian mở/đóng, giới hạn tín chỉ), cập nhật danh sách lớp học phần mở, theo dõi sĩ số, chốt danh sách chỉ đọc và xuất tệp danh sách bàn giao cho giảng viên (`P01`, `P06`).
 * **Tầng thiết kế trọng tâm — Phân hệ Sinh viên:**
   * Cho phép tra cứu và lọc danh sách lớp học phần mở kèm lịch học, giảng viên, phòng học và số chỗ trống thời gian thực (`P02`).
   * Cho phép đăng ký lớp học phần kèm kiểm tra tự động tức thì 6 quy tắc `QT01`–`QT06` và giữ chỗ nguyên tử (`P03`).
@@ -42,7 +41,7 @@ Xây dựng cổng đăng ký tín chỉ trực tuyến đồng bộ thời gian
   * Hiển thị kết quả đăng ký, tổng số tín chỉ và Thời khóa biểu cá nhân theo lưới tuần (`P05`).
 
 ### 7. Constraints / Assumptions
-* **Phạm vi giới hạn:** Thiết kế chuyên sâu tập trung vào **Phân hệ Sinh viên** trên nền tảng **Web**; các phân hệ xây dựng CTĐT, nhập điểm/xét học vụ, thanh toán học phí, xếp TKB tự động và ứng dụng mobile nằm ngoài phạm vi giai đoạn này.
+* **Phạm vi giới hạn:** Thiết kế chuyên sâu tập trung vào **Phân hệ Sinh viên** trên nền tảng **Web**; các phân hệ đăng nhập riêng cho Giảng viên, xây dựng CTĐT, nhập điểm/xét học vụ, thanh toán học phí, xếp TKB tự động và ứng dụng mobile nằm ngoài phạm vi giai đoạn này.
 * **Ràng buộc tải & kỹ thuật:** Hệ thống phải chịu tải cao điểm giả định **1.500–2.000 sinh viên truy cập đồng thời** trên tổng quy mô ~10.000 sinh viên và ~500 lớp mở/kỳ.
 * **Giả định đầu vào:** Dữ liệu danh mục học phần, quy tắc tiên quyết, lịch sử học tập đã đạt và khung thời khóa biểu các lớp mở đã được chuẩn hóa ở dạng điện tử trước khi mở đợt đăng ký.
 * **Thời hạn & Nguồn lực học thuật:** Hoàn thành bộ hồ sơ phân tích, thiết kế (Lab 01–Lab 05, sơ đồ UML và đặc tả REST API) trong khuôn khổ học kỳ môn `IT3120` (14–16 tuần) bởi nhóm sinh viên thực hiện.
@@ -102,7 +101,7 @@ Việc chuyển đổi từ đào tạo niên chế (đăng ký cố định the
 Tổng hợp từ 4 nhóm Affinity `G1`–`G4` và phân tích `5 Whys`:
 1. **Độ trễ thông tin là nguyên nhân kích hoạt lỗi dây chuyền (`G1`, `G2`):** Việc thiếu số chỗ trống thực tế tại thời điểm chọn lớp làm sinh viên chọn vào lớp sắp đầy rồi bị gạch tên sau 3–5 ngày, biến vòng điều chỉnh thành cuộc đua bị động.
 2. **Sinh viên không tự kiểm soát được ma trận 4 ràng buộc quy chế (`G2`):** Khi số lượng môn tiên quyết và khung giờ kíp học tăng, việc kiểm tra bằng mắt trên file PDF tĩnh dễ sai sót (15–20% phiếu lỗi), dẫn tới lãng phí công sức cho cả sinh viên lẫn cán bộ nhập liệu.
-3. **Nút thắt nhập tay Excel khuếch đại chi phí vận hành (`G4`):** Mọi lỗi ở khâu nộp phiếu giấy của sinh viên đều dồn thành khối lượng nhập lại và lọc thủ công ở Phòng Đào tạo, tạo độ trễ 3–5 ngày cho cả sinh viên lẫn Giảng viên (`G3`).
+3. **Nút thắt nhập tay Excel khuếch đại chi phí vận hành (`G4`):** Mọi lỗi ở khâu nộp phiếu giấy của sinh viên đều dồn thành khối lượng nhập lại và lọc thủ công ở Phòng Đào tạo, tạo độ trễ 3–5 ngày trước khi có Thời khóa biểu chính thức (`G3`) và chốt danh sách lớp.
 4. **Rủi ro mất chỗ khi đổi lớp cần được thiết kế bảo vệ (`UN04`, `QT07`):** Sinh viên rất ngại đổi lớp nếu việc hủy lớp cũ trước khi giữ được lớp mới có thể khiến họ mất cả hai chỗ.
 
 ---

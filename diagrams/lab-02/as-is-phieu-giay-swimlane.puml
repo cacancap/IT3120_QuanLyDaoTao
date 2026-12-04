@@ -29,9 +29,6 @@ repeat
 |#EBF5FB|Cán bộ Phòng Đào tạo|
 repeat while (Còn phiếu điều chỉnh trong thời hạn?) is (Có — lặp vòng 2–3) not (Hết hạn / Đóng đợt)
 
-:Chốt danh sách lớp chính thức\n(tổng công ~18.600 phút / 10 cán bộ ≈ 3,88 ngày; thời gian chốt 3–5 ngày);
-
-|#E8F8F5|Giảng viên|
-:Nhận lịch giảng dạy và danh sách sinh viên chính thức;
+:Chốt và bàn giao danh sách lớp chính thức phục vụ giảng dạy\n(tổng công ~18.600 phút / 10 cán bộ ≈ 3,88 ngày; thời gian chốt 3–5 ngày);
 stop
 @enduml

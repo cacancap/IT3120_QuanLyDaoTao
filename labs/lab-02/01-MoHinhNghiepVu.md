@@ -11,13 +11,12 @@
 
 ### 1.1. Phạm vi & JTBD
 
-Quy trình bắt đầu khi `Cán bộ Phòng Đào tạo` mở đợt đăng ký (~10.000 sinh viên, ~500 lớp/kỳ chính) hoặc `Sinh viên` tra cứu lớp mở, và kết thúc khi `Sinh viên` chốt kết quả hợp lệ còn `Giảng viên` nhận danh sách lớp chính thức. Phạm vi gồm 3 vai trò chuẩn (`Sinh viên`, `Cán bộ Phòng Đào tạo`, `Giảng viên`); lập chương trình đào tạo, nhập điểm, xét học vụ, thu học phí và xếp phòng tự động nằm ngoài phạm vi.
+Quy trình bắt đầu khi `Cán bộ Phòng Đào tạo` mở đợt đăng ký (~10.000 sinh viên, ~500 lớp/kỳ chính) hoặc `Sinh viên` tra cứu lớp mở, và kết thúc khi `Sinh viên` chốt kết quả hợp lệ còn `Cán bộ Phòng Đào tạo` chốt và xuất danh sách lớp chính thức bàn giao ngoại tuyến cho giảng viên. Phạm vi gồm 2 vai trò tương tác chuẩn (`Sinh viên`, `Cán bộ Phòng Đào tạo`); phân hệ riêng cho Giảng viên, lập chương trình đào tạo, nhập điểm, xét học vụ, thu học phí và xếp phòng tự động nằm ngoài phạm vi.
 
 | Vai trò | Phát biểu JTBD (`Khi <bối cảnh>, tôi muốn <hành động>, để <kết quả>`) | Liên kết UN |
 | :--- | :--- | :---: |
 | **Sinh viên** | Khi đến đợt đăng ký hoặc điều chỉnh, tôi muốn biết chỗ trống, được kiểm tra ngay điều kiện học vụ và tự đăng ký hoặc hủy/đổi lớp an toàn, để chốt thời khóa biểu hợp lệ trong $\le 5$ phút. | `UN01`–`UN05` |
-| **Cán bộ Phòng Đào tạo** | Khi tổ chức đợt cho ~10.000 sinh viên, tôi muốn cấu hình quy chế tập trung, cập nhật lớp một đầu mối và tự động tiếp nhận – kiểm tra – tổng hợp sĩ số, để bỏ nhập Excel và chốt lớp trong $< 1$ ngày. | `UN06`–`UN08`, `UN10` |
-| **Giảng viên** | Khi đợt đăng ký kết thúc và chốt lớp, tôi muốn nhận ngay lịch giảng dạy cùng danh sách sinh viên chính thức chính xác, để chủ động chuẩn bị giảng dạy. | `UN09` |
+| **Cán bộ Phòng Đào tạo** | Khi tổ chức đợt cho ~10.000 sinh viên, tôi muốn cấu hình quy chế tập trung, cập nhật lớp một đầu mối và tự động tiếp nhận – kiểm tra – tổng hợp sĩ số, để bỏ nhập Excel và chốt/xuất danh sách lớp trong $< 1$ ngày. | `UN06`–`UN08` |
 
 ### 1.2. Danh sách 6 Process (`P01`–`P06`)
 
@@ -28,7 +27,7 @@ Quy trình bắt đầu khi `Cán bộ Phòng Đào tạo` mở đợt đăng k�
 | `P03` | Đăng ký lớp học phần và kiểm tra quy chế tự động | Sinh viên | Chọn mã lớp và xác nhận đăng ký | Kiểm tra đủ quy chế (`QT01`–`QT06`), lưu đăng ký và giảm 1 chỗ trống. |
 | `P04` | Hủy / Đổi lớp học phần đã đăng ký | Sinh viên | Muốn rút lớp hoặc đổi lớp cùng học phần | Hủy giải phóng 1 chỗ; đổi sang lớp mới và giữ lớp cũ nếu lỗi (`QT07`). |
 | `P05` | Theo dõi kết quả đăng ký và Thời khóa biểu cá nhân | Sinh viên | Cần rà soát lớp đã đăng ký hoặc lịch tuần | Hiển thị lớp đã đăng ký, tổng tín chỉ và Thời khóa biểu tuần. |
-| `P06` | Theo dõi sĩ số và chốt danh sách lớp chính thức | Cán bộ Phòng Đào tạo, Giảng viên *(nhận)* | Trong đợt (điều tiết chỗ) hoặc hết hạn đợt | Mở thêm chỗ/hủy lớp vắng; đóng đợt và giao danh sách cho Giảng viên. |
+| `P06` | Theo dõi sĩ số và chốt danh sách lớp chính thức | Cán bộ Phòng Đào tạo | Trong đợt (điều tiết chỗ) hoặc hết hạn đợt | Mở thêm chỗ/hủy lớp vắng; đóng đợt, chốt và xuất danh sách chính thức bàn giao cho giảng viên. |
 
 ---
 
@@ -37,7 +36,7 @@ Quy trình bắt đầu khi `Cán bộ Phòng Đào tạo` mở đợt đăng k�
 ### 2.1. Sơ đồ AS-IS
 
 * **Mã nguồn PlantUML:** [as-is-phieu-giay-swimlane.puml](../../diagrams/lab-02/as-is-phieu-giay-swimlane.puml) *(ảnh kết xuất: `renders/lab-02/as-is-phieu-giay-swimlane.png`)*.
-* **Tóm tắt 5 yếu tố:** Kích hoạt đầu kỳ qua 6 bước thủ công (`AS-01`–`AS-06`) giữa `Cán bộ Phòng Đào tạo`, `Sinh viên` và `Giảng viên`, rẽ nhánh theo tính hợp lệ của phiếu giấy (80–85% đạt vs 15–20% lỗi/hết chỗ lặp điều chỉnh 2–3 vòng), dẫn tới chốt danh sách chậm 3–5 ngày.
+* **Tóm tắt 5 yếu tố:** Kích hoạt đầu kỳ qua 6 bước thủ công (`AS-01`–`AS-06`) giữa `Cán bộ Phòng Đào tạo` và `Sinh viên`, rẽ nhánh theo tính hợp lệ của phiếu giấy (80–85% đạt vs 15–20% lỗi/hết chỗ lặp điều chỉnh 2–3 vòng), dẫn tới chốt và bàn giao danh sách chậm 3–5 ngày.
 
 | Bước | Vai trò | Hoạt động chính | Điểm nghẽn |
 | :---: | :--- | :--- | :---: |
@@ -46,7 +45,7 @@ Quy trình bắt đầu khi `Cán bộ Phòng Đào tạo` mở đợt đăng k�
 | `AS-03` | Sinh viên | Điền mã lớp vào **Phiếu đăng ký (bản giấy)** và nộp tại Khoa hoặc Phòng Đào tạo. | `PP02` |
 | `AS-04` | Cán bộ Phòng Đào tạo | Thu ~10.000 phiếu giấy, nhập tay vào Excel và lọc thủ công 4 ràng buộc (sĩ số, lịch, tiên quyết, tín chỉ). | `PP03` |
 | `AS-05` | Cán bộ Phòng Đào tạo | Công bố kết quả tạm sau 3–5 ngày; gạch tên 15–20% phiếu lỗi hoặc hết chỗ. | `PP04` |
-| `AS-06` | Sinh viên & Cán bộ Phòng Đào tạo | Sinh viên bị loại nộp **Phiếu điều chỉnh (bản giấy)** vòng 2–3; cán bộ sửa Excel trước khi chốt giao Giảng viên. | `PP04`, `PP05` |
+| `AS-06` | Sinh viên & Cán bộ Phòng Đào tạo | Sinh viên bị loại nộp **Phiếu điều chỉnh (bản giấy)** vòng 2–3; cán bộ sửa Excel trước khi chốt và bàn giao danh sách chính thức. | `PP04`, `PP05` |
 
 ### 2.2. Phân tích Pain Points (`PP01`–`PP05`)
 
@@ -55,7 +54,7 @@ Quy trình bắt đầu khi `Cán bộ Phòng Đào tạo` mở đợt đăng k�
 | **`PP01`** (`AS-01`, `AS-02`) | Dò tìm lớp lâu và hay chọn nhầm lớp hết chỗ. | Danh mục tĩnh, thiếu số chỗ trống theo thời gian thực. | Tốn **20–30 phút/lượt**; dễ chọn trùng lớp đầy. |
 | **`PP02`** (`AS-02`, `AS-03`) | Phiếu giấy trùng lịch, thiếu tiên quyết, vượt tín chỉ hoặc sai mã. | Đối chiếu tay, không kiểm tra quy chế tức thì lúc chọn. | **15–20% phiếu lỗi/hết chỗ** (~1.500–2.000 phiếu) phải làm lại. |
 | **`PP03`** (`AS-04`) | Cán bộ Phòng Đào tạo quá tải nhập tay và lọc Excel đầu kỳ. | Phiếu giấy rời rạc; dữ liệu bảng điểm, lịch, sĩ số tách rời. | 10 cán bộ tốn **~18.600 phút công** ($\approx 3,88$ ngày), dễ gõ nhầm. |
-| **`PP04`** (`AS-05`, `AS-06`) | Sinh viên biết kết quả muộn nên lỡ lớp thay thế; Giảng viên nhận danh sách chậm. | Chờ gom đủ phiếu và lọc xong toàn bộ Excel mới công bố kết quả. | Chốt danh sách chậm **3–5 ngày**; khó điều tiết mở/hủy lớp kịp. |
+| **`PP04`** (`AS-05`, `AS-06`) | Sinh viên biết kết quả muộn nên lỡ lớp thay thế; chậm chốt và bàn giao danh sách lớp. | Chờ gom đủ phiếu và lọc xong toàn bộ Excel mới công bố kết quả. | Chốt danh sách chậm **3–5 ngày**; khó điều tiết mở/hủy lớp kịp. |
 | **`PP05`** (`AS-06`) | Hủy/đổi lớp mất nhiều vòng nộp phiếu, dễ mất chỗ lớp cũ. | Quy trình giấy không giữ lớp cũ tới khi lớp mới được xác nhận. | Sinh viên sửa **2–3 lần**, ngại điều chỉnh thời khóa biểu. |
 
 > *Biện pháp phi phần mềm:* Trước mỗi đợt, Phòng Đào tạo rà sạch dữ liệu tiên quyết, khảo sát nhu cầu để mở đủ lớp dự kiến và phân khung giờ đăng ký theo khóa nhằm giảm dồn ứ đầu đợt.
@@ -86,7 +85,7 @@ Quy trình bắt đầu khi `Cán bộ Phòng Đào tạo` mở đợt đăng k�
 | **Công bố & tra cứu** (`AS-01`, `AS-02`) | Danh mục PDF/bảng tin tĩnh; dò mất 20–30 phút, không thấy chỗ trống. | Cổng tra cứu hiển thị lịch và chỗ trống thực tế. | Số hóa danh mục tập trung (`PP01`); giảm lượt xuống **$\le 5$ phút**. |
 | **Tiếp nhận đăng ký** (`AS-03`) | Điền phiếu giấy và xếp hàng nộp tại Khoa hoặc Phòng Đào tạo. | Sinh viên tự chọn lớp và gửi đăng ký trực tuyến. | Tự phục vụ, bỏ phiếu giấy (`PP02`); giảm đi lại và sai mã lớp. |
 | **Kiểm tra quy chế** (`AS-04`) | Nhập tay ~10.000 phiếu vào Excel và lọc thủ công 4 ràng buộc. | Kiểm tra tự động `QT01`–`QT06` và giữ chỗ tức thời. | Bỏ nhập Excel (`PP03`); giảm lỗi **15–20% $\rightarrow < 1\%$**, **0% vượt sĩ số**. |
-| **Phản hồi & chốt lớp** (`AS-05`) | Chờ 3–5 ngày mới có kết quả tạm và danh sách cho Giảng viên. | Xác nhận tức thời trên TKB; thống kê sĩ số liên tục. | Phản hồi tức thời (`PP04`); rút chốt lớp **3–5 ngày $\rightarrow < 1$ ngày**. |
+| **Phản hồi & chốt lớp** (`AS-05`) | Chờ 3–5 ngày mới có kết quả tạm và danh sách chính thức. | Xác nhận tức thời trên TKB; thống kê sĩ số liên tục. | Phản hồi tức thời (`PP04`); rút chốt lớp **3–5 ngày $\rightarrow < 1$ ngày**. |
 | **Hủy & Đổi lớp** (`AS-06`) | Nộp phiếu điều chỉnh giấy vòng 2–3, dễ mất chỗ lớp cũ. | Tự hủy giải phóng chỗ; đổi lớp giữ lớp cũ nếu lỗi (`QT07`). | Điều chỉnh an toàn (`PP05`), giảm rà soát điều chỉnh lặp lại. |
 
 ---
@@ -98,7 +97,7 @@ Quy trình bắt đầu khi `Cán bộ Phòng Đào tạo` mở đợt đăng k�
 | **`P01`** | Chuẩn bị và mở đợt đăng ký học phần | `Cán bộ Phòng Đào tạo` tạo đợt $\rightarrow$ cấu hình thời gian mở/đóng, hạn mức tín chỉ $\rightarrow$ công bố ~500 lớp mở (lịch, sĩ số tối đa) $\rightarrow$ mở đợt. | Danh mục lớp mở và quy chế sẵn sàng phục vụ Sinh viên. |
 | **`P04`** | Hủy / Đổi lớp học phần đã đăng ký | **Hủy:** `Sinh viên` chọn lớp đã đăng ký $\rightarrow$ kiểm tra hạn đợt (`QT01`) $\rightarrow$ hủy và nhả 1 chỗ.<br>**Đổi:** Chọn lớp mới cùng học phần $\rightarrow$ kiểm tra điều kiện & chỗ trống lớp mới (không tính trùng lớp cũ) $\rightarrow$ chuyển lớp và nhả chỗ cũ; nếu lỗi/hết chỗ thì giữ nguyên lớp cũ (`QT07`). | Sĩ số và Thời khóa biểu cập nhật đúng; không mất lớp cũ khi đổi lỗi. |
 | **`P05`** | Theo dõi kết quả đăng ký và Thời khóa biểu cá nhân | `Sinh viên` mở mục kết quả $\rightarrow$ tổng hợp lớp đã đăng ký trong kỳ, tính tổng tín chỉ và dựng lưới Thời khóa biểu tuần. | Sinh viên theo dõi chính xác môn học, tín chỉ và lịch tuần. |
-| **`P06`** | Theo dõi sĩ số và chốt danh sách lớp chính thức | Trong đợt: `Cán bộ Phòng Đào tạo` xem tỷ lệ lấp đầy để tăng chỗ hoặc mở thêm lớp.<br>Hết đợt: đóng cổng, hủy lớp thiếu sĩ số tối thiểu và chốt danh sách $\rightarrow$ `Giảng viên` xem lịch dạy và danh sách chính thức. | Chốt danh sách trong **$< 1$ ngày**; Giảng viên nhận danh sách chính xác. |
+| **`P06`** | Theo dõi sĩ số và chốt danh sách lớp chính thức | Trong đợt: `Cán bộ Phòng Đào tạo` xem tỷ lệ lấp đầy để tăng chỗ hoặc mở thêm lớp.<br>Hết đợt: đóng cổng, hủy lớp thiếu sĩ số tối thiểu, chốt và kết xuất danh sách chính thức bàn giao ngoại tuyến phục vụ giảng dạy. | Chốt danh sách trong **$< 1$ ngày**; danh sách lớp chính xác sẵn sàng bàn giao. |
 
 ---
 
@@ -113,7 +112,7 @@ Quy trình bắt đầu khi `Cán bộ Phòng Đào tạo` mở đợt đăng k�
 | Lớp vừa hết chỗ đúng lúc xác nhận (`QT05`) | Không ghi nhận đăng ký, giữ nguyên sĩ số và báo lớp đã đủ chỗ. | Bảo đảm **0% vượt sĩ số tối đa**; chọn lớp khác còn chỗ. |
 | Đăng ký thêm lớp khác cùng mã học phần (`QT06`) | Từ chối trùng học phần và gợi ý dùng chức năng Đổi lớp. | Tránh trùng học phần trong Thời khóa biểu. |
 | Đổi lớp nhưng lớp mới hết chỗ hoặc sai quy chế (`QT07`) | Hủy chuyển lớp, thông báo lý do không thể đổi và giữ nguyên lớp cũ. | Sinh viên không bị mất chỗ ở lớp cũ. |
-| Lớp không đủ sĩ số tối thiểu cuối đợt hoặc yêu cầu sửa sau khi đã chốt đợt (`QT08`) | Cán bộ Phòng Đào tạo hủy lớp thiếu sĩ số trước khi chốt; sau khi chốt chính thức, hệ thống khóa toàn bộ kết quả ở chế độ chỉ đọc. | Không mở lớp thiếu sĩ số; danh sách giao Giảng viên được cố định hoàn toàn. |
+| Lớp không đủ sĩ số tối thiểu cuối đợt hoặc yêu cầu sửa sau khi đã chốt đợt (`QT08`) | Cán bộ Phòng Đào tạo hủy lớp thiếu sĩ số trước khi chốt; sau khi chốt chính thức, hệ thống khóa toàn bộ kết quả ở chế độ chỉ đọc và kết xuất danh sách. | Không mở lớp thiếu sĩ số; danh sách xuất ra được cố định hoàn toàn. |
 
 ---
 

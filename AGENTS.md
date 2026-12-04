@@ -5,7 +5,7 @@
 * **Đề tài:** Phân tích và Thiết kế **Hệ thống Đăng ký Tín chỉ Trực tuyến** (*Online Credit Registration System*) cho một trường đại học đào tạo theo học chế tín chỉ.
 * **Nguồn chuẩn duy nhất (Single Source of Truth):** Luôn bám sát [Bối cảnh, Phạm vi và Quy ước Chuẩn](docs/boi-canh-va-pham-vi.md) về bối cảnh, bộ số liệu giả định, phạm vi 2 tầng, 8 quy tắc nghiệp vụ `QT01`–`QT08` và quy ước mã truy vết.
 * **Phạm vi 2 tầng:**
-  * *Mức tổng quan toàn hệ thống:* 3 tác nhân chuẩn (`Sinh viên`, `Cán bộ Phòng Đào tạo`, `Giảng viên`) và 6 quy trình (`P01`–`P06`) từ mở đợt đến chốt danh sách lớp.
+  * *Mức tổng quan toàn hệ thống:* 2 tác nhân chuẩn (`Sinh viên`, `Cán bộ Phòng Đào tạo`) và 6 quy trình (`P01`–`P06`) từ mở đợt đến chốt & xuất danh sách lớp (bên thụ hưởng ngoại tuyến là giảng viên nằm ngoài tác nhân tương tác hệ thống).
   * *Mức thiết kế & đặc tả chi tiết trọng tâm:* Đặc tả chi tiết 4 Use Case đại diện tại Lab 02 (`UC02`, `UC04`, `UC07`, `UC09`); thiết kế hướng đối tượng, hành vi và REST API (Lab 03–05) giữ trọng tâm ở **Phân hệ Sinh viên** (*Tra cứu lớp mở*, *Đăng ký lớp học phần*, *Hủy/Đổi lớp học phần*, *Xem kết quả & Thời khóa biểu cá nhân*).
 * **Đề bài từng Lab & khung báo cáo:** Đối chiếu đầy đủ với 5 đề bài tại `docs/specs/` ([Lab 01](docs/specs/Lab01_OOAD.md) · [Lab 02](docs/specs/Lab02_OOAD.md) · [Lab 03](docs/specs/Lab03_OOAD.md) · [Lab 04](docs/specs/Lab04_Behaviour_Analysis.md) · [Lab 05](docs/specs/Lab05_Architecture_Design.md)) và [Khung Báo cáo Cuối kỳ](report/report-outline.md).
 
@@ -26,18 +26,18 @@ Nhóm gồm sinh viên đang học Phân tích và Thiết kế Hướng đối 
 ## 4. Đầu ra bắt buộc theo 5 Lab
 
 ### Lab 01 — Khám phá vấn đề (`labs/lab-01/`)
-* Danh sách `User Needs` (`UN01`–`UN10`), nhóm nhu cầu Affinity (`G1`–`G4`), và 1 mục minh họa chứng minh nhu cầu trọng tâm bằng bộ số liệu giả định nhất quán.
+* Danh sách `User Needs` (`UN01`–`UN08`), nhóm nhu cầu Affinity (`G1`–`G4`), và 1 mục minh họa chứng minh nhu cầu trọng tâm bằng bộ số liệu giả định nhất quán.
 * `User Problem Statement` và `User Problem Statement Canvas` (đủ ô, có liên kết số liệu).
 * `Business Problem` đủ 5 thành phần (Context, Current State, Problem, Impact, Desired State) và chuỗi nhân quả 4 cấp.
 * `Lean UX Canvas` đủ 8 ô, giả thuyết `H1` đúng mẫu, và kế hoạch thử nghiệm `MVP / Experiment Plan`.
 * `System Request` đủ 11 mục và `Problem Discovery Report` đủ 5 phần kèm câu hỏi phản biện slide 54.
 
 ### Lab 02 — Nghiệp vụ, Yêu cầu và Chức năng (`labs/lab-02/`)
-* `Stakeholder & Actor List` (phân loại Primary / Secondary / External) và `JTBD`.
+* `Stakeholder & Actor List` (phân loại Primary / Secondary / External; 2 Primary Actors) và `JTBD`.
 * Mô hình `AS-IS`, bảng `Pain Points` (`PP01`–`PP05`), mô hình `TO-BE` (có sơ đồ quy trình / BPMN Swimlane + phân tích GAP), bảng luồng ngoại lệ và 8 quy tắc nghiệp vụ `QT01`–`QT08`.
-* Danh mục `Business Requirements` (`BR01`–`BR05`), `Functional Requirements` (`FR01`–`FR12`, ưu tiên MoSCoW), `Non-functional Requirements` (`NFR01`–`NFR07`, có tiêu chí kiểm chứng) và mô tả phạm vi/ranh giới hệ thống.
-* `System Use Case List` (`UC01`–`UC10`), sơ đồ `Use Case Diagram (UML)` (có `<<include>>`/`<<extend>>`) và **đặc tả chi tiết 4 UC đại diện (`UC02`, `UC04`, `UC07`, `UC09`)**.
-* Cây phân rã chức năng (`Functional Decomposition` tối thiểu **10 System Functions**, đề xuất `F01`–`F13`), `System Function List` và **Ma trận truy vết toàn diện** `BR -> FR/NFR -> UC -> Functions`.
+* Danh mục `Business Requirements` (`BR01`–`BR05`), `Functional Requirements` (`FR01`–`FR11`, ưu tiên MoSCoW), `Non-functional Requirements` (`NFR01`–`NFR07`, có tiêu chí kiểm chứng) và mô tả phạm vi/ranh giới hệ thống.
+* `System Use Case List` (`UC01`–`UC09`), sơ đồ `Use Case Diagram (UML)` (có `<<include>>`/`<<extend>>`) và **đặc tả chi tiết 4 UC đại diện (`UC02`, `UC04`, `UC07`, `UC09`)**.
+* Cây phân rã chức năng (`Functional Decomposition` tối thiểu **10 System Functions**, đề xuất `F01`–`F12`), `System Function List` và **Ma trận truy vết toàn diện** `BR -> FR/NFR -> UC -> Functions`.
 
 ### Lab 03 — Phân tích miền và Thiết kế lớp (`labs/lab-03/`)
 * **Phần A (Structural Analysis):** `Noun/Verb Extraction` $\rightarrow$ `Noun Dictionary` $\rightarrow$ `Domain Model / Concept Map` $\rightarrow$ `Multiplicity` $\rightarrow$ `Analysis Class Diagram` $\rightarrow$ `Object Diagram` (kịch bản cụ thể) $\rightarrow$ Đối chiếu `System Functions` với `Domain Concepts`.

@@ -17,10 +17,9 @@ skinparam roundcorner 8
 *** F06 — Tìm kiếm & lọc danh mục lớp học phần mở
 *** F07 — Hiển thị chi tiết lớp mở & số chỗ trống thời gian thực
 *** F08 — Tổng hợp kết quả đăng ký & dựng lưới Thời khóa biểu tuần
-*** F09 — Truy xuất lịch giảng dạy & danh sách sinh viên chính thức
 ** 3. Xử lý Đăng ký & Kiểm tra Quy chế (Lõi)
-*** F10 — Kiểm tra thời hạn mở cổng & điều kiện học vụ (QT01–QT04, QT06)
-*** F11 — Khóa & cập nhật sĩ số nguyên tử, lưu bản ghi đăng ký (QT05)
-*** F12 — Xử lý hủy lớp & hoàn trả chỗ trống tức thời (QT07)
-*** F13 — Xử lý đổi lớp nguyên tử bảo toàn lớp cũ (QT07)
+*** F09 — Kiểm tra thời hạn mở cổng & điều kiện học vụ (QT01–QT04, QT06)
+*** F10 — Khóa & cập nhật sĩ số nguyên tử, lưu bản ghi đăng ký (QT05)
+*** F11 — Xử lý hủy lớp & hoàn trả chỗ trống tức thời (QT07)
+*** F12 — Xử lý đổi lớp nguyên tử bảo toàn lớp cũ (QT07)
 @endwbs

@@ -9,7 +9,6 @@ skinparam roundcorner 8
 
 actor "Sinh viên" as SinhVien
 actor "Cán bộ Phòng Đào tạo" as CanBoPDT
-actor "Giảng viên" as GiangVien
 
 rectangle "Hệ thống Đăng ký Tín chỉ Trực tuyến" {
     usecase "UC01 — Tra cứu lớp học phần mở" as UC01
@@ -22,8 +21,6 @@ rectangle "Hệ thống Đăng ký Tín chỉ Trực tuyến" {
     usecase "UC07 — Quản lý danh mục lớp học phần mở" as UC07
     usecase "UC08 — Theo dõi tình hình sĩ số đăng ký" as UC08
     usecase "UC09 — Chốt danh sách & hủy lớp thiếu sĩ số" as UC09
-
-    usecase "UC10 — Xem lịch giảng dạy & danh sách lớp chính thức" as UC10
 }
 
 SinhVien -- UC01
@@ -35,8 +32,6 @@ UC06 -- CanBoPDT
 UC07 -- CanBoPDT
 UC08 -- CanBoPDT
 UC09 -- CanBoPDT
-
-UC10 -- GiangVien
 
 UC02 ..> UC03 : <<include>>
 UC04 ..> UC05 : <<extend>>

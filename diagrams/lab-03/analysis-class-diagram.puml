@@ -1,0 +1,79 @@
+@startuml analysis-class-diagram
+title Sơ đồ Lớp Phân tích (Analysis Class Diagram) — Hệ thống Đăng ký Tín chỉ Trực tuyến
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+hide methods
+
+class CanBoDaoTao {
+  - maCanBo
+  - hoTen
+  - donVi
+}
+
+class DotDangKy {
+  - maDot
+  - hocKy
+  - thoiGianMo
+  - thoiGianDong
+  - tinChiToiThieu
+  - tinChiToiDa
+  - trangThai
+}
+
+class SinhVien {
+  - maSV
+  - hoTen
+  - nganhHoc
+  - khoaHoc
+}
+
+class KetQuaHocTap {
+  - maKetQua
+  - hocKy
+  - diemSo
+  - trangThaiDat
+}
+
+class HocPhan {
+  - maHocPhan
+  - tenHocPhan
+  - soTinChi
+}
+
+class LopHocPhan {
+  - maLop
+  - giangVien
+  - siSoToiThieu
+  - siSoToiDa
+  - siSoHienTai
+  - trangThai
+}
+
+class LichHoc <<Value Object>> {
+  - thu
+  - tietBatDau
+  - tietKetThuc
+  - tuanHoc
+  - phongHoc
+}
+
+class PhieuDangKyHocPhan {
+  - maDangKy
+  - thoiGianDangKy
+  - trangThai
+}
+
+CanBoDaoTao "1" -- "0..*" DotDangKy : cấu hình / mở >
+CanBoDaoTao "1" -- "0..*" LopHocPhan : quản lý mở / hủy >
+DotDangKy "1" o-- "1..*" LopHocPhan : tổ chức trong >
+HocPhan "0..*" -- "0..*" HocPhan : là tiên quyết của >
+HocPhan "1" -- "0..*" LopHocPhan : mở thành >
+LopHocPhan "1" *-- "1..*" LichHoc : có khung giờ >
+SinhVien "1" *-- "0..*" KetQuaHocTap : sở hữu >
+KetQuaHocTap "0..*" -- "1" HocPhan : ghi nhận của >
+SinhVien "1" -- "0..*" PhieuDangKyHocPhan : thực hiện >
+PhieuDangKyHocPhan "0..*" -- "1" LopHocPhan : đăng ký vào >
+@enduml

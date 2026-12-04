@@ -7,7 +7,7 @@
 
 ## Đầu vào kế thừa
 
-* `System Function List F01`–`F13` và `NFR01`–`NFR07` từ Lab 02.
+* `System Function List F01`–`F12` và `NFR01`–`NFR07` từ Lab 02.
 * `Domain Model` & `Design Classes` từ Lab 03.
 * Các mô hình hành vi và `Method Design` từ Lab 04.
 
@@ -18,7 +18,7 @@
 - [ ] **2. `Architecture Diagram`** (`diagrams/lab-05/`): mô hình Layered Architecture (Presentation / Application-Business / Data Access / Data Store) và góc nhìn Enterprise Architecture (EA View 3 tầng).
 - [ ] **3. `Layer / Component Responsibility Matrix`**.
 - [ ] **4. `Dependency Diagram`** (hoặc thể hiện rõ trên Architecture Diagram) kèm giải thích các phụ thuộc chính.
-- [ ] **5. `Function–Component Mapping Matrix`** (ánh xạ đủ `F01`–`F13`).
+- [ ] **5. `Function–Component Mapping Matrix`** (ánh xạ đủ `F01`–`F12`).
 - [ ] **6. `Domain Concept–Component Mapping Matrix`** (kèm giải thích lý do không ánh xạ 1–1).
 - [ ] **7. `Architecture Decision Notes`** (quyết định, lý do, lợi ích, hạn chế — đặc biệt thiết kế xử lý đồng thời / khóa giao dịch cho `QT05`).
 
