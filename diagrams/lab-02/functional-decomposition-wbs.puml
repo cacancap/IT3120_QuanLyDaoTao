@@ -1,0 +1,28 @@
+@startwbs functional-decomposition-wbs
+title Cây phân rã Chức năng — Hệ thống Đăng ký Tín chỉ Trực tuyến
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+
+* Hệ thống Đăng ký Tín chỉ Trực tuyến
+** 1. Quản lý Đợt & Lớp học phần mở
+*** F01 — Cấu hình đợt đăng ký & hạn mức tín chỉ
+*** F02 — Quản lý danh mục lớp mở & chỉ tiêu sĩ số
+*** F03 — Đóng cổng, lọc & hủy lớp thiếu sĩ số tối thiểu
+*** F04 — Chốt kết quả chỉ đọc & kết xuất danh sách lớp chính thức
+** 2. Tra cứu & Theo dõi Kết quả
+*** F05 — Tìm kiếm & lọc danh mục lớp học phần mở
+*** F06 — Hiển thị chi tiết lớp mở & số chỗ trống thời gian thực
+*** F07 — Tổng hợp kết quả đăng ký & dựng lưới Thời khóa biểu tuần
+*** F08 — Truy xuất lịch giảng dạy & danh sách sinh viên chính thức
+** 3. Xử lý Đăng ký & Kiểm tra Quy chế (Lõi)
+*** F09 — Kiểm tra thời hạn mở cổng & điều kiện học vụ (QT01–QT04, QT06)
+*** F10 — Khóa & cập nhật sĩ số nguyên tử, lưu bản ghi đăng ký (QT05)
+*** F11 — Xử lý hủy lớp & hoàn trả chỗ trống tức thời (QT07)
+*** F12 — Xử lý đổi lớp nguyên tử bảo toàn lớp cũ (QT07)
+** 4. Giám sát Sĩ số, Thông báo & Nhật ký
+*** F13 — Thống kê tỷ lệ lấp đầy & cảnh báo lớp quá tải/thiếu sĩ số
+*** F14 — Phản hồi trạng thái chi tiết & ghi nhật ký thao tác (Audit Log)
+@endwbs
