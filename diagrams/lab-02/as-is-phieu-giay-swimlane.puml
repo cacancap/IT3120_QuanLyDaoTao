@@ -8,27 +8,27 @@ skinparam roundcorner 8
 
 |#EBF5FB|Cán bộ Phòng Đào tạo|
 start
-:AS-01: Công bố danh mục ~500 lớp học phần mở\ndạng bảng tin giấy hoặc file PDF/Excel tĩnh\n(không có số chỗ trống theo thời gian thực);
+:AS-01 [PP01]: Công bố danh mục ~500 lớp mở\nbảng tin giấy / PDF tĩnh (không có chỗ trống thực tế);
 
 |#FEF9E7|Sinh viên|
-:AS-02: Tự tra cứu danh mục tĩnh,\ntự đối chiếu lịch học, tiên quyết và tín chỉ bằng tay\n(mất trung bình 20–30 phút/lượt);
-:AS-03: Điền mã lớp vào Phiếu đăng ký (bản giấy)\nvà nộp trực tiếp tại Khoa hoặc Phòng Đào tạo;
+:AS-02 [PP01, PP02]: Tự dò danh mục tĩnh, đối chiếu lịch,\ntiên quyết & tín chỉ bằng tay (20–30 phút/lượt);
+:AS-03 [PP02]: Điền mã lớp vào Phiếu đăng ký (bản giấy)\nvà nộp trực tiếp tại Khoa hoặc Phòng Đào tạo;
 
 |#EBF5FB|Cán bộ Phòng Đào tạo|
 repeat
-  :AS-04: Thu ~10.000 phiếu giấy, nhập tay vào Excel\nvà lọc thủ công 4 ràng buộc học vụ\n(sĩ số, lịch học, tiên quyết, tín chỉ);
-  :AS-05: Tổng hợp và công bố danh sách kết quả tạm\n(chậm 3–5 ngày sau khi thu phiếu);
+  :AS-04 [PP03]: Thu ~10.000 phiếu giấy, nhập tay vào Excel\nvà lọc thủ công 4 ràng buộc (sĩ số, lịch, tiên quyết, tín chỉ);
+  :AS-05 [PP04]: Công bố danh sách kết quả tạm\n(chậm 3–5 ngày sau khi thu phiếu);
   if (Phiếu hợp lệ và lớp còn chỗ?) then (Đạt [80–85%])
     #PaleGreen:Ghi nhận sinh viên vào danh sách lớp tạm;
   else (Lỗi quy chế / Hết chỗ [15–20%])
     #Pink:Gạch tên khỏi lớp và trả thông báo lỗi;
     |#FEF9E7|Sinh viên|
-    :AS-06: Dò lại danh mục và nộp Phiếu điều chỉnh\n(bản giấy) bổ sung vòng 2–3;
+    :AS-06 [PP04, PP05]: Dò lại danh mục và nộp\nPhiếu điều chỉnh (bản giấy) vòng 2–3;
   endif
 
 |#EBF5FB|Cán bộ Phòng Đào tạo|
-repeat while (Còn phiếu điều chỉnh trong thời hạn?) is (Có — lặp vòng 2–3) not (Hết hạn / Đóng đợt)
+repeat while (Còn phiếu điều chỉnh trong hạn?) is (Có — lặp vòng 2–3) not (Hết hạn / Đóng đợt)
 
-:Chốt và bàn giao danh sách lớp chính thức phục vụ giảng dạy\n(tổng công ~18.600 phút / 10 cán bộ ≈ 3,88 ngày; thời gian chốt 3–5 ngày);
+:Chốt và bàn giao danh sách lớp chính thức cho giảng viên\n(tổng công ~18.600 phút / 10 cán bộ ≈ 3,88 ngày; chốt sau 3–5 ngày);
 stop
 @enduml

@@ -35,7 +35,10 @@ Quy trình bắt đầu khi `Cán bộ Phòng Đào tạo` mở đợt đăng k�
 
 ### 2.1. Sơ đồ AS-IS
 
-* **Mã nguồn PlantUML:** [as-is-phieu-giay-swimlane.puml](../../diagrams/lab-02/as-is-phieu-giay-swimlane.puml) *(ảnh kết xuất: `renders/lab-02/as-is-phieu-giay-swimlane.png`)*.
+![Sơ đồ quy trình AS-IS — Phiếu giấy và Excel thủ công](../../renders/lab-02/as-is-phieu-giay-swimlane.png)
+
+*Hình 2.1. Sơ đồ Swimlane quy trình hiện tại (AS-IS) gắn điểm nghẽn `PP01`–`PP05` (mã nguồn PlantUML: [as-is-phieu-giay-swimlane.puml](../../diagrams/lab-02/as-is-phieu-giay-swimlane.puml)).*
+
 * **Tóm tắt 5 yếu tố:** Kích hoạt đầu kỳ qua 6 bước thủ công (`AS-01`–`AS-06`) giữa `Cán bộ Phòng Đào tạo` và `Sinh viên`, rẽ nhánh theo tính hợp lệ của phiếu giấy (80–85% đạt vs 15–20% lỗi/hết chỗ lặp điều chỉnh 2–3 vòng), dẫn tới chốt và bàn giao danh sách chậm 3–5 ngày.
 
 | Bước | Vai trò | Hoạt động chính | Điểm nghẽn |
@@ -65,7 +68,9 @@ Quy trình bắt đầu khi `Cán bộ Phòng Đào tạo` mở đợt đăng k�
 
 ### 3.1. Sơ đồ TO-BE (`P02`–`P03`)
 
-* **Mã nguồn PlantUML:** [to-be-dang-ky-swimlane.puml](../../diagrams/lab-02/to-be-dang-ky-swimlane.puml) *(ảnh kết xuất: `renders/lab-02/to-be-dang-ky-swimlane.png`)*.
+![Sơ đồ quy trình TO-BE — Tra cứu và Đăng ký trực tuyến P02–P03](../../renders/lab-02/to-be-dang-ky-swimlane.png)
+
+*Hình 2.2. Sơ đồ Swimlane quy trình tương lai (TO-BE) cho luồng lõi `P02`–`P03` (mã nguồn PlantUML: [to-be-dang-ky-swimlane.puml](../../diagrams/lab-02/to-be-dang-ky-swimlane.puml)).*
 
 | STT | Bước | Làn thực hiện | Mô tả |
 | :---: | :--- | :--- | :--- |
@@ -90,7 +95,19 @@ Quy trình bắt đầu khi `Cán bộ Phòng Đào tạo` mở đợt đăng k�
 
 ---
 
-## 4. Mô tả tóm tắt các Process còn lại (`P01`, `P04`, `P05`, `P06`)
+## 4. Tổng quan Luồng `TO-BE` (`P01`–`P06`) & Mô tả các Process còn lại
+
+```mermaid
+flowchart LR
+    P01["P01: Mở đợt & công bố lớp mở<br/>(Cán bộ PĐT)"] --> P02["P02: Tra cứu lớp mở & chỗ trống<br/>(Sinh viên)"]
+    P02 --> P03["P03: Đăng ký & kiểm tra QT01–QT06<br/>(Sinh viên)"]
+    P03 <-->|"Trong hạn (QT01, QT07)"| P04["P04: Hủy / Đổi lớp an toàn<br/>(Sinh viên)"]
+    P03 --> P05["P05: Xem kết quả & TKB tuần<br/>(Sinh viên)"]
+    P04 --> P05
+    P05 -->|"Hết đợt (QT08)"| P06["P06: Theo dõi sĩ số, hủy lớp thiếu &<br/>chốt xuất danh sách (Cán bộ PĐT)"]
+```
+
+*Hình 2.3. Sơ đồ tổng quan dòng chảy quy trình `TO-BE` qua 6 quy trình nghiệp vụ (`P01`–`P06`).*
 
 | Mã | Process | Các bước chính | Kết quả |
 | :---: | :--- | :--- | :--- |

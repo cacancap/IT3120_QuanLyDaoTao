@@ -3,7 +3,7 @@
 * **Trạng thái:** **Hoàn thành (8/8 sản phẩm theo `Lab02_OOAD.md`)** — đã hoàn tất đủ Phần 1, Phần 2 và Phần 3.
 * **Tài liệu nguồn chuẩn:** [Bối cảnh, Phạm vi và Quy ước Chuẩn](../../docs/boi-canh-va-pham-vi.md)
 * **Đề bài & slide hướng dẫn:** [Lab02_OOAD.md](../../docs/specs/Lab02_OOAD.md)
-* **Thư mục sơ đồ PlantUML:** [diagrams/lab-02/](../../diagrams/lab-02/)
+* **Thư mục sơ đồ PlantUML:** [diagrams/lab-02/](../../diagrams/lab-02/) · **Ảnh kết xuất PNG:** [renders/lab-02/](../../renders/lab-02/)
 
 ## Hồ sơ bàn giao trong thư mục
 

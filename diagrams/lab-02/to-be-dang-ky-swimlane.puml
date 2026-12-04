@@ -28,14 +28,14 @@ else (Hợp lệ)
   |#E8F8F5|Hệ thống Đăng ký Tín chỉ|
   :5. Kiểm tra và giữ chỗ sĩ số lớp học phần (QT05);
   if (Lớp còn chỗ trống?) then (Hết chỗ)
-    #Pink:6a. Từ chối đăng ký và thông báo lớp đã đủ sĩ số tối đa;
+    #Pink:6a. Từ chối đăng ký và thông báo\nlớp đã đủ sĩ số tối đa;
     |#EBF5FB|Sinh viên|
-    :Xem thông báo hết chỗ và chọn lớp thay thế;
+    :Xem thông báo hết chỗ\nvà chọn lớp thay thế;
     stop
   else (Còn chỗ)
     |#E8F8F5|Hệ thống Đăng ký Tín chỉ|
-    #PaleGreen:6. Ghi nhận đăng ký và cập nhật giảm 1 chỗ trống của lớp;
-    #PaleGreen:7. Cập nhật kết quả đăng ký, tổng số tín chỉ\nvà Thời khóa biểu cá nhân;
+    #PaleGreen:6. Ghi nhận đăng ký và cập nhật\ngiảm 1 chỗ trống của lớp;
+    #PaleGreen:7. Cập nhật kết quả đăng ký,\ntổng tín chỉ và Thời khóa biểu cá nhân;
     |#EBF5FB|Sinh viên|
     :8. Nhận xác nhận đăng ký thành công\nvà xem Thời khóa biểu cá nhân;
     stop
