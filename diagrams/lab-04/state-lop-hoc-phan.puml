@@ -1,0 +1,19 @@
+@startuml state-lop-hoc-phan
+title Biểu đồ Máy Trạng thái: Vòng đời của ClassSection (SectionStatus)
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam StateBorderColor #475569
+
+state OPEN #EBF5FB : do / tiếp nhận đăng ký & rút/đổi lớp\nregisterSection() [hasAvailableSlot()] / incrementEnrollment()\ndropSection() [enrolledCount > 0] / decrementEnrollment()\nadjustSectionCapacity(newMax) [newMax >= enrolledCount] / updateMaxCapacity()
+state CONFIRMED #ECFDF5 : entry / confirmOpen()\ndo / khóa danh sách lớp chính thức
+state CANCELLED #FFF5F5 : entry / cancelSection()\nentry / batchUpdateStatusBySection(CANCELLED)
+
+[*] --> OPEN : addNewSection()\n[enrolledCount = 0]
+OPEN --> CONFIRMED : chốt đợt [enrolledCount >= minSlots]\nhoặc confirmSectionKeepOpen()
+OPEN --> CANCELLED : closeSectionAndCancelRegistrations()\n[isUnderEnrolled() == true && đợt đã CLOSED]
+CONFIRMED --> [*]
+CANCELLED --> [*]
+@enduml

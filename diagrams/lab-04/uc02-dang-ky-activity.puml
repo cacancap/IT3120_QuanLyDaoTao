@@ -1,0 +1,51 @@
+@startuml uc02-dang-ky-activity
+title Biểu đồ Hoạt động (Activity Diagram Swimlanes): UC02 — Đăng ký lớp học phần
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #475569
+skinparam ActivityDiamondBackgroundColor #FFF2CC
+skinparam ActivityDiamondBorderColor #D69E2E
+
+|#EBF5FB|Sinh viên|
+start
+repeat
+  :Chọn lớp học phần cần đăng ký;
+  :Gửi yêu cầu đăng ký;
+
+  |#F4F6F9|Hệ thống|
+  :Nạp dữ liệu ngữ cảnh\n(RegistrationPeriod, Student, ClassSection, activeRegistrations);
+  :Kiểm tra bộ quy chế học vụ\n(QT01 - QT06);
+
+  if (Thỏa mãn mọi quy chế\nQT01 - QT06?) then (Không)
+    :Trả về mã lỗi và lý do\nvi phạm quy chế cụ thể;
+    |#EBF5FB|Sinh viên|
+    :Xem thông báo từ chối;
+  else (Có)
+    |#F4F6F9|Hệ thống|
+    :Cập nhật tăng sĩ số nguyên tử\n(enrolled_count + 1);
+    if (Còn chỗ & cập nhật\nsĩ số thành công?) then (Không)
+      :Thông báo lớp vừa hết chỗ\ndo đăng ký đồng thời (QT05);
+      |#EBF5FB|Sinh viên|
+      :Xem thông báo hết chỗ;
+    else (Có)
+      :Khởi tạo & lưu đối tượng Registration\n(trạng thái REGISTERED);
+      fork
+        :Ghi nhật ký kiểm toán\nAudit Log (NFR07);
+      fork again
+        :Cập nhật danh sách lớp đã đăng ký\n& Thời khóa biểu cá nhân (F08);
+      end fork
+      |#EBF5FB|Sinh viên|
+      #ECFDF5:Nhận thông báo thành công &\nxem Thời khóa biểu mới;
+      stop
+    endif
+  endif
+
+  |#EBF5FB|Sinh viên|
+  backward :Quay lại danh sách lớp mở;
+repeat while (Muốn chọn lớp khác?) is (Có) not (Không)
+stop
+@enduml

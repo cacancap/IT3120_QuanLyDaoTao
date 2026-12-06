@@ -1,0 +1,38 @@
+@startuml uc02-dang-ky-communication
+title Biểu đồ Cộng tác (Communication Diagram): UC02 — Đăng ký lớp học phần
+allowmixing
+left to right direction
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam nodesep 35
+skinparam ranksep 65
+
+actor "Student" as Student #EBF5FB
+object ":RegistrationPage" as Page #FFFBEB
+object ":RegistrationController" as Ctrl #F0FDF4
+
+together {
+  object ":IPeriodRepository" as PeriodRepo #F0FDF4
+  object ":IStudentRepository" as StudentRepo #F0FDF4
+  object ":ISectionRepository" as SectionRepo #F0FDF4
+  object ":IRegistrationRepository" as RegRepo #F0FDF4
+  object ":RuleValidationService" as RuleSvc #F0FDF4
+  object ":Registration" as Reg #EEF2FF
+}
+
+object ":IRegistrationRule" as Rule #F0FDF4
+
+Student --> Page : 1: onSubmitRegister(studentId, sectionId, periodId)
+Page --> Ctrl : 1.1: registerSection(studentId, sectionId, periodId)
+
+Ctrl --> PeriodRepo : 1.1.1: findById(periodId)
+Ctrl --> StudentRepo : 1.1.2: findById(studentId)
+Ctrl --> SectionRepo : 1.1.3: findById(sectionId)\n1.1.6: [valid] atomicIncrementEnrollment(sectionId)
+Ctrl --> RegRepo : 1.1.4: findActiveByStudentAndPeriod(studentId, periodId)\n1.1.8: [updated] save(registration)
+Ctrl --> RuleSvc : 1.1.5: validateRegistration(ctx)
+RuleSvc --> Rule : 1.1.5.1: *[QT01..QT06] validate(ctx)
+Ctrl --> Reg : 1.1.7: [updated] <<create>> new(student, targetSection, REGISTERED)
+@enduml

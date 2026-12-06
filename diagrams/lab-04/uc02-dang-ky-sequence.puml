@@ -1,0 +1,93 @@
+@startuml uc02-dang-ky-sequence
+title Biểu đồ Tuần tự (Sequence Diagram): UC02 — Đăng ký lớp học phần
+autonumber
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam responseMessageBelowArrow true
+
+actor "Student" as Student #EBF5FB
+boundary "RegistrationPage" as Page <<boundary>> #FFFBEB
+control "RegistrationController" as Ctrl <<control>> #F0FDF4
+control "RuleValidationService" as RuleSvc <<control>> #F0FDF4
+participant "IRegistrationRule" as Rule <<interface>> #F0FDF4
+participant "IPeriodRepository" as PeriodRepo <<interface>> #F0FDF4
+participant "IStudentRepository" as StudentRepo <<interface>> #F0FDF4
+participant "ISectionRepository" as SectionRepo <<interface>> #F0FDF4
+participant "IRegistrationRepository" as RegRepo <<interface>> #F0FDF4
+entity "Registration" as Reg <<entity>> #EEF2FF
+
+Student -> Page : onSubmitRegister(studentId, sectionId, periodId)
+activate Page
+
+Page -> Ctrl : registerSection(studentId, sectionId, periodId)
+activate Ctrl
+
+group Nạp dữ liệu ngữ cảnh đăng ký
+    Ctrl -> PeriodRepo : findById(periodId)
+    activate PeriodRepo
+    PeriodRepo --> Ctrl : period
+    deactivate PeriodRepo
+
+    Ctrl -> StudentRepo : findById(studentId)
+    activate StudentRepo
+    StudentRepo --> Ctrl : student (kèm academicRecords)
+    deactivate StudentRepo
+
+    Ctrl -> SectionRepo : findById(sectionId)
+    activate SectionRepo
+    SectionRepo --> Ctrl : targetSection
+    deactivate SectionRepo
+
+    Ctrl -> RegRepo : findActiveByStudentAndPeriod(studentId, periodId)
+    activate RegRepo
+    RegRepo --> Ctrl : activeRegistrations
+    deactivate RegRepo
+end
+
+Ctrl -> RuleSvc : validateRegistration(ctx: ValidationContext)
+activate RuleSvc
+
+loop [Với từng rule trong registrationRules (QT01 -> QT06)]
+    RuleSvc -> Rule : validate(ctx)
+    activate Rule
+    Rule --> RuleSvc : ruleResult: ValidationResult
+    deactivate Rule
+end
+
+RuleSvc --> Ctrl : validationResult
+deactivate RuleSvc
+
+alt [validationResult.valid == false (Vi phạm QT01–QT06 / QT08)]
+    Ctrl --> Page : ActionResult(false, errorCode, message, null)
+    Page --> Student : Hiển thị lý do từ chối cụ thể
+else [validationResult.valid == true (Thỏa mãn mọi quy chế)]
+    Ctrl -> SectionRepo : atomicIncrementEnrollment(sectionId)
+    activate SectionRepo
+    SectionRepo --> Ctrl : updated: boolean
+    deactivate SectionRepo
+
+    alt [updated == false (Lớp vừa hết chỗ do đăng ký đồng thời - QT05)]
+        Ctrl --> Page : ActionResult(false, "QT05", "Lớp học phần đã hết chỗ", null)
+        Page --> Student : Thông báo hết chỗ, gợi ý chọn lớp khác
+    else [updated == true (Giữ chỗ thành công)]
+        create Reg
+        Ctrl -> Reg : <<create>> new(student, targetSection, REGISTERED)
+
+        Ctrl -> RegRepo : save(registration)
+        activate RegRepo
+        RegRepo --> Ctrl : savedReg: Registration
+        deactivate RegRepo
+
+        note right of Ctrl : Commit ACID Transaction &\nghi Audit Log (NFR07)
+
+        Ctrl --> Page : ActionResult(true, "SUCCESS", "Đăng ký lớp học phần thành công", savedReg)
+        Page --> Student : showResult() & renderTimetable() (F08)
+    end
+end
+
+deactivate Ctrl
+deactivate Page
+@enduml

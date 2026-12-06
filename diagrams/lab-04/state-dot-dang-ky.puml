@@ -1,0 +1,20 @@
+@startuml state-dot-dang-ky
+title Biểu đồ Máy Trạng thái: Vòng đời của RegistrationPeriod (PeriodStatus)
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam StateBorderColor #475569
+
+state DRAFT #F8FAFC : do / thiết lập lịch mở–đóng & ngưỡng tín chỉ
+state OPEN #EBF5FB : do / cho phép sinh viên đăng ký, rút & đổi lớp (UC02, UC04 - QT01)
+state CLOSED #FFFBEB : entry / closePeriod()\ndo / chặn SV thao tác; Cán bộ rà soát lớp thiếu sĩ số (UC08, UC09)
+state FINALIZED #ECFDF5 : entry / finalizePeriod()\ndo / khóa dữ liệu chỉ đọc & xuất danh sách chốt (QT08)
+
+[*] --> DRAFT : configurePeriod() (UC06)
+DRAFT --> OPEN : đến thời điểm mở [openAt <= now <= closeAt]
+OPEN --> CLOSED : hết hạn [now > closeAt] hoặc closePeriod()
+CLOSED --> FINALIZED : finalizePeriodAndExportRosters() (UC09)\n[đã xử lý xong lớp thiếu sĩ số]
+FINALIZED --> [*]
+@enduml
