@@ -67,3 +67,18 @@ Nhóm gồm sinh viên đang học Phân tích và Thiết kế Hướng đối 
 * Bài làm từng Lab đặt tại `labs/lab-01/` … `labs/lab-05/`; không sửa nội dung các đề bài gốc trong `docs/specs/`.
 * Sơ đồ PlantUML đặt tại `diagrams/lab-02/` … `diagrams/lab-05/`; ảnh kết xuất đặt trong `renders/` thông qua `scripts/render.ps1`, `scripts/render-puml-online.py` hoặc GitHub Actions `.github/workflows/render-plantuml.yml`. Có thể dùng Mermaid trực tiếp trong Markdown cho sơ đồ nhanh và PlantUML cho biểu đồ UML chuẩn nộp báo cáo.
 * Tài liệu đồng bộ Báo cáo cuối kỳ tham chiếu tại [report/report-outline.md](report/report-outline.md) và chỉ đồng bộ lên Google Docs khi người dùng yêu cầu.
+
+## 6. Quy ước phát triển MVP (`mvp/`)
+
+* **Nhánh & Thư mục làm việc:** Mã nguồn MVP phát triển trên nhánh **`feat/mvp`** (tạo PR về `main`) và đặt trọn trong thư mục **`mvp/`** (`mvp/backend/`, `mvp/frontend/`, `mvp/docker-compose.yml`). Không làm thay đổi tài liệu đã hoàn thành ở `docs/`, `labs/`, `diagrams/`, `report/`.
+* **Tech Stack chuẩn:**
+  * *Backend:* Java 21 target (chạy trên OpenJDK 25) + Spring Boot 3.5.x + Maven Wrapper (`./mvnw` / `mvnw.cmd`) + Spring JDBC (`NamedParameterJdbcTemplate`) + Flyway + Spring Security / JWT (`JJWT`).
+  * *Frontend:* React 18 + Vite + TypeScript + Tailwind CSS.
+  * *Database:* PostgreSQL 16 (chạy qua Docker Compose).
+* **Tuân thủ kiến trúc Lab 03–05:**
+  * Chia 4 gói rõ ràng (`api`, `application`, `domain`, `infrastructure`) theo nguyên lý DIP (4 giao diện `I*Repository`) và OCP/Strategy (`IRegistrationRule` cho `QT01`–`QT06`).
+  * Khung phản hồi API thống nhất `ActionResult` (`{ success, code, message, data }`) với bộ mã lỗi chuẩn `QT01`–`QT08`, `ERR_NOT_FOUND`, `ERR_AUTH`, `ERR_SYSTEM`.
+  * **Quy ước `QT03` khi hủy lớp (`GD04` — Phương án b):** Trong thời gian đợt đang `OPEN`, cho phép sinh viên hủy lớp ngay cả khi tổng tín chỉ còn lại dưới `minCredits`, kèm cảnh báo mềm trên API/UI; ngưỡng `maxCredits` vẫn kiểm soát cứng khi đăng ký/đổi lớp.
+* **Lộ trình 2 Milestone:**
+  * *Milestone 1:* Hoàn thiện Core Backend + Student Portal (`SCR00`–`SCR03`: `UC01`, `UC02`, `UC04`, `UC05`) + kiểm thử tranh chấp `QT05` và đổi lớp nguyên tử `QT07`.
+  * *Milestone 2:* Hoàn thiện Admin Portal (`SCR04`–`SCR05`: `UC06`–`UC09`, chốt đợt `FINALIZED` & xuất CSV) + Nginx Reverse Proxy.

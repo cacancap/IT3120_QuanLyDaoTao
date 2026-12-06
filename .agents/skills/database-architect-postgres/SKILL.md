@@ -34,16 +34,17 @@ Mức 3: Physical (Vật lý — PostgreSQL 14+)
 ### 2.1. Ánh xạ Kế thừa: Lựa chọn Mô hình Class Table (Table-per-Type)
 * **Thực thể cha:** `User` $\to$ bảng `users` (lưu trữ `user_id`, `full_name`, `email`, `password_hash`, `role`, `created_at`).
 * **Thực thể con (khớp phạm vi 2 Primary Actors chuẩn):**
-  * `Student` (`STUDENT`) $\to$ bảng `students` (`user_id` vừa là PK vừa là FK tham chiếu đến `users(user_id)`, lưu thêm `major`, `cohort`).
-  * `AcademicStaff` (`ACADEMIC_STAFF`) $\to$ bảng `academic_staff` (`user_id` vừa là PK vừa là FK tham chiếu đến `users(user_id)`, lưu thêm `department`).
+  * `Student` (`STUDENT`) $\to$ bảng `students` (`student_id` vừa là PK vừa là FK tham chiếu đến `users(user_id)`, lưu thêm `major`, `cohort`).
+  * `AcademicStaff` (`ACADEMIC_STAFF`) $\to$ bảng `academic_staff` (`staff_id` vừa là PK vừa là FK tham chiếu đến `users(user_id)`, lưu thêm `department`).
 * **Lưu ý phạm vi:** Không tạo bảng riêng cho giảng viên; tên giảng viên phụ trách được lưu ở dạng cột mô tả `instructor_name` trên bảng `class_sections`.
 * **Lý do chọn:** Đạt chuẩn 3NF, không lãng phí cột NULL (khác với Single-Table), tách biệt rành mạch thông tin chuyên biệt và phân quyền theo **2 tác nhân chuẩn (`Sinh viên`, `Cán bộ Phòng Đào tạo`)**.
 
-### 2.2. Ánh xạ các Quan hệ Trọng tâm (`Lab 03`)
-* **`Course` $\leftrightarrow$ `Course` (Tiên quyết — `QT02`):** Bảng liên kết `course_prerequisites` (`course_id`, `prerequisite_course_id`).
+### 2.2. Ánh xạ các Quan hệ Trọng tâm (`Lab 03`) & Cột Vận hành MVP
+* **`Course` $\leftrightarrow$ `Course` (Tiên quyết — `QT02`):** Bảng liên kết `course_prerequisites` (`course_id`, `prerequisite_course_id`) *(tương đương `prereq_course_id` trên sơ đồ `erd.puml`)*.
 * **`Student` $\leftrightarrow$ `Course` (Kết quả học tập — `QT02`):** Bảng `academic_records` (`record_id`, `student_id`, `course_id`, `semester_id`, `grade`, `passed`).
 * **`ClassSection` $\to$ `ScheduleSlot` (`Value Object`, Composition — `QT04`):** Bảng `schedule_slots` (`slot_id`, `section_id`, `day_of_week`, `start_period`, `end_period`, `week_pattern`, `room`).
-* **`Student` $\leftrightarrow$ `ClassSection` (Đăng ký — `QT05`, `QT06`, `QT07`):** Bảng `registrations` (`registration_id`, `student_id`, `section_id`, `period_id`, `registered_at`, `status`).
+* **`Student` $\leftrightarrow$ `ClassSection` (Đăng ký — `QT05`, `QT06`, `QT07`):** Bảng `registrations` (`registration_id`, `student_id`, `section_id`, `period_id`, `registered_at`, `updated_at`, `status`).
+* **Cột & Bảng vận hành MVP (`UC06`–`UC09`, `NFR05`, `NFR07`):** `users.password_hash` (xác thực BCrypt/JWT), `registration_periods.staff_id` (người cấu hình đợt), `class_sections.approved_by` (cán bộ phê duyệt lớp cuối đợt), và bảng `audit_logs` (`log_id`, `actor_id`, `actor_role`, `action`, `target_id`, `result_code`, `detail`, `created_at`).
 
 ---
 

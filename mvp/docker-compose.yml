@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: it3120-postgres
+    restart: unless-stopped
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    environment:
+      POSTGRES_DB: it3120_registration
+      POSTGRES_USER: it3120
+      POSTGRES_PASSWORD: it3120_dev_pass
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - it3120_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U it3120 -d it3120_registration"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  it3120_pgdata:

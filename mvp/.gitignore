@@ -1,0 +1,14 @@
+# Build outputs & dependencies
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Maven Wrapper exception (root .gitignore ignores *.jar)
+!backend/.mvn/wrapper/maven-wrapper.jar
+
+# Local environment & runtime artifacts
+.env
+.env.local
+backups/
+*.log

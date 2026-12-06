@@ -16,7 +16,6 @@ Skill này cung cấp các tiêu chuẩn, khuôn mẫu và chỉ dẫn kỹ thu�
 1. **Giao diện & Màu sắc (Styling):**
    * Luôn sử dụng skinparam hiện đại, rõ ràng, tương phản tốt khi in ấn hoặc chèn vào tài liệu DOCX/PDF:
      ```plantuml
-     skinparam handwritten false
      skinparam shadowing false
      skinparam defaultFontName "Arial"
      skinparam defaultFontSize 12
