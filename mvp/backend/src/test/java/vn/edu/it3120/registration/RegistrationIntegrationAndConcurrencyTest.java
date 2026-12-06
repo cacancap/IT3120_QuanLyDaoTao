@@ -201,11 +201,11 @@ class RegistrationIntegrationAndConcurrencyTest {
         );
         assertEquals(HttpStatus.CREATED, regRes.getStatusCode());
 
-        // 2. Attempt switch to full section 152306 (60/60) -> fails QT05, old section intact
+        // 2. Attempt switch to full section 172888 (100/100) -> fails QT05, old section intact
         ResponseEntity<ActionResult<RegistrationDTO>> fullSwitchRes = restTemplate.exchange(
                 "/api/v1/registrations/switch",
                 HttpMethod.PUT,
-                new HttpEntity<>(new SwitchRequest("20261_D1", "TEST_SW_OLD", "152306"), headers),
+                new HttpEntity<>(new SwitchRequest("20261_D1", "TEST_SW_OLD", "172888"), headers),
                 new ParameterizedTypeReference<>() {}
         );
         assertEquals(HttpStatus.CONFLICT, fullSwitchRes.getStatusCode());

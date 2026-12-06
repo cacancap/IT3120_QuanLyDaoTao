@@ -9,7 +9,7 @@ const DEMO_ACCOUNTS = [
   {
     userId: '20235001',
     label: 'SV Nguyễn Văn An',
-    hint: 'Thiếu tiên quyết IT3011 (demo QT02) + có TKB 20252_D1 (QT08)',
+    hint: 'Thiếu tiên quyết IT3100 & IT3160 (demo QT02 trên IT3120, IT4409, IT3190) + có TKB 20252_D1 (QT08)',
   },
   {
     userId: '20235002',

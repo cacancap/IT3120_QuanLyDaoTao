@@ -61,6 +61,6 @@ Mật khẩu chung cho tất cả tài khoản demo: **`123456`**
 
 | Tài khoản | Vai trò | Mục đích kiểm chứng |
 | :--- | :--- | :--- |
-| `20235001` | Sinh viên (Nguyễn Văn An) | Chưa qua `IT3011` $\rightarrow$ thử đăng ký `152401` (`IT4409`) để xem chặn tiên quyết **`QT02`**; chọn đợt `20252_D1` để xem thời khóa biểu chỉ đọc **`QT08`**. |
-| `20235002` | Sinh viên (Trần Thị Bình) | Đủ tiên quyết mọi môn $\rightarrow$ thử đăng ký `152304` (`59/60` còn 1 chỗ **`QT05`**), đăng ký `152102` (trùng lịch **`QT04`**), đổi lớp sang `152306` (đầy $\rightarrow$ giữ nguyên lớp cũ **`QT07`**), đổi sang `152305` (thành công), và hủy lớp `< 12 TC` (phương án **b** cảnh báo mềm **`QT03`**). |
+| `20235001` | Sinh viên (Nguyễn Văn An) | Chưa qua `IT3100` và chưa học `IT3160` $\rightarrow$ thử đăng ký `172920` (`IT4409`), `172889` (`IT3120`), hoặc `172876` (`IT3190`) để xem chặn tiên quyết **`QT02`**; chọn đợt `20252_D1` để xem thời khóa biểu chỉ đọc **`QT08`**. |
+| `20235002` | Sinh viên (Trần Thị Bình) | Đủ tiên quyết mọi môn $\rightarrow$ thử đăng ký `172889` (`99/100` còn 1 chỗ **`QT05`**), đăng ký `172864` (`IT3100`) rồi `172874` (`IT3080`) để xem trùng lịch **`QT04`** (Thứ 4 T10–12), đổi lớp sang `172888` (`100/100` đầy $\rightarrow$ giữ nguyên lớp cũ **`QT07`**), xem lớp 2 buổi/tuần `172921` (`IT4409`), và hủy lớp `< 12 TC` (phương án **b** cảnh báo mềm **`QT03`**). |
 | `staff01` | Cán bộ Phòng Đào tạo | Kiểm chứng RBAC (`ACADEMIC_STAFF`) và `/api/v1/admin/ping` (Milestone 2 placeholder). |
