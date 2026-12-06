@@ -1,7 +1,6 @@
 @startuml deployment-diagram
 title Biểu đồ Triển khai Vật lý 3 tầng (Deployment Diagram)
 left to right direction
-skinparam handwritten false
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12

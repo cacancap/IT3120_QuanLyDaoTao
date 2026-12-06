@@ -1,7 +1,6 @@
 @startuml design-class-rules-strategy
 title Sơ đồ Lớp Thiết kế — Bộ Kiểm tra Quy chế Học vụ (Strategy Pattern & OCP)
 left to right direction
-skinparam handwritten false
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12

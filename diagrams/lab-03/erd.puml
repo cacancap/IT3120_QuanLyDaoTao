@@ -2,7 +2,6 @@
 title Sơ đồ Quan hệ Thực thể (ERD) — Hệ thống Đăng ký Tín chỉ Trực tuyến
 hide circle
 skinparam linetype ortho
-!option handwritten false
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 11
