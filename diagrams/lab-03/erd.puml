@@ -1,0 +1,123 @@
+@startuml erd
+title Sơ đồ Quan hệ Thực thể (ERD) — Hệ thống Đăng ký Tín chỉ Trực tuyến
+hide circle
+skinparam linetype ortho
+!option handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 11
+skinparam roundcorner 6
+skinparam entity {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  HeaderBackgroundColor #DBEAFE
+}
+
+entity "users" as users {
+  * **user_id** : VARCHAR(20) <<PK>>
+  --
+  * full_name : VARCHAR(100)
+  * email : VARCHAR(150) <<UK>>
+  * role : VARCHAR(20)
+}
+
+entity "students" as students {
+  * **student_id** : VARCHAR(20) <<PK, FK>>
+  --
+  * major : VARCHAR(100)
+  * cohort : VARCHAR(20)
+}
+
+entity "academic_staff" as academic_staff {
+  * **staff_id** : VARCHAR(20) <<PK, FK>>
+  --
+  * department : VARCHAR(100)
+}
+
+entity "registration_periods" as registration_periods {
+  * **period_id** : VARCHAR(20) <<PK>>
+  --
+  * staff_id : VARCHAR(20) <<FK>>
+  * semester_id : VARCHAR(20)
+  * open_at : TIMESTAMP
+  * close_at : TIMESTAMP
+  * min_credits : SMALLINT
+  * max_credits : SMALLINT
+  * status : VARCHAR(20)
+}
+
+entity "courses" as courses {
+  * **course_id** : VARCHAR(20) <<PK>>
+  --
+  * course_name : VARCHAR(150)
+  * credits : SMALLINT
+}
+
+entity "course_prerequisites" as course_prerequisites {
+  * **course_id** : VARCHAR(20) <<PK, FK>>
+  * **prereq_course_id** : VARCHAR(20) <<PK, FK>>
+}
+
+entity "academic_records" as academic_records {
+  * **record_id** : VARCHAR(30) <<PK>>
+  --
+  * student_id : VARCHAR(20) <<FK>>
+  * course_id : VARCHAR(20) <<FK>>
+  * semester_id : VARCHAR(20)
+  * grade : DECIMAL(4,2)
+  * passed : BOOLEAN
+}
+
+entity "class_sections" as class_sections {
+  * **section_id** : VARCHAR(20) <<PK>>
+  --
+  * period_id : VARCHAR(20) <<FK>>
+  * course_id : VARCHAR(20) <<FK>>
+    approved_by : VARCHAR(20) <<FK, NULL>>
+  * instructor_name : VARCHAR(100)
+  * min_slots : SMALLINT
+  * max_slots : SMALLINT
+  * enrolled_count : SMALLINT
+  * status : VARCHAR(20)
+}
+
+entity "schedule_slots" as schedule_slots {
+  * **slot_id** : SERIAL <<PK>>
+  --
+  * section_id : VARCHAR(20) <<FK>>
+  * day_of_week : SMALLINT
+  * start_period : SMALLINT
+  * end_period : SMALLINT
+  * week_pattern : VARCHAR(50)
+  * room : VARCHAR(30)
+}
+
+entity "registrations" as registrations {
+  * **registration_id** : VARCHAR(30) <<PK>>
+  --
+  * student_id : VARCHAR(20) <<FK>>
+  * section_id : VARCHAR(20) <<FK>>
+  * registered_at : TIMESTAMP
+  * status : VARCHAR(20)
+}
+
+users ||--o| students : "is-a"
+users ||--o| academic_staff : "is-a"
+
+academic_staff ||--o{ registration_periods : "configures"
+academic_staff |o--o{ class_sections : "approves"
+
+registration_periods ||--o{ class_sections : "organizes"
+
+students ||--o{ academic_records : "owns"
+courses ||--o{ academic_records : "for_course"
+
+courses ||--o{ course_prerequisites : "is_prereq"
+courses ||--o{ course_prerequisites : "requires"
+
+courses ||--o{ class_sections : "belongs_to"
+class_sections ||--|{ schedule_slots : "has_schedule"
+
+students ||--o{ registrations : "submits"
+class_sections ||--o{ registrations : "registers_for"
+@enduml

@@ -1,0 +1,249 @@
+﻿\chapter{Đặt vấn đề và Xác định bài toán}
+\label{chap:dat-van-de}
+
+Chương này trình bày bối cảnh hình thành đề tài, xác định phạm vi hệ thống ở hai mức độ tiếp cận, khảo sát nhu cầu của các nhóm người dùng và chứng minh nhu cầu trọng tâm bằng mô hình định lượng. Từ đó, nhóm thiết lập phát biểu vấn đề lấy người dùng làm trung tâm, làm rõ bài toán nghiệp vụ ở góc độ tổ chức và xây dựng giả thuyết kiểm chứng qua nguyên mẫu tối thiểu. Toàn bộ số liệu định lượng trong chương là bộ số liệu giả định phục vụ minh họa phương pháp phân tích và được giữ nhất quán xuyên suốt các chương sau.
+
+\section{Giới thiệu hệ thống và Phạm vi}
+\label{sec:gioi-thieu}
+
+Trong mô hình đào tạo theo học chế tín chỉ tại các trường đại học, sinh viên được chủ động xây dựng kế hoạch học tập và lựa chọn thời khóa biểu phù hợp ở từng học kỳ. Tại một trường đại học quy mô khoảng 10.000 sinh viên, tổ chức hai học kỳ chính và một học kỳ hè mỗi năm với khoảng 500 lớp học phần mở trong mỗi học kỳ chính, quá trình chuyển đổi từ đào tạo niên chế sang học chế tín chỉ đòi hỏi sự kiểm soát chặt chẽ về sĩ số lớp, lịch học, giới hạn tín chỉ và điều kiện học phần tiên quyết.
+
+Hiện nay, quy trình đăng ký học phần tại trường vẫn dựa trên phiếu đăng ký bản giấy kết hợp nhập liệu và rà soát thủ công trên bảng tính Excel tại Khoa và Phòng Đào tạo. Việc công bố danh mục lớp mở qua bảng tin hoặc tệp tĩnh khiến sinh viên không nắm được số chỗ còn trống theo thời gian thực và phải tự đối chiếu lịch học, môn tiên quyết cùng tổng tín chỉ bằng tay; trong khi đó, Phòng Đào tạo mất nhiều ngày nhập hàng nghìn phiếu giấy, lọc lỗi thủ công và tổ chức nhiều vòng thu phiếu điều chỉnh.
+
+Hệ thống Đăng ký Tín chỉ Trực tuyến được định hướng xây dựng trên nền tảng Web nhằm cho phép sinh viên tự tra cứu lớp mở theo thời gian thực, đăng ký và hủy hoặc đổi lớp kèm cơ chế kiểm tra ràng buộc quy chế tự động tức thì, đồng thời hỗ trợ Phòng Đào tạo cấu hình đợt đăng ký, theo dõi sĩ số và chốt danh sách lớp chính xác.
+
+Để bảo đảm mô hình hóa toàn diện nhưng vẫn tập trung chiều sâu thiết kế, phạm vi hệ thống được phân định thành hai tầng rõ ràng như trình bày trong Bảng~\ref{tab:pham-vi-2-tang}.
+
+\begin{table}[htbp]
+\centering
+\caption{Phạm vi phân tích và thiết kế hai tầng của hệ thống}
+\label{tab:pham-vi-2-tang}
+\small
+\begin{tabularx}{\textwidth}{|L{3.5cm}|Y|L{3.6cm}|}
+\hline
+\theadrow \thcell{Tầng phạm vi} & \thcell{Đối tượng và nội dung bao phủ} & \thcell{Mục đích sử dụng} \\
+\hline
+\textbf{Tổng quan toàn hệ thống} &
+Hai tác nhân tương tác chính là Sinh viên và Cán bộ Phòng Đào tạo; bao quát sáu quy trình từ mở đợt, tra cứu lớp, đăng ký, hủy/đổi lớp, xem thời khóa biểu đến theo dõi sĩ số, chốt và xuất danh sách bàn giao ngoại tuyến cho giảng viên. &
+Xây dựng danh mục nhu cầu người dùng, mô hình nghiệp vụ, sơ đồ ca sử dụng tổng quan và mô hình miền. \\
+\hline
+\textbf{Trọng tâm thiết kế chi tiết} &
+Phân hệ Sinh viên với bốn luồng cốt lõi: tra cứu lớp học phần mở, đăng ký lớp học phần, hủy/đổi lớp đã đăng ký, xem kết quả và thời khóa biểu cá nhân; kết hợp đặc tả quản lý lớp mở và chốt danh sách của Cán bộ Phòng Đào tạo. &
+Đặc tả ca sử dụng chi tiết, thiết kế lớp hướng đối tượng, cơ sở dữ liệu, mô hình hành vi và giao diện lập trình. \\
+\hline
+\textbf{Ngoài phạm vi} &
+Phân hệ đăng nhập và tra cứu riêng cho giảng viên (chỉ nhận danh sách xuất ngoại tuyến); quản lý chương trình đào tạo; nhập điểm và xét học vụ; thu học phí; xếp thời khóa biểu tự động; ứng dụng di động gốc. &
+Giới hạn ranh giới để thiết kế tập trung và khả thi. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Nhu cầu của người dùng}
+\label{sec:nhu-cau}
+
+\subsection{Các bên liên quan}
+
+Các bên liên quan trực tiếp đến hoạt động vận hành của hệ thống gồm hai nhóm người dùng chính tương tác trực tiếp trên cổng Web (Bảng~\ref{tab:ben-lien-quan}). Giảng viên là bên thụ hưởng gián tiếp nhận danh sách lớp chính thức xuất ngoại tuyến sau khi kết thúc đợt đăng ký, không phải tác nhân tương tác trực tiếp trong phạm vi thiết kế.
+
+\begin{table}[htbp]
+\centering
+\caption{Danh sách các bên liên quan chính}
+\label{tab:ben-lien-quan}
+\small
+\begin{tabularx}{\textwidth}{|C{0.9cm}|L{3.2cm}|L{4.2cm}|Y|}
+\hline
+\theadrow \thcell{STT} & \thcell{Bên liên quan} & \thcell{Vai trò} & \thcell{Lợi ích kỳ vọng} \\
+\hline
+1 & Sinh viên & Người sử dụng trực tiếp chính trong các đợt đăng ký đầu kỳ và điều chỉnh. & Nắm được chỗ trống lớp mở, đăng ký hoặc điều chỉnh lớp nhanh, nhận cảnh báo quy chế tức thì và theo dõi thời khóa biểu cá nhân. \\
+\hline
+2 & Cán bộ Phòng Đào tạo & Đơn vị tổ chức, vận hành quy chế tín chỉ và quản lý kế hoạch lớp học phần toàn trường. & Thiết lập đợt và quy tắc tập trung, cập nhật lớp mở đồng bộ, bỏ nhập liệu thủ công và chốt danh sách lớp đúng hạn. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Danh sách nhu cầu người dùng và nhóm Affinity}
+
+Nhu cầu người dùng (User Needs -- UN) phản ánh kỳ vọng và trở ngại của từng vai trò ở góc nhìn nghiệp vụ trước khi đề xuất giải pháp phần mềm. Bảng~\ref{tab:user-needs} tổng hợp tám nhu cầu cốt lõi được khảo sát theo cấu trúc chuẩn hóa.
+
+\begin{longtable}{|C{1.3cm}|L{2.5cm}|L{5.8cm}|L{4.8cm}|}
+\caption{Danh sách nhu cầu của người dùng} \label{tab:user-needs} \\
+\hline
+\theadrow \thcell{Mã} & \thcell{Người dùng} & \thcell{Nhu cầu người dùng} & \thcell{Trở ngại hiện tại} \\
+\hline
+\endfirsthead
+\hline
+\theadrow \thcell{Mã} & \thcell{Người dùng} & \thcell{Nhu cầu người dùng} & \thcell{Trở ngại hiện tại} \\
+\hline
+\endhead
+\hline
+\endfoot
+UN01 & Sinh viên & Tôi cần tra cứu nhanh danh sách lớp học phần mở kèm lịch học, phòng học và số chỗ còn trống để dễ dàng lên kế hoạch học tập cho học kỳ. & Danh mục lớp công bố dạng bảng tin hoặc tệp tĩnh, không có số chỗ trống theo thời gian thực. \\
+\hline
+UN02 & Sinh viên & Tôi cần tự đăng ký lớp học phần nhanh gọn mà không phải điền và xếp hàng nộp phiếu giấy để tiết kiệm thời gian. & Phải ghi mã lớp vào phiếu giấy và nộp trực tiếp tại Khoa hoặc Phòng Đào tạo, mất 20--30 phút mỗi lượt. \\
+\hline
+UN03 & Sinh viên & Tôi cần biết ngay khi chọn lớp nếu lớp đã đầy, trùng lịch học, vượt giới hạn tín chỉ hoặc chưa đạt môn tiên quyết để kịp thời chọn lớp thay thế. & Tự đối chiếu thủ công dễ sai; sau 3--5 ngày lọc bảng tính mới biết phiếu lỗi hoặc hết chỗ (chiếm 15--20\%). \\
+\hline
+UN04 & Sinh viên & Tôi cần chủ động hủy hoặc đổi lớp học phần trong thời hạn đợt đăng ký mà không làm mất lớp cũ nếu đổi không thành công. & Muốn điều chỉnh phải nộp phiếu bổ sung vòng hai hoặc ba, mất thời gian và dễ mất chỗ lớp cũ. \\
+\hline
+UN05 & Sinh viên & Tôi cần xem ngay danh sách các lớp đã đăng ký thành công, tổng số tín chỉ và thời khóa biểu dự kiến để theo dõi lịch học chính xác. & Phải chờ 3--5 ngày mới có danh sách tạm và dễ sai lệch khi cán bộ nhập tay từ phiếu giấy. \\
+\hline
+UN06 & Cán bộ Phòng Đào tạo & Tôi cần thiết lập khung thời gian mở/đóng đợt, giới hạn tín chỉ và quy tắc tiên quyết tập trung để đảm bảo sinh viên đăng ký đúng quy chế. & Quy tắc kiểm tra rời rạc, cán bộ phải đối chiếu thủ công từng điều kiện trên nhiều tệp bảng tính. \\
+\hline
+UN07 & Cán bộ Phòng Đào tạo & Tôi cần cập nhật danh sách lớp mở, lịch học, phòng học hoặc sĩ số tối đa tại một đầu mối duy nhất để thông tin đồng bộ ngay tới sinh viên. & Sửa tệp PDF hoặc bảng tin thủ công dễ gây sai lệch phiên bản giữa các thông báo. \\
+\hline
+UN08 & Cán bộ Phòng Đào tạo & Tôi cần theo dõi tình trạng lớp đầy hoặc thiếu sĩ số tối thiểu, tự động kiểm tra quy chế và chốt danh sách trong dưới 1 ngày. & Nhập tay và lọc khoảng 10.000 phiếu kéo dài 3--5 ngày; chỉ biết sĩ số chính xác sau khi nhập xong cuối đợt. \\
+\hline
+\end{longtable}
+
+Từ danh sách trên, tám nhu cầu được gom theo phương pháp nhóm tương đồng (Affinity Grouping) thành bốn cụm vấn đề cốt lõi tại Bảng~\ref{tab:affinity-groups}.
+
+\begin{table}[htbp]
+\centering
+\caption{Phân nhóm nhu cầu Affinity}
+\label{tab:affinity-groups}
+\small
+\begin{tabularx}{\textwidth}{|L{4.5cm}|C{2.4cm}|Y|}
+\hline
+\theadrow \thcell{Nhóm vấn đề} & \thcell{Mã nhu cầu} & \thcell{Vấn đề cốt lõi} \\
+\hline
+G1. Minh bạch thông tin lớp mở và sĩ số & UN01, UN07 & Danh mục lớp phát hành dạng tĩnh khiến sinh viên không biết chỗ trống thực tế và cán bộ khó cập nhật đồng bộ. \\
+\hline
+G2. Đăng ký, điều chỉnh và kiểm tra quy chế & UN02, UN03, UN04 & Đăng ký phiếu giấy và đối chiếu tay tốn thời gian, thiếu kiểm tra tức thì quy chế, gây 15--20\% phiếu lỗi và phải sửa nhiều vòng. \\
+\hline
+G3. Xác nhận kết quả và Thời khóa biểu & UN05 & Độ trễ 3--5 ngày tổng hợp thủ công khiến sinh viên không biết sớm kết quả và lịch học cá nhân. \\
+\hline
+G4. Vận hành đợt và chốt danh sách lớp & UN06, UN08 & Cán bộ quá tải khi nhập tay khoảng 10.000 phiếu giấy, thiếu số liệu sĩ số kịp thời để điều tiết và chốt lớp. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Chứng minh nhu cầu trọng tâm}
+
+Nhu cầu biết ngay lỗi hết chỗ hoặc vi phạm quy chế khi chọn lớp (UN03) được chọn để chứng minh chi tiết vì đây là nút thắt trực tiếp tạo ra tỷ lệ sai sót đầu vào từ 15\% đến 20\%, làm phát sinh các vòng điều chỉnh và kéo dài thời gian chốt lớp. Toàn bộ số liệu dưới đây là số liệu giả định phục vụ minh họa phương pháp định lượng.
+
+\textbf{Bằng chứng quan sát hiện trạng:} Trong một đợt đăng ký đầu kỳ giả định với quy mô khoảng 10.000 sinh viên và 500 lớp học phần mở, mỗi sinh viên mất trung bình 20--30 phút cho một lượt tra cứu danh mục tĩnh và nộp phiếu giấy (thường phải điều chỉnh 2--3 lần). Tỷ lệ phiếu vi phạm quy chế hoặc rơi vào lớp đã hết chỗ chiếm 15--20\% (tương đương 1.500--2.000 phiếu), còn thời gian công bố kết quả tạm và chốt danh sách kéo dài 3--5 ngày sau khi đóng đợt.
+
+\textbf{Bằng chứng khảo sát:} Trên mẫu khảo sát giả định 50 sinh viên, có 38/50 sinh viên (76\%) từng bị loại khỏi lớp vì hết chỗ, trùng lịch hoặc thiếu môn tiên quyết sau khi đã nộp phiếu giấy; 41/50 sinh viên (82\%) gặp khó khăn khi tìm lớp thay thế sau khi biết kết quả muộn 3--5 ngày; và 44/50 sinh viên (88\%) kỳ vọng hoàn tất một lượt đăng ký hợp lệ trong vòng tối đa 5 phút.
+
+\textbf{Mô hình định lượng công suất xử lý:} Giả sử Phòng Đào tạo huy động 10 cán bộ làm việc 8 giờ mỗi ngày (4.800 phút công/ngày) để nhập liệu và rà soát 10.000 phiếu giấy với tỷ lệ lỗi trung bình 18\% (1.800 phiếu điều chỉnh vòng hai):
+\[
+\text{Tổng công xử lý} = (10.000 \times 1{,}5) + (1.800 \times 2{,}0) = 15.000 + 3.600 = 18.600 \text{ phút công}
+\]
+\[
+\text{Số ngày làm việc tối thiểu} = \frac{18.600}{4.800} \approx 3{,}88 \text{ ngày}
+\]
+
+Kết quả tính toán khớp với ngưỡng 3--5 ngày của hiện trạng. Nếu cơ chế kiểm tra tự động ngay tại thời điểm đăng ký giảm được tỷ lệ lỗi quy chế xuống dưới 1\%, khối lượng xử lý lặp lại sẽ được triệt tiêu và thời gian chốt danh sách rút xuống dưới 1 ngày.
+
+\section{Phát biểu vấn đề người dùng}
+\label{sec:user-problem}
+
+Từ các bằng chứng trên, phát biểu vấn đề người dùng (User Problem Statement) được xây dựng theo góc nhìn của sinh viên, tập trung vào trở ngại thực tế thay vì áp đặt sẵn tính năng kỹ thuật:
+
+\begin{quote}
+\itshape
+Sinh viên học theo học chế tín chỉ gặp khó khăn khi chọn và đăng ký đúng các lớp học phần phù hợp với kế hoạch học tập trong các đợt đăng ký đầu kỳ và điều chỉnh, vì phải tự tra cứu danh mục lớp tĩnh và điền phiếu giấy thủ công mà không biết số chỗ còn trống theo thời gian thực cũng như không được kiểm tra ngay các ràng buộc quy chế (trùng lịch, tiên quyết, giới hạn tín chỉ). Điều này dẫn đến tốn 20--30 phút mỗi lượt, có 15--20\% phiếu bị lỗi hoặc rơi vào lớp hết chỗ và phải chờ 3--5 ngày mới biết để nộp lại phiếu điều chỉnh, ảnh hưởng trực tiếp đến tiến độ học tập.
+\end{quote}
+
+Hình~\ref{fig:problem-canvas} và Bảng~\ref{tab:problem-canvas} hệ thống hóa phát biểu vấn đề trên theo khung sáu thành phần: bối cảnh, nguyên nhân gốc, phương án thay thế hiện tại, nhóm đối tượng chịu tác động, hệ quả định tính/định lượng và nhược điểm của cách làm hiện tại.
+
+\insertfig[0.95\textwidth]{lab-01/problem-definition-canvas.png}{Khung phân tích vấn đề người dùng cho nhu cầu trọng tâm}{fig:problem-canvas}
+
+\begin{table}[htbp]
+\centering
+\caption{Tóm tắt nội dung khung phân tích vấn đề người dùng}
+\label{tab:problem-canvas}
+\small
+\begin{tabularx}{\textwidth}{|L{4.2cm}|Y|}
+\hline
+\theadrow \thcell{Thành phần khung} & \thcell{Nội dung tổng hợp} \\
+\hline
+1. Bối cảnh & Các đợt đăng ký đầu kỳ (~500 lớp mở) và đợt điều chỉnh tại trường quy mô ~10.000 sinh viên mới chuyển sang học chế tín chỉ. \\
+\hline
+2. Nguyên nhân gốc & Thiếu thông tin sĩ số theo thời gian thực và thiếu kiểm tra quy chế tức thì khi sinh viên tra danh mục tĩnh và điền phiếu giấy. \\
+\hline
+3. Phương án hiện tại & Tự dò tệp PDF hoặc bảng tin, tự cộng tín chỉ, nộp phiếu giấy và chờ 3--5 ngày để nộp phiếu điều chỉnh vòng hai hoặc ba. \\
+\hline
+4. Khách hàng mục tiêu & Sinh viên chính quy (~10.000 sinh viên), đặc biệt sinh viên năm nhất và năm hai chưa quen đối chiếu quy chế. \\
+\hline
+5. Tác động cảm xúc và định lượng & Lo lắng lỡ môn hoặc thiếu tín chỉ; bức xúc vì chờ đợi. Tổn thất giả định: 20--30 phút/lượt, 15--20\% phiếu lỗi (~1.500--2.000 phiếu), trễ 3--5 ngày. \\
+\hline
+6. Nhược điểm phương án hiện tại & Tốn thời gian đi lại, không thấy chỗ trống thực tế, dễ sai quy chế mà không được cảnh báo và phát hiện bị loại lớp quá muộn. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Bài toán nghiệp vụ và Định hướng kiểm chứng}
+\label{sec:business-problem}
+
+\subsection{Phát biểu bài toán nghiệp vụ}
+
+Khác với góc nhìn trải nghiệm cá nhân của sinh viên, bài toán nghiệp vụ (Business Problem) đánh giá tắc nghẽn ở cấp độ vận hành của nhà trường qua năm thành phần tại Bảng~\ref{tab:business-problem}.
+
+\begin{table}[htbp]
+\centering
+\caption{Phát biểu bài toán nghiệp vụ theo năm thành phần}
+\label{tab:business-problem}
+\small
+\begin{tabularx}{\textwidth}{|L{3.5cm}|Y|}
+\hline
+\theadrow \thcell{Thành phần} & \thcell{Nội dung} \\
+\hline
+1. Bối cảnh & Trường đại học quy mô ~10.000 sinh viên mới chuyển sang học chế tín chỉ, mở ~500 lớp học phần mỗi học kỳ chính. Phòng Đào tạo chịu trách nhiệm tổ chức đăng ký, kiểm soát quy chế và chốt danh sách lớp. \\
+\hline
+2. Hiện trạng & Cán bộ thu ~10.000 phiếu giấy mỗi đợt, nhập tay vào Excel và lọc thủ công từng điều kiện. Tỷ lệ phiếu sai quy chế hoặc rơi vào lớp hết chỗ chiếm 15--20\%, kéo theo 18.600 phút công xử lý ($\approx 3{,}88$ ngày với 10 cán bộ) và chốt lớp mất 3--5 ngày. \\
+\hline
+3. Vấn đề chính & Quy trình tiếp nhận phiếu giấy và đối soát bảng tính thủ công có năng suất thấp, không kiểm soát được ràng buộc học vụ ngay từ đầu vào, gây tắc nghẽn xử lý đầu kỳ và độ trễ lớn khi chốt sĩ số lớp. \\
+\hline
+4. Tác động & Quá tải nhân lực Phòng Đào tạo và văn phòng Khoa đầu kỳ; chậm bàn giao danh sách chính thức cho giảng viên; khó mở thêm chỗ hoặc gộp lớp thiếu sĩ số kịp thời; giảm sự hài lòng của sinh viên. \\
+\hline
+5. Trạng thái mong muốn & Rút thời gian tổng hợp và chốt danh sách lớp xuống dưới 1 ngày, đưa tỷ lệ lỗi quy chế xuống dưới 1\%, bảo đảm 0\% ca vượt sĩ số tối đa và giảm tải nhập liệu lặp lại cho cán bộ. \\
+\hline
+\end{tabularx}
+\end{table}
+
+Chuỗi lập luận nhân quả bốn cấp từ người dùng tới tổ chức được tổng hợp như sau:
+\begin{enumerate}
+  \item \textbf{Vấn đề người dùng:} Sinh viên tự tra danh mục tĩnh và nộp phiếu giấy, dẫn tới 15--20\% phiếu lỗi hoặc hết chỗ và phải điều chỉnh 2--3 vòng.
+  \item \textbf{Tác động vận hành:} Cán bộ Phòng Đào tạo phải nhập tay khoảng 10.000 phiếu vào bảng tính và lọc lại gần 1.800 phiếu sai sót (khoảng 18.600 phút công).
+  \item \textbf{Bài toán nghiệp vụ:} Quá tải vận hành đầu kỳ, tỷ lệ sai sót quy chế cao và chậm chốt danh sách lớp trong 3--5 ngày.
+  \item \textbf{Kết quả mong muốn:} Tỷ lệ lỗi quy chế dưới 1\%, 0\% vượt sĩ số tối đa, thời gian đăng ký tối đa 5 phút mỗi lượt và thời gian chốt danh sách dưới 1 ngày.
+\end{enumerate}
+
+\subsection{Khung Lean UX Canvas và Kế hoạch kiểm chứng giả thuyết}
+
+Để chuyển hóa bài toán nghiệp vụ thành các giả thuyết có thể kiểm chứng nhanh trước khi xây dựng hệ thống đầy đủ, nhóm thiết lập khung Lean UX Canvas gồm tám ô như minh họa trên Hình~\ref{fig:lean-ux-canvas} và Bảng~\ref{tab:lean-ux-canvas}.
+
+\insertfig[0.95\textwidth]{lab-01/lean-ux-canvas.png}{Khung Lean UX Canvas của hệ thống}{fig:lean-ux-canvas}
+
+\begin{table}[htbp]
+\centering
+\caption{Tổng hợp nội dung tám ô Lean UX Canvas}
+\label{tab:lean-ux-canvas}
+\small
+\begin{tabularx}{\textwidth}{|L{3.8cm}|Y|}
+\hline
+\theadrow \thcell{Ô nội dung} & \thcell{Tóm tắt nội dung} \\
+\hline
+1. Bài toán nghiệp vụ & Phiếu giấy và rà soát Excel thủ công (~10.000 sinh viên, ~500 lớp) gây 15--20\% lỗi quy chế, tốn ~18.600 phút công và mất 3--5 ngày chốt lớp. \\
+\hline
+2. Kết quả kinh doanh & Chốt lớp dưới 1 ngày; lỗi quy chế dưới 1\%; 0\% vượt sĩ số tối đa; thời gian đăng ký $\le 5$ phút; $\ge 90\%$ sinh viên tự chốt lịch hợp lệ. \\
+\hline
+3. Người dùng & Sinh viên (~10.000 sinh viên là đối tượng trọng tâm) và Cán bộ Phòng Đào tạo (vận hành đợt, quản lý lớp mở và chốt danh sách). \\
+\hline
+4. Lợi ích người dùng & Sinh viên thấy sĩ số thực tế, nhận cảnh báo lỗi tức thì, đổi lớp an toàn và xem thời khóa biểu; cán bộ bỏ nhập tay Excel và chốt danh sách nhanh. \\
+\hline
+5. Ý tưởng giải pháp & Cổng Web gồm tra cứu lớp mở thời gian thực, đăng ký kiểm tra quy chế tự động kèm khóa sĩ số nguyên tử, hủy/đổi lớp an toàn, xem thời khóa biểu tuần và phân hệ quản trị đợt. \\
+\hline
+6. Giả thuyết kiểm chứng &
+\textbf{H1:} Tỷ lệ lỗi quy chế giảm xuống $< 1\%$ và chốt lớp $< 1$ ngày nếu sinh viên tự chốt lịch trong $\le 5$ phút nhờ tra cứu sĩ số thực tế và báo lỗi tức thì.\newline
+\textbf{H2:} Phiếu điều chỉnh thủ công giảm mạnh nếu sinh viên chủ động hủy/đổi lớp với cơ chế giữ nguyên lớp cũ khi lớp mới lỗi. \\
+\hline
+7. Điều cần học trước & Sinh viên có hiểu rõ thông báo lỗi quy chế để tự chọn lớp thay thế trong $\le 5$ phút và phân biệt rõ trạng thái thất bại khi tranh chấp chỗ cuối hay không. \\
+\hline
+8. Thử nghiệm tối thiểu & Xây dựng nguyên mẫu tương tác (Minimum Viable Product -- MVP) mô phỏng bốn luồng chính của Phân hệ Sinh viên kèm bốn kịch bản lỗi (trùng lịch, thiếu tiên quyết, hết chỗ cuối, đổi lớp lỗi) và thử nghiệm với 20 sinh viên. \\
+\hline
+\end{tabularx}
+\end{table}
+
+Kế hoạch thử nghiệm nguyên mẫu MVP tập trung kiểm chứng giả thuyết H1 trên nhóm mẫu 20 sinh viên (chia đều năm 1--2 và năm 3--4) thực hiện nhiệm vụ đăng ký 5 học phần (15 tín chỉ) và đổi 1 lớp học phần, đối chiếu với nhóm mô phỏng phiếu giấy truyền thống. Ngưỡng đánh giá đạt yêu cầu gồm: tối thiểu 18/20 sinh viên ($\ge 90\%$) hoàn tất thời khóa biểu hợp lệ trong thời gian trung bình $\le 5$ phút, không phát sinh ca xác nhận sai quy chế và $\ge 90\%$ sinh viên hiểu đúng nguyên nhân từ chối ở các tình huống lỗi cài sẵn.

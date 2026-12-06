@@ -1,0 +1,35 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\input{preamble}
+
+\begin{document}
+
+% Trang bìa
+\input{chapters/00-cover}
+
+% Phần đầu đánh số La Mã
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\tableofcontents
+\clearpage
+
+\listoffigures
+\clearpage
+
+\listoftables
+\clearpage
+
+% Phần nội dung chính đánh số Ả Rập
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{chapters/01-dat-van-de}
+\input{chapters/02-nghiep-vu-yeu-cau}
+\input{chapters/03-cau-truc-du-lieu}
+\input{chapters/04-hanh-vi-phuong-thuc}
+\input{chapters/05-kien-truc-api-ui}
+\input{chapters/06-ket-luan}
+\input{chapters/07-tai-lieu-tham-khao}
+
+\end{document}

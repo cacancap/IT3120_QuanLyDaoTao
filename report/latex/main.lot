@@ -1,0 +1,81 @@
+\babel@toc {vietnamese}{}\relax 
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Phạm vi phân tích và thiết kế hai tầng của hệ thống}}{2}{table.1.1}%
+\contentsline {table}{\numberline {1.2}{\ignorespaces Danh sách các bên liên quan chính}}{2}{table.1.2}%
+\contentsline {table}{\numberline {1.3}{Danh sách nhu cầu của người dùng}}{3}{table.1.3}%
+\contentsline {table}{\numberline {1.4}{\ignorespaces Phân nhóm nhu cầu Affinity}}{4}{table.1.4}%
+\contentsline {table}{\numberline {1.5}{\ignorespaces Tóm tắt nội dung khung phân tích vấn đề người dùng}}{6}{table.1.5}%
+\contentsline {table}{\numberline {1.6}{\ignorespaces Phát biểu bài toán nghiệp vụ theo năm thành phần}}{7}{table.1.6}%
+\contentsline {table}{\numberline {1.7}{\ignorespaces Tổng hợp nội dung tám ô Lean UX Canvas}}{9}{table.1.7}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Danh sách các quy trình nghiệp vụ chính}}{11}{table.2.1}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Phân tích các điểm nghẽn trong quy trình hiện tại}}{13}{table.2.2}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Diễn giải các bước trong quy trình tra cứu và đăng ký trực tuyến}}{14}{table.2.3}%
+\contentsline {table}{\numberline {2.4}{\ignorespaces Phân tích khoảng cách giữa quy trình hiện tại và quy trình tương lai}}{15}{table.2.4}%
+\contentsline {table}{\numberline {2.5}{\ignorespaces Các tình huống ngoại lệ và phương án xử lý}}{16}{table.2.5}%
+\contentsline {table}{\numberline {2.6}{\ignorespaces Danh sách tám quy tắc nghiệp vụ cốt lõi}}{17}{table.2.6}%
+\contentsline {table}{\numberline {2.7}{\ignorespaces Danh sách yêu cầu nghiệp vụ}}{18}{table.2.7}%
+\contentsline {table}{\numberline {2.8}{Danh sách yêu cầu chức năng}}{18}{table.2.8}%
+\contentsline {table}{\numberline {2.9}{\ignorespaces Ánh xạ giữa yêu cầu nghiệp vụ và yêu cầu chức năng}}{20}{table.2.9}%
+\contentsline {table}{\numberline {2.10}{Danh sách yêu cầu phi chức năng}}{20}{table.2.10}%
+\contentsline {table}{\numberline {2.11}{Danh mục chín ca sử dụng tổng quan}}{23}{table.2.11}%
+\contentsline {table}{\numberline {2.12}{\ignorespaces Thông tin tổng quan ca sử dụng UC02}}{24}{table.2.12}%
+\contentsline {table}{\numberline {2.13}{\ignorespaces Luồng sự kiện chính và ngoại lệ của ca sử dụng UC02}}{25}{table.2.13}%
+\contentsline {table}{\numberline {2.14}{\ignorespaces Thông tin tổng quan ca sử dụng UC04}}{26}{table.2.14}%
+\contentsline {table}{\numberline {2.15}{\ignorespaces Luồng sự kiện chính và ngoại lệ của ca sử dụng UC04}}{27}{table.2.15}%
+\contentsline {table}{\numberline {2.16}{\ignorespaces Thông tin tổng quan ca sử dụng UC07}}{28}{table.2.16}%
+\contentsline {table}{\numberline {2.20}{Danh mục mười hai chức năng hệ thống}}{28}{table.2.20}%
+\contentsline {table}{\numberline {2.17}{\ignorespaces Luồng sự kiện chính và ngoại lệ của ca sử dụng UC07}}{30}{table.2.17}%
+\contentsline {table}{\numberline {2.18}{\ignorespaces Thông tin tổng quan ca sử dụng UC09}}{31}{table.2.18}%
+\contentsline {table}{\numberline {2.19}{\ignorespaces Luồng sự kiện chính và ngoại lệ của ca sử dụng UC09}}{32}{table.2.19}%
+\contentsline {table}{\numberline {2.21}{\ignorespaces Ma trận truy vết tổng hợp bốn tầng}}{33}{table.2.21}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{Từ điển thuật ngữ miền nghiệp vụ}}{34}{table.3.1}%
+\contentsline {table}{\numberline {3.2}{Danh mục khái niệm miền và thông tin chính}}{35}{table.3.2}%
+\contentsline {table}{\numberline {3.3}{Bội số và ngữ nghĩa mười mối quan hệ miền}}{37}{table.3.3}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Đối chiếu chức năng hệ thống với các khái niệm miền}}{40}{table.3.4}%
+\contentsline {table}{\numberline {3.5}{Chuyển đổi từ lớp phân tích sang lớp thiết kế}}{41}{table.3.5}%
+\contentsline {table}{\numberline {3.6}{Bảng phân chia trách nhiệm và cộng tác lớp (CRC)}}{42}{table.3.6}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Đặc tả thuộc tính và phương thức tầng giao diện và điều phối}}{45}{table.3.7}%
+\contentsline {table}{\numberline {3.8}{Đặc tả thuộc tính và phương thức tầng thực thể miền}}{46}{table.3.8}%
+\contentsline {table}{\numberline {3.9}{\ignorespaces Đặc tả thuộc tính và phương thức tầng nghiệp vụ và quy chế}}{48}{table.3.9}%
+\contentsline {table}{\numberline {3.10}{\ignorespaces Đặc tả giao diện và lớp tầng truy cập dữ liệu}}{49}{table.3.10}%
+\contentsline {table}{\numberline {3.11}{Bảng cộng tác lớp cho kịch bản thành công chính (UC02)}}{51}{table.3.11}%
+\contentsline {table}{\numberline {3.12}{\ignorespaces Xử lý các trường hợp ngoại lệ khi đăng ký lớp học phần}}{52}{table.3.12}%
+\contentsline {table}{\numberline {3.13}{\ignorespaces Tổng hợp tự đánh giá và tinh chỉnh mô hình lớp thiết kế}}{53}{table.3.13}%
+\contentsline {table}{\numberline {3.14}{\ignorespaces Bảng ánh xạ từ tầng thực thể miền sang lược đồ quan hệ}}{55}{table.3.14}%
+\contentsline {table}{\numberline {3.15}{\ignorespaces Đặc tả bảng \code {users}}}{55}{table.3.15}%
+\contentsline {table}{\numberline {3.16}{\ignorespaces Đặc tả bảng \code {students} và \code {academic\_staff}}}{57}{table.3.16}%
+\contentsline {table}{\numberline {3.17}{\ignorespaces Đặc tả bảng \code {registration\_periods}}}{57}{table.3.17}%
+\contentsline {table}{\numberline {3.18}{\ignorespaces Đặc tả bảng \code {courses} và \code {course\_prerequisites}}}{58}{table.3.18}%
+\contentsline {table}{\numberline {3.19}{\ignorespaces Đặc tả bảng \code {academic\_records}}}{58}{table.3.19}%
+\contentsline {table}{\numberline {3.20}{\ignorespaces Đặc tả bảng \code {class\_sections}}}{59}{table.3.20}%
+\contentsline {table}{\numberline {3.21}{\ignorespaces Đặc tả bảng \code {schedule\_slots} và \code {registrations}}}{60}{table.3.21}%
+\contentsline {table}{\numberline {3.22}{\ignorespaces Chiến lược đánh chỉ mục tối ưu truy vấn}}{61}{table.3.22}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{Kịch bản thành công chính của ca sử dụng UC02}}{62}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Các luồng thay thế và ngoại lệ của kịch bản UC02}}{64}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Danh sách đối tượng tham gia tương tác trong ca sử dụng UC02}}{64}{table.4.3}%
+\contentsline {table}{\numberline {4.4}{Đối chiếu thông điệp trên Biểu đồ tuần tự với phương thức lớp thiết kế}}{65}{table.4.4}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Bảng đánh số phân cấp thông điệp trên Biểu đồ cộng tác}}{67}{table.4.5}%
+\contentsline {table}{\numberline {4.6}{Bảng đặc tả chuyển trạng thái của ba thực thể lõi}}{68}{table.4.6}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Kiểm tra tính nhất quán giữa mô hình Chức năng, Cấu trúc và Hành vi}}{72}{table.4.7}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Đặc tả phương thức \code {RegistrationController.registerSection()}}}{73}{table.4.8}%
+\contentsline {table}{\numberline {4.9}{\ignorespaces Đặc tả phương thức \code {RuleValidationService.validateRegistration()}}}{74}{table.4.9}%
+\contentsline {table}{\numberline {4.10}{\ignorespaces Đặc tả phương thức \code {ClassSection.hasScheduleConflict()}}}{74}{table.4.10}%
+\contentsline {table}{\numberline {4.11}{\ignorespaces Đặc tả phương thức \code {SqlSectionRepository.atomicIncrementEnrollment()}}}{75}{table.4.11}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Ma trận định hướng thuộc tính chất lượng và giải pháp kiến trúc}}{77}{table.5.1}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Ánh xạ giữa dịch vụ ứng dụng và đối tượng dữ liệu}}{77}{table.5.2}%
+\contentsline {table}{\numberline {5.3}{Ma trận trách nhiệm theo bốn tầng và chín thành phần kiến trúc}}{79}{table.5.3}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Giải thích các hướng phụ thuộc giữa tầng và gói mã nguồn}}{80}{table.5.4}%
+\contentsline {table}{\numberline {5.5}{Ma trận ánh xạ chức năng hệ thống vào thành phần kiến trúc}}{81}{table.5.5}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Ma trận ánh xạ khái niệm miền vào thành phần kiến trúc}}{82}{table.5.6}%
+\contentsline {table}{\numberline {5.7}{Tổng hợp các ghi chú quyết định kiến trúc}}{83}{table.5.7}%
+\contentsline {table}{\numberline {5.8}{\ignorespaces Quy ước mã lỗi chuẩn hóa của giao diện lập trình}}{85}{table.5.8}%
+\contentsline {table}{\numberline {5.9}{\ignorespaces Đặc tả điểm cuối giao diện lập trình cho Phân hệ Sinh viên}}{86}{table.5.9}%
+\contentsline {table}{\numberline {5.10}{\ignorespaces Đặc tả điểm cuối giao diện lập trình cho Phân hệ Cán bộ Phòng Đào tạo}}{87}{table.5.10}%
+\contentsline {table}{\numberline {5.11}{\ignorespaces Đặc tả bố cục, thành phần tương tác và API của các màn hình chính}}{89}{table.5.11}%
+\contentsline {table}{\numberline {5.12}{\ignorespaces Cơ chế hiển thị phản hồi và cảnh báo vi phạm quy chế trên giao diện}}{89}{table.5.12}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Đối chiếu kết quả thiết kế với các chỉ tiêu mục tiêu}}{91}{table.6.1}%

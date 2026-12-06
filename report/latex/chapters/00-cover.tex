@@ -1,0 +1,65 @@
+\begin{titlepage}
+\thispagestyle{empty}
+
+% Khung viền đôi trang bìa vẽ bằng TikZ
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[hustnavy, line width=2pt]
+    ($(current page.north west) + (1.6cm,-1.6cm)$)
+    rectangle
+    ($(current page.south east) + (-1.4cm,1.6cm)$);
+  \draw[hustnavy, line width=0.8pt]
+    ($(current page.north west) + (1.78cm,-1.78cm)$)
+    rectangle
+    ($(current page.south east) + (-1.58cm,1.78cm)$);
+\end{tikzpicture}
+
+\begin{center}
+  {\fontsize{13}{16}\selectfont \textbf{ĐẠI HỌC BÁCH KHOA HÀ NỘI}}\\[4pt]
+  {\fontsize{13}{16}\selectfont \textbf{TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}}\\[4pt]
+  {\color{hustnavy}\rule{6cm}{0.8pt}}
+
+  \vspace{1.2cm}
+
+  \IfFileExists{assets/hust-logo.png}{%
+    \includegraphics[height=3.6cm]{assets/hust-logo.png}%
+  }{%
+    \fbox{\parbox[c][3.2cm]{2.6cm}{\centering\small Logo HUST\\(assets/hust-logo.png)}}%
+  }
+
+  \vspace{1.4cm}
+
+  {\fontsize{22}{28}\selectfont \textbf{\color{hustnavy} BÁO CÁO BÀI TẬP LỚN}}\\[10pt]
+  {\fontsize{13}{18}\selectfont \textbf{Môn học: Phân tích và Thiết kế Hệ thống (IT3120)}}
+
+  \vspace{1.0cm}
+
+  {\fontsize{15}{22}\selectfont \textbf{\underline{Đề tài}: Phân tích và Thiết kế Hệ thống Đăng ký Tín chỉ Trực tuyến}}
+
+  \vspace{1.8cm}
+
+  \begin{tabular}{ll}
+    \textbf{Giảng viên hướng dẫn:} & \textbf{ThS. Lê Tấn Hùng} \\[10pt]
+    \textbf{Nhóm sinh viên thực hiện:} &
+  \end{tabular}
+
+  \vspace{0.4cm}
+
+  \begin{tabular}{|C{1.2cm}|L{6.2cm}|C{3.2cm}|}
+    \hline
+    \theadrow \textbf{STT} & \textbf{Họ và tên} & \textbf{MSSV} \\
+    \hline
+    1 & Nguyễn Xuân Sơn & 202416345 \\
+    \hline
+    2 & Nguyễn Quang Minh & 202416282 \\
+    \hline
+    3 & Nguyễn Việt Tùng & 202416394 \\
+    \hline
+    4 & Lê Trường Giang & 202416187 \\
+    \hline
+  \end{tabular}
+
+  \vfill
+
+  {\fontsize{12}{15}\selectfont \textbf{Hà Nội, năm 2026}}
+\end{center}
+\end{titlepage}

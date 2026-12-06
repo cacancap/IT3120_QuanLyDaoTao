@@ -1,0 +1,60 @@
+﻿\chapter{Kết luận và Hướng phát triển}
+\label{chap:ket-luan}
+
+Chương này tổng kết toàn bộ kết quả phân tích và thiết kế đã thực hiện trong phạm vi đồ án, đối chiếu với các chỉ tiêu mục tiêu đặt ra ở Chương~\ref{chap:dat-van-de}, đồng thời chỉ rõ những hạn chế còn tồn tại và đề xuất lộ trình phát triển tiếp theo cho hệ thống.
+
+\section{Kết quả đạt được}
+\label{sec:ket-qua}
+
+Thông qua việc vận dụng quy trình phân tích và thiết kế hướng đối tượng, nhóm đã hoàn thiện hồ sơ phân tích và thiết kế cho Hệ thống Đăng ký Tín chỉ Trực tuyến, giải quyết trực diện các nút thắt của quy trình phiếu giấy kết hợp bảng tính thủ công và hướng tới đạt trọn vẹn bộ chỉ tiêu kỳ vọng (Bảng~\ref{tab:kpi-summary}):
+
+\begin{itemize}
+  \item \textbf{Về nghiệp vụ, yêu cầu và chức năng:} Chuẩn hóa quy trình đăng ký trực tuyến bằng mô hình BPMN 2.0 với sáu quy trình tổng quan, tám quy tắc nghiệp vụ cốt lõi, năm yêu cầu nghiệp vụ, mười một yêu cầu chức năng, bảy yêu cầu phi chức năng, chín ca sử dụng (đặc tả chi tiết bốn ca sử dụng đại diện cho hai tác nhân chính là Sinh viên và Cán bộ Phòng Đào tạo) và cây phân rã mười hai chức năng hệ thống kèm ma trận truy vết bốn tầng.
+  \item \textbf{Về mô hình cấu trúc và cơ sở dữ liệu:} Xây dựng đầy đủ mô hình miền gồm tám khái niệm, mô hình lớp thiết kế phân tầng áp dụng kiến trúc Biên -- Điều khiển -- Thực thể, mẫu Chiến lược cho bộ kiểm tra quy chế và mẫu Kho lưu trữ theo nguyên lý Đảo ngược phụ thuộc; đồng thời ánh xạ nhất quán sang lược đồ cơ sở dữ liệu quan hệ chuẩn 3NF gồm mười bảng, bảy chỉ mục B-Tree và ràng buộc toàn vẹn kép ở tầng lưu trữ.
+  \item \textbf{Về mô hình hành vi và thiết kế thuật toán:} Bảo đảm tính nhất quán giữa mô hình chức năng, cấu trúc và hành vi qua kịch bản ca sử dụng, biểu đồ tuần tự, biểu đồ cộng tác, biểu đồ hoạt động phân làn có nhánh xử lý song song và ba biểu đồ máy trạng thái; đặc tả chi tiết thuật toán cho bốn phương thức lõi, trong đó giải pháp cập nhật sĩ số nguyên tử mức dòng kết hợp giao dịch ACID triệt tiêu tranh chấp chỗ cuối.
+  \item \textbf{Về kiến trúc, giao diện lập trình và giao diện người dùng:} Đề xuất kiến trúc phân lớp bốn tầng tổ chức theo bốn gói mã nguồn, mô hình triển khai ba nút vật lý tích hợp Nginx Reverse Proxy và cơ sở dữ liệu nội bộ riêng, bộ giao diện RESTful API chuẩn hóa mã lỗi học vụ và luồng chuyển màn hình trực quan.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Đối chiếu kết quả thiết kế với các chỉ tiêu mục tiêu}
+\label{tab:kpi-summary}
+\small
+\begin{tabularx}{\textwidth}{|L{4.2cm}|L{3.2cm}|L{2.8cm}|Y|}
+\hline
+\theadrow \thcell{Chỉ tiêu đánh giá} & \thcell{Hiện trạng (giả định)} & \thcell{Mục tiêu đề ra} & \thcell{Cơ chế đáp ứng trong thiết kế} \\
+\hline
+Thời gian hoàn tất một lượt đăng ký & 20--30 phút/lượt & $\le 5$ phút/lượt & Tra cứu lớp mở tức thời, tự động kiểm tra quy chế và lưới thời khóa biểu tuần trực quan. \\
+\hline
+Tỷ lệ lỗi quy chế đầu vào & 15--20\% phiếu lỗi & $< 1\%$ & Tách sáu quy tắc độc lập tự động kiểm tra theo chiến lược dừng sớm trước khi ghi nhận. \\
+\hline
+Toàn vẹn sĩ số lớp học phần & Dễ vượt sĩ số khi nhập sau & 0\% vượt sĩ số tối đa & Cập nhật nguyên tử mức dòng trong giao dịch ACID kèm ràng buộc \code{CHECK} ở cơ sở dữ liệu. \\
+\hline
+Thời gian phản hồi hệ thống & Chờ tổng hợp 3--5 ngày & Tra cứu $\le 2$s; Đăng ký $\le 3$s & Bố trí bảy chỉ mục B-Tree, nhóm kết nối tái sử dụng và tách đường đọc khỏi đường ghi. \\
+\hline
+Thời gian chốt danh sách lớp & 3--5 ngày sau đóng đợt & $< 1$ ngày & Thống kê sĩ số thời gian thực, lọc hủy hàng loạt lớp vắng, khóa chỉ đọc và xuất tệp trực tiếp. \\
+\hline
+Độ sẵn sàng trong đợt cao điểm & Không áp dụng & $\ge 99\%$ uptime & Giới hạn lưu lượng tại Reverse Proxy và cô lập máy chủ cơ sở dữ liệu trong mạng nội bộ. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Hạn chế của đề tài}
+\label{sec:han-che}
+
+Trong giới hạn thời gian và phạm vi đồ án môn học, bản thiết kế hiện tại còn một số điểm chưa đi sâu:
+\begin{enumerate}
+  \item Hệ thống mới hoàn thiện ở giai đoạn phân tích và thiết kế chi tiết trên hồ sơ mô hình và đặc tả thuật toán, chưa triển khai cài đặt mã nguồn hoàn chỉnh và chưa chạy kiểm thử tải thực tế ở mức 1.500--2.000 người dùng đồng thời.
+  \item Các phân hệ liên kết ngoại vi như đăng nhập tập trung toàn trường (Single Sign-On), phân hệ dành riêng cho giảng viên, tính học phí tự động theo số tín chỉ và thanh toán trực tuyến mới dừng ở giả định dữ liệu đầu vào hoặc kết xuất ngoại tuyến.
+  \item Chưa thiết kế cơ chế danh sách chờ tự động (Waitlist) cho phép sinh viên xếp hàng nhận chỗ khi có người khác hủy lớp đã đầy.
+\end{enumerate}
+
+\section{Hướng phát triển trong tương lai}
+\label{sec:huong-phat-trien}
+
+Từ nền tảng kiến trúc và hợp đồng lớp thiết kế đã khóa, hệ thống có thể được hiện thực hóa và mở rộng theo ba hướng chính:
+\begin{enumerate}
+  \item \textbf{Hiện thực hóa và kiểm thử tự động:} Triển khai dịch vụ Backend theo bốn gói mã nguồn, khởi tạo lược đồ PostgreSQL từ mười bảng thiết kế, xây dựng giao diện Web đơn trang và bộ kiểm thử tự động (kiểm thử đơn vị cho từng quy tắc học vụ, kiểm thử đồng thời cho thao tác tranh chấp chỗ cuối và đo tải bằng công cụ giả lập 2.000 người dùng).
+  \item \textbf{Tối ưu chịu tải giờ cao điểm:} Bổ sung tầng bộ nhớ đệm phân tán (như Redis Cache) cho truy vấn danh mục lớp mở có tần suất đọc cao và cơ chế hàng đợi chờ trực tuyến trong những phút đầu mở cổng toàn trường.
+  \item \textbf{Mở rộng tính năng hỗ trợ đào tạo:} Bổ sung phân hệ giảng viên tra cứu danh sách lớp trực tuyến, tích hợp hàng đợi Waitlist kèm thông báo tự động khi có chỗ trống, gợi ý xếp thời khóa biểu tối ưu không xung đột và liên thông trực tiếp sang phân hệ tính học phí.
+\end{enumerate}

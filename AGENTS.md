@@ -60,10 +60,10 @@ Nhóm gồm sinh viên đang học Phân tích và Thiết kế Hướng đối 
   5. `Function–Component Mapping Matrix`.
   6. `Domain Concept–Component Mapping Matrix`.
   7. `Architecture Decision Notes` (quyết định, lý do, lợi ích, hạn chế — đặc biệt cơ chế khóa giao dịch atomic cho `QT05`).
-* Mở rộng thiết kế `Interface (REST API)` (quy ước chung, danh sách endpoint, đặc tả JSON request/response và bảng mã lỗi HTTP cho 4 UC cốt lõi) để ghép hoàn chỉnh Chương 5 Báo cáo.
+* Mở rộng cho Chương 5 Báo cáo: `Package Diagram`, `Deployment Diagram` (Client – App Server/Nginx – PostgreSQL), thiết kế `Interface (REST API)` (quy ước `/api/v1`, bảng mã lỗi đồng nhất `QT01`–`QT08` với Lab 04, danh sách endpoint cho `UC01`–`UC09`, đặc tả JSON mẫu `UC02`) và `UI Design` (Screen Flow `SCR00`–`SCR05`, bảng cảnh báo quy chế).
 
 ## 5. Quy ước thư mục, sơ đồ và đồng bộ
 
 * Bài làm từng Lab đặt tại `labs/lab-01/` … `labs/lab-05/`; không sửa nội dung các đề bài gốc trong `docs/specs/`.
-* Sơ đồ PlantUML đặt tại `diagrams/lab-02/` … `diagrams/lab-05/`; ảnh kết xuất đặt trong `renders/` thông qua `scripts/render.ps1`. Có thể dùng Mermaid trực tiếp trong Markdown cho sơ đồ nhanh và PlantUML cho biểu đồ UML chuẩn nộp báo cáo.
+* Sơ đồ PlantUML đặt tại `diagrams/lab-02/` … `diagrams/lab-05/`; ảnh kết xuất đặt trong `renders/` thông qua `scripts/render.ps1`, `scripts/render-puml-online.py` hoặc GitHub Actions `.github/workflows/render-plantuml.yml`. Có thể dùng Mermaid trực tiếp trong Markdown cho sơ đồ nhanh và PlantUML cho biểu đồ UML chuẩn nộp báo cáo.
 * Tài liệu đồng bộ Báo cáo cuối kỳ tham chiếu tại [report/report-outline.md](report/report-outline.md) và chỉ đồng bộ lên Google Docs khi người dùng yêu cầu.

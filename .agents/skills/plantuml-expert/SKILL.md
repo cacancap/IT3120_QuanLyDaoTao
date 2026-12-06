@@ -36,51 +36,56 @@ Skill này cung cấp các tiêu chuẩn, khuôn mẫu và chỉ dẫn kỹ thu�
 ## 2. Khuôn mẫu Các Loại Biểu đồ Cốt lõi
 
 ### Mẫu 1: Biểu đồ Trình tự Phân tích theo Mẫu BCE (BCE Sequence Diagram)
-* **Quy chuẩn:** Phải có Actor, Boundary (`boundary`), Control (`control`), Entity/Repository (`entity`/`database`).
-* **Tính nhất quán:** Tên lớp, phương thức và quy tắc kiểm tra (`QT01`–`QT08`) phải khớp với [Bối cảnh & Phạm vi](docs/boi-canh-va-pham-vi.md) và thiết kế lớp tại `labs/lab-03/`.
+* **Quy chuẩn:** Phải có Actor, Boundary (`boundary`), Control (`control`), Entity/Repository (`entity`/`interface`).
+* **Tính nhất quán:** Tên lớp, phương thức và quy tắc kiểm tra (`QT01`–`QT08`) phải khớp với [Bối cảnh & Phạm vi](docs/boi-canh-va-pham-vi.md) và thiết kế lớp tại `labs/lab-03/02-ThietKeLop-va-CongTac.md`.
 
 ```plantuml
-@startuml uc02-dang-ky-lop-sequence
-title Biểu đồ Trình tự: UC02 Đăng ký lớp học phần (BCE Pattern)
+@startuml uc02-dang-ky-sequence
+title Biểu đồ Tuần tự (Sequence Diagram): UC02 — Đăng ký lớp học phần
 autonumber
 skinparam responseMessageBelowArrow true
 
-actor "Sinh viên" as Student
+actor "Student" as Student
 boundary "RegistrationPage" as Page <<boundary>>
 control "RegistrationController" as Ctrl <<control>>
-control "ValidationService" as Val <<control>>
-entity "ClassSection" as Sec <<entity>>
+control "RuleValidationService" as RuleSvc <<control>>
+participant "IRegistrationRule" as Rule <<interface>>
+participant "ISectionRepository" as SectionRepo <<interface>>
+participant "IRegistrationRepository" as RegRepo <<interface>>
 entity "Registration" as Reg <<entity>>
-database "PostgreSQL" as DB
 
-Student -> Page : Chọn mã lớp và bấm "Đăng ký"
+Student -> Page : onSubmitRegister(studentId, sectionId, periodId)
 activate Page
-Page -> Ctrl : registerSection(studentId, sectionId)
+Page -> Ctrl : registerSection(studentId, sectionId, periodId)
 activate Ctrl
 
-Ctrl -> Val : validateRules(studentId, sectionId)
-activate Val
-note right of Val : Kiểm tra QT01 (Thời hạn), QT02 (Tiên quyết),\nQT03 (Giới hạn tín chỉ), QT04 (Trùng lịch),\nQT06 (Trùng học phần)
-Val --> Ctrl : validationResult
-deactivate Val
+Ctrl -> RuleSvc : validateRegistration(ctx)
+activate RuleSvc
+loop [Với từng rule trong registrationRules (QT01 -> QT06)]
+    RuleSvc -> Rule : validate(ctx)
+    Rule --> RuleSvc : ruleResult: ValidationResult
+end
+RuleSvc --> Ctrl : validationResult
+deactivate RuleSvc
 
-alt Vi phạm quy tắc (QT01–QT04, QT06)
-    Ctrl --> Page : Trả về thông báo lỗi quy chế
+alt [validationResult.valid == false (Vi phạm QT01–QT06 / QT08)]
+    Ctrl --> Page : ActionResult(false, errorCode, message, null)
     Page --> Student : Hiển thị lý do từ chối cụ thể
-else Đủ điều kiện quy chế
-    Ctrl -> Sec : reserveSlotAtomic(sectionId)
-    note right of Sec : Kiểm tra & trừ sĩ số nguyên tử (QT05)
-    Sec -> DB : UPDATE class_sections ... WHERE current_slots < max_slots
-    alt Lớp đã đầy (hết chỗ)
-        Sec --> Ctrl : false (SLOT_FULL)
-        Ctrl --> Page : Thông báo lớp hết chỗ
-        Page --> Student : Gợi ý chọn lớp khác
-    else Giữ chỗ thành công
-        Sec --> Ctrl : true
-        Ctrl -> Reg : create(studentId, sectionId, "REGISTERED")
-        Reg -> DB : INSERT INTO registrations ...
-        Ctrl --> Page : Đăng ký thành công
-        Page --> Student : Cập nhật kết quả & TKB cá nhân
+else [validationResult.valid == true]
+    Ctrl -> SectionRepo : atomicIncrementEnrollment(sectionId)
+    note right of SectionRepo : UPDATE class_sections SET enrolled_count = enrolled_count + 1\nWHERE section_id = :sectionId AND status = 'OPEN' AND enrolled_count < max_slots
+    alt [updated == false (Hết chỗ đồng thời - QT05)]
+        SectionRepo --> Ctrl : false
+        Ctrl --> Page : ActionResult(false, "QT05", "Lớp học phần đã hết chỗ", null)
+        Page --> Student : Thông báo hết chỗ, gợi ý chọn lớp khác
+    else [updated == true]
+        SectionRepo --> Ctrl : true
+        create Reg
+        Ctrl -> Reg : <<create>> new(student, targetSection, REGISTERED)
+        Ctrl -> RegRepo : save(registration)
+        RegRepo --> Ctrl : savedReg
+        Ctrl --> Page : ActionResult(true, "SUCCESS", "Đăng ký lớp học phần thành công", savedReg)
+        Page --> Student : showResult() & renderTimetable() (F08)
     end
 end
 
@@ -141,21 +146,17 @@ endif
 ```
 
 ### Mẫu 3: Biểu đồ Máy Trạng thái (State Machine Diagram)
-* Dùng cho vòng đời thực thể cốt lõi: `ClassSection` (`LopHocPhan`) và `Registration` (`PhieuDangKy`).
+* Dùng cho vòng đời 3 thực thể cốt lõi khớp Enum ở Lab 03: `ClassSection` (`SectionStatus`: `OPEN`, `CONFIRMED`, `CANCELLED`), `Registration` (`RegistrationStatus`: `REGISTERED`, `DROPPED`, `CANCELLED`) và `RegistrationPeriod` (`PeriodStatus`: `DRAFT`, `OPEN`, `CLOSED`, `FINALIZED`).
 
 ```plantuml
-@startuml state-class-section
-title Vòng đời Trạng thái của Lớp học phần (ClassSection)
+@startuml state-lop-hoc-phan
+title Biểu đồ Máy Trạng thái: Vòng đời của ClassSection (SectionStatus)
 hide empty description
 
-[*] --> DRAFT : Cán bộ PĐT tạo lớp dự kiến
-DRAFT --> OPEN : Mở cổng đăng ký (P01, QT01)
-OPEN --> FULL : Đạt sĩ số tối đa (QT05)
-FULL --> OPEN : Sinh viên hủy lớp, giải phóng chỗ (QT07)
-OPEN --> CLOSED : Đóng cổng & chốt lớp đủ sĩ số (P06)
-FULL --> CLOSED : Đóng cổng & chốt danh sách lớp (P06)
-OPEN --> CANCELLED : Hủy lớp không đủ sĩ số tối thiểu (P06)
-CLOSED --> [*]
+[*] --> OPEN : addNewSection()\n[enrolledCount = 0]
+OPEN --> CONFIRMED : chốt đợt [enrolledCount >= minSlots]\nhoặc confirmSectionKeepOpen()
+OPEN --> CANCELLED : closeSectionAndCancelRegistrations()\n[isUnderEnrolled() == true && đợt đã CLOSED]
+CONFIRMED --> [*]
 CANCELLED --> [*]
 @enduml
 ```
@@ -164,14 +165,15 @@ CANCELLED --> [*]
 
 ## 3. Quy trình Kiểm thử & Kết xuất Ảnh Biểu đồ
 
-Sau khi tạo hoặc chỉnh sửa file `.puml`, Agent hoặc người dùng có thể kết xuất ngay sang PNG bằng PowerShell:
+Sau khi tạo hoặc chỉnh sửa file `.puml`, ảnh được kết xuất vào thư mục `renders/` (giữ nguyên cấu trúc thư mục con `lab-02` … `lab-05`) qua 3 cách:
 
 ```powershell
-# Chạy script render cục bộ nếu có plantuml.jar
-./scripts/render.ps1
+# Cách 1: Chạy script cục bộ nếu máy có scripts/plantuml.jar + Graphviz
+.\scripts\render.ps1
 
-# Hoặc kiểm tra cú pháp nhanh qua công cụ dòng lệnh nếu máy có Java:
-java -jar ./scripts/plantuml.jar -syntax diagrams/lab-03/domain-model.puml
+# Cách 2: Render qua PlantUML Server (khi máy chưa cài plantuml.jar / Graphviz)
+python .\scripts\render-puml-online.py
+
+# Cách 3: Tự động hóa trên GitHub Actions khi push lên main
+# Workflow: .github/workflows/render-plantuml.yml
 ```
-
-Toàn bộ ảnh sẽ được đưa vào thư mục `renders/` với cấu trúc thư mục con tương ứng, sẵn sàng để chèn vào báo cáo.
