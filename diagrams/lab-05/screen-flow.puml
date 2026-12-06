@@ -1,0 +1,36 @@
+@startuml screen-flow
+title Biểu đồ Luồng Chuyển Màn hình (Screen Flow Diagram)
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam StateBorderColor #475569
+hide empty description
+
+state "SCR00: Đăng nhập hệ thống\n(Xác thực JWT & Phân vai trò)" as SCR00 #F8FAFC
+
+state "Student Portal (STUDENT)" as StudentPortal #FFFBEB {
+  state "SCR01: Tra cứu & Đăng ký lớp mở\n(UC01, UC02 - Kiểm tra QT01–QT06)" as SCR01 #FFFFFF
+  state "SCR03: Kết quả & Thời khóa biểu\n(UC05 - Lưới tuần & Tổng tín chỉ)" as SCR03 #FFFFFF
+  state "SCR02: Hộp thoại Hủy / Đổi lớp\n(UC04 - Trả chỗ QT07, kiểm tra QT03)" as SCR02 #FFFFFF
+}
+
+state "Admin Portal (ACADEMIC_STAFF)" as AdminPortal #EBF5FB {
+  state "SCR04: Cấu hình đợt & Lớp mở\n(UC06, UC07 - Mở/đóng cổng, thêm/sửa lớp)" as SCR04 #FFFFFF
+  state "SCR05: Thống kê & Chốt danh sách\n(UC08, UC09 - Giữ/Hủy lớp thiếu, FINALIZED)" as SCR05 #FFFFFF
+}
+
+[*] --> SCR00
+SCR00 --> SCR01 : role = STUDENT
+SCR00 --> SCR04 : role = ACADEMIC_STAFF
+
+SCR01 --> SCR03 : Xem thời khóa biểu
+SCR03 --> SCR01 : Quay lại đăng ký thêm
+SCR01 --> SCR02 : Chọn Hủy / Đổi lớp
+SCR03 --> SCR02 : Hủy / Đổi trực tiếp trên TKB
+SCR02 --> SCR01 : Xác nhận xong / Đóng
+
+SCR04 --> SCR05 : Theo dõi sĩ số &\nRà soát cuối đợt
+SCR05 --> SCR04 : Điều chỉnh sĩ số tối đa
+@enduml

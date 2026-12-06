@@ -1,0 +1,64 @@
+@startuml package-dependency
+title Biểu đồ Gói Mã nguồn & Phụ thuộc (Package Diagram — DIP)
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam packageStyle folder
+hide empty members
+
+package "api" #F8FAFC {
+  package "controllers" {
+    class RegistrationController
+    class TrainingAdminController
+  }
+  package "dto" {
+    class "ActionResult, PeriodConfigDTO,\nSectionStatDTO, ClassRosterDTO,\nTimetableView" as DTOs
+  }
+}
+
+package "domain" #EEF2FF {
+  package "repositories" {
+    interface IStudentRepository
+    interface IPeriodRepository
+    interface ISectionRepository
+    interface IRegistrationRepository
+  }
+  package "entities" {
+    abstract class User
+    class "Student, AcademicStaff" as Actors
+    class "RegistrationPeriod, Course,\nClassSection" as CoreEntities
+    class "ScheduleSlot, AcademicRecord,\nRegistration" as DetailEntities
+  }
+}
+
+package "application" #EBF5FB {
+  package "services" {
+    class RuleValidationService
+    class RosterAndReportService
+  }
+  package "rules" {
+    interface IRegistrationRule
+    class "ValidationContext &\nValidationResult" as ValDTO
+    class "PeriodOpenRule .. DuplicateCourseRule\n(6 quy chế QT01–QT06)" as Rules
+  }
+}
+
+package "infrastructure" #ECFDF5 {
+  package "config" {
+    class DatabaseConnectionPool
+  }
+  package "persistence" {
+    class SqlStudentRepository
+    class SqlPeriodRepository
+    class SqlSectionRepository
+    class SqlRegistrationRepository
+  }
+}
+
+api ..> application : gọi dịch vụ kiểm tra\n& báo cáo
+api ..> domain : sử dụng thực thể\n& I*Repository
+application ..> domain : kiểm tra quy chế\n& xử lý nghiệp vụ
+infrastructure ..> domain : <<implements>>\ncài đặt I*Repository (DIP)
+@enduml

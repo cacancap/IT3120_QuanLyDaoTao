@@ -1,0 +1,45 @@
+@startuml layered-architecture
+title Sơ đồ Kiến trúc Logic Phân lớp 4 tầng (Layered Architecture)
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+skinparam packageStyle folder
+
+package "Presentation Layer (Web Frontend)" {
+  component "Student Registration UI\n(UC01 - UC05)" as StudentUI #FFFBEB
+  component "Training Admin UI\n(UC06 - UC09)" as AdminUI #FFFBEB
+}
+
+package "Application / Business Layer (Backend)" {
+  component "Academic Rule Validation\n(RuleValidationService & QT01–QT06)" as RuleComp #EBF5FB
+  component "Registration Management\n(RegistrationController)" as RegComp #EBF5FB
+  component "Period & Roster Management\n(TrainingAdminController &\nRosterAndReportService)" as AdminComp #EBF5FB
+}
+
+package "Data Access Layer" {
+  component "Student & Academic\nData Access" as StudentDA #ECFDF5
+  component "Section & Period\nData Access" as SectionDA #ECFDF5
+  component "Registration\nData Access" as RegDA #ECFDF5
+}
+
+package "Data Store" {
+  database "Course Registration DB\n(PostgreSQL - 3NF)" as DB #F8FAFC
+}
+
+StudentUI --> RegComp : HTTP / REST JSON
+AdminUI --> AdminComp : HTTP / REST JSON
+
+RegComp -left-> RuleComp
+RegComp --> StudentDA
+RegComp --> SectionDA
+RegComp --> RegDA
+
+AdminComp --> SectionDA
+AdminComp --> RegDA
+
+StudentDA --> DB : SQL / JDBC
+SectionDA --> DB : SQL / JDBC
+RegDA --> DB : SQL / JDBC
+@enduml

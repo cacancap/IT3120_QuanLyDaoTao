@@ -1,0 +1,51 @@
+@startuml ea-view-3-tang
+title Góc nhìn Kiến trúc Doanh nghiệp 3 tầng (Enterprise Architecture View)
+allowmixing
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+
+package "Business Layer" {
+  actor "Sinh viên" as SV #EBF5FB
+  actor "Cán bộ Phòng Đào tạo" as Staff #EBF5FB
+  rectangle "Business Goals\n• Hoàn tất lượt đăng ký <= 5 phút\n• Tỷ lệ lỗi quy chế < 1%\n• 0% vượt sĩ số tối đa (maxSlots)\n• Chốt danh sách lớp < 1 ngày" as Goals #FFFBEB
+}
+
+package "Application Layer" {
+  component "Registration Management\n(UC01, UC02, UC04, UC05)" as AppReg #EBF5FB
+  component "Academic Rule Validation\n(QT01–QT06, QT08)" as AppRule #EBF5FB
+  component "Period & Roster Management\n(UC06–UC09)" as AppAdmin #EBF5FB
+}
+
+package "Data Layer" {
+  database "Student & Academic Data" as D_Stu #ECFDF5
+  database "Course & Schedule Data" as D_Crs #ECFDF5
+  database "Registration Period Data" as D_Per #ECFDF5
+  database "Class Section Data" as D_Sec #ECFDF5
+  database "Registration Data" as D_Reg #ECFDF5
+  database "Audit Log Data" as D_Log #ECFDF5
+}
+
+SV ..> AppReg : uses
+Staff ..> AppAdmin : uses
+Goals ..> AppReg
+
+AppReg -right-> AppRule : validates
+
+AppReg ..> D_Stu : access
+AppReg ..> D_Sec : access
+AppReg ..> D_Reg : access
+AppReg ..> D_Log : access
+
+AppRule ..> D_Stu : access
+AppRule ..> D_Crs : access
+AppRule ..> D_Per : access
+AppRule ..> D_Sec : access
+
+AppAdmin ..> D_Per : access
+AppAdmin ..> D_Sec : access
+AppAdmin ..> D_Reg : access
+AppAdmin ..> D_Log : access
+@enduml

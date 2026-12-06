@@ -1,0 +1,28 @@
+@startuml deployment-diagram
+title Biểu đồ Triển khai Vật lý 3 tầng (Deployment Diagram)
+left to right direction
+skinparam handwritten false
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam roundcorner 8
+
+node "Client Device" <<Web Browser>> #FFFBEB {
+  artifact "Web Frontend (SPA)\n- Student Portal (UC01-UC05)\n- Admin Portal (UC06-UC09)" as SPA
+}
+
+node "Application Server" <<Linux / Docker Host>> #EBF5FB {
+  component "Reverse Proxy\n(Nginx - HTTPS/TLS\n& Rate Limiting)" as Nginx
+  component "Course Registration\nREST API Service\n(Audit Log & ACID TX)" as API
+  Nginx --> API : HTTP (Nội bộ)
+}
+
+frame "Private Network (Mạng nội bộ)" {
+  node "Database Server" <<Dedicated DB Host>> #ECFDF5 {
+    database "PostgreSQL DBMS\n- Relational Tables (3NF)\n- B-Tree & Partial Unique Indexes\n- Daily Auto Backup" as Postgres
+  }
+}
+
+SPA --> Nginx : HTTPS (Port 443)\nRESTful JSON
+API --> Postgres : TCP/IP (Port 5432)\nSQL / Connection Pool
+@enduml
