@@ -100,30 +100,6 @@ PP05 & Hủy hoặc đổi lớp mất nhiều vòng nộp phiếu, dễ mất c
 
 Bên cạnh luồng tra cứu và đăng ký chính, các quy trình còn lại vận hành khép kín trên cùng một nền tảng dữ liệu: Cán bộ Phòng Đào tạo cấu hình đợt và công bố danh mục lớp mở trước khi mở cổng; trong thời hạn mở cổng, Sinh viên được phép tự hủy lớp để hoàn trả ngay 1 chỗ trống hoặc đổi sang lớp khác cùng học phần mà vẫn giữ nguyên lớp cũ nếu lớp mới lỗi hay hết chỗ; sau khi hết hạn, Cán bộ Phòng Đào tạo rà soát thống kê, hủy các lớp không đủ sĩ số tối thiểu, khóa toàn bộ dữ liệu sang chế độ chỉ đọc và kết xuất danh sách lớp chính thức.
 
-Bảng~\ref{tab:gap-analysis} tổng hợp phân tích khoảng cách (GAP Analysis) giữa mô hình hiện tại và mô hình tương lai, chứng minh cách thức giải quyết trực tiếp năm điểm nghẽn đã nêu.
-
-\begin{table}[htbp]
-\centering
-\caption{Phân tích khoảng cách giữa quy trình hiện tại và quy trình tương lai}
-\label{tab:gap-analysis}
-\small
-\begin{tabularx}{\textwidth}{|L{2.8cm}|L{3.8cm}|L{3.8cm}|Y|}
-\hline
-\theadrow \thcell{Khâu nghiệp vụ} & \thcell{Hiện trạng (AS-IS)} & \thcell{Tương lai (TO-BE)} & \thcell{Mục tiêu cải thiện} \\
-\hline
-Công bố và tra cứu & Danh mục PDF hoặc bảng tin tĩnh; dò mất 20--30 phút, không biết chỗ trống. & Cổng tra cứu hiển thị lịch học và số chỗ trống theo thời gian thực. & Số hóa danh mục tập trung; rút thời gian thao tác xuống $\le 5$ phút mỗi lượt. \\
-\hline
-Tiếp nhận đăng ký & Điền phiếu giấy và xếp hàng nộp trực tiếp tại Khoa hoặc Phòng Đào tạo. & Sinh viên tự chọn lớp và gửi đăng ký trực tuyến trên trình duyệt Web. & Tự phục vụ hoàn toàn, loại bỏ phiếu giấy và giảm sai mã lớp. \\
-\hline
-Kiểm tra quy chế & Nhập tay ~10.000 phiếu vào Excel và lọc thủ công bốn điều kiện. & Tự động kiểm tra toàn bộ quy chế và giữ chỗ nguyên tử tức thì. & Loại bỏ nhập tay Excel; giảm lỗi từ 15--20\% xuống $< 1\%$, 0\% vượt sĩ số. \\
-\hline
-Phản hồi và chốt lớp & Chờ 3--5 ngày mới có kết quả tạm và danh sách chính thức. & Xác nhận tức thời trên thời khóa biểu; thống kê sĩ số theo thời gian thực. & Rút ngắn thời gian chốt danh sách lớp từ 3--5 ngày xuống $< 1$ ngày. \\
-\hline
-Hủy và đổi lớp & Nộp phiếu điều chỉnh vòng hai hoặc ba, dễ mất chỗ lớp cũ. & Tự hủy hoàn chỗ tức thời; đổi lớp nguyên tử bảo toàn lớp cũ khi lỗi. & Điều chỉnh an toàn, giảm tối đa khối lượng rà soát lặp lại. \\
-\hline
-\end{tabularx}
-\end{table}
-
 \subsection{Luồng ngoại lệ và tám quy tắc nghiệp vụ cốt lõi}
 
 Trong quá trình đăng ký trực tuyến, hệ thống cần xử lý nhất quán các tình huống ngoại lệ (Bảng~\ref{tab:exception-flows}) và tuân thủ nghiêm ngặt tám quy tắc nghiệp vụ cốt lõi (Bảng~\ref{tab:business-rules}). Các quy tắc này là ràng buộc bất biến được tham chiếu xuyên suốt sang các bước đặc tả chức năng, thiết kế lớp và cơ sở dữ liệu.
@@ -252,28 +228,6 @@ FR10 & Theo dõi tình hình sĩ số & Xem thống kê tỷ lệ lấp đầy c
 FR11 & Chốt danh sách và hủy lớp thiếu sĩ số & Đóng cổng, lọc và hủy các lớp dưới sĩ số tối thiểu, khóa kết quả chỉ đọc và xuất danh sách chính thức. & Cán bộ Phòng Đào tạo & Must \\
 \hline
 \end{longtable}
-
-\begin{table}[htbp]
-\centering
-\caption{Ánh xạ giữa yêu cầu nghiệp vụ và yêu cầu chức năng}
-\label{tab:br-fr-mapping}
-\small
-\begin{tabularx}{\textwidth}{|C{1.2cm}|L{3.2cm}|Y|}
-\hline
-\theadrow \thcell{Mã BR} & \thcell{Mã FR liên quan} & \thcell{Giải thích liên kết} \\
-\hline
-BR01 & FR01, FR03, FR06 & Số hóa trọn vẹn luồng sinh viên tra cứu lớp mở, đăng ký mới và hủy/đổi lớp trực tuyến thay cho phiếu giấy. \\
-\hline
-BR02 & FR03, FR04, FR05, FR06 & Kiểm tra tự động toàn bộ quy chế trước khi lưu, giữ chỗ nguyên tử và bảo toàn lớp cũ khi đổi lớp thất bại. \\
-\hline
-BR03 & FR01, FR02, FR07 & Hiển thị tức thời danh mục lớp mở, chỗ trống thực tế, kết quả đăng ký và lưới thời khóa biểu tuần. \\
-\hline
-BR04 & FR08, FR09 & Cho phép Cán bộ Phòng Đào tạo cấu hình tập trung đợt đăng ký và quản lý lớp học phần mở đồng bộ tức thời. \\
-\hline
-BR05 & FR10, FR11 & Hỗ trợ theo dõi sĩ số, lọc hủy lớp vắng, khóa chốt chỉ đọc và xuất tệp danh sách chính thức dưới 1 ngày. \\
-\hline
-\end{tabularx}
-\end{table}
 
 \subsection{Yêu cầu phi chức năng}
 

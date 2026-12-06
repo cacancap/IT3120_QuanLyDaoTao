@@ -6,7 +6,7 @@ Chương này tổng kết toàn bộ kết quả phân tích và thiết kế �
 \section{Kết quả đạt được}
 \label{sec:ket-qua}
 
-Thông qua việc vận dụng quy trình phân tích và thiết kế hướng đối tượng, nhóm đã hoàn thiện hồ sơ phân tích và thiết kế cho Hệ thống Đăng ký Tín chỉ Trực tuyến, giải quyết trực diện các nút thắt của quy trình phiếu giấy kết hợp bảng tính thủ công và hướng tới đạt trọn vẹn bộ chỉ tiêu kỳ vọng (Bảng~\ref{tab:kpi-summary}):
+Thông qua việc vận dụng quy trình phân tích và thiết kế hướng đối tượng, nhóm đã hoàn thiện hồ sơ phân tích và thiết kế cho Hệ thống Đăng ký Tín chỉ Trực tuyến, giải quyết trực diện các nút thắt của quy trình phiếu giấy kết hợp bảng tính thủ công và hướng tới đạt trọn vẹn bộ chỉ tiêu kỳ vọng:
 
 \begin{itemize}
   \item \textbf{Về nghiệp vụ, yêu cầu và chức năng:} Chuẩn hóa quy trình đăng ký trực tuyến bằng mô hình BPMN 2.0 với sáu quy trình tổng quan, tám quy tắc nghiệp vụ cốt lõi, năm yêu cầu nghiệp vụ, mười một yêu cầu chức năng, bảy yêu cầu phi chức năng, chín ca sử dụng (đặc tả chi tiết bốn ca sử dụng đại diện cho hai tác nhân chính là Sinh viên và Cán bộ Phòng Đào tạo) và cây phân rã mười hai chức năng hệ thống kèm ma trận truy vết bốn tầng.
@@ -14,30 +14,6 @@ Thông qua việc vận dụng quy trình phân tích và thiết kế hướng 
   \item \textbf{Về mô hình hành vi và thiết kế thuật toán:} Bảo đảm tính nhất quán giữa mô hình chức năng, cấu trúc và hành vi qua kịch bản ca sử dụng, biểu đồ tuần tự, biểu đồ cộng tác, biểu đồ hoạt động phân làn có nhánh xử lý song song và ba biểu đồ máy trạng thái; đặc tả chi tiết thuật toán cho bốn phương thức lõi, trong đó giải pháp cập nhật sĩ số nguyên tử mức dòng kết hợp giao dịch ACID triệt tiêu tranh chấp chỗ cuối.
   \item \textbf{Về kiến trúc, giao diện lập trình và giao diện người dùng:} Đề xuất kiến trúc phân lớp bốn tầng tổ chức theo bốn gói mã nguồn, mô hình triển khai ba nút vật lý tích hợp Nginx Reverse Proxy và cơ sở dữ liệu nội bộ riêng, bộ giao diện RESTful API chuẩn hóa mã lỗi học vụ và luồng chuyển màn hình trực quan.
 \end{itemize}
-
-\begin{table}[htbp]
-\centering
-\caption{Đối chiếu kết quả thiết kế với các chỉ tiêu mục tiêu}
-\label{tab:kpi-summary}
-\small
-\begin{tabularx}{\textwidth}{|L{4.2cm}|L{3.2cm}|L{2.8cm}|Y|}
-\hline
-\theadrow \thcell{Chỉ tiêu đánh giá} & \thcell{Hiện trạng (giả định)} & \thcell{Mục tiêu đề ra} & \thcell{Cơ chế đáp ứng trong thiết kế} \\
-\hline
-Thời gian hoàn tất một lượt đăng ký & 20--30 phút/lượt & $\le 5$ phút/lượt & Tra cứu lớp mở tức thời, tự động kiểm tra quy chế và lưới thời khóa biểu tuần trực quan. \\
-\hline
-Tỷ lệ lỗi quy chế đầu vào & 15--20\% phiếu lỗi & $< 1\%$ & Tách sáu quy tắc độc lập tự động kiểm tra theo chiến lược dừng sớm trước khi ghi nhận. \\
-\hline
-Toàn vẹn sĩ số lớp học phần & Dễ vượt sĩ số khi nhập sau & 0\% vượt sĩ số tối đa & Cập nhật nguyên tử mức dòng trong giao dịch ACID kèm ràng buộc \code{CHECK} ở cơ sở dữ liệu. \\
-\hline
-Thời gian phản hồi hệ thống & Chờ tổng hợp 3--5 ngày & Tra cứu $\le 2$s; Đăng ký $\le 3$s & Bố trí bảy chỉ mục B-Tree, nhóm kết nối tái sử dụng và tách đường đọc khỏi đường ghi. \\
-\hline
-Thời gian chốt danh sách lớp & 3--5 ngày sau đóng đợt & $< 1$ ngày & Thống kê sĩ số thời gian thực, lọc hủy hàng loạt lớp vắng, khóa chỉ đọc và xuất tệp trực tiếp. \\
-\hline
-Độ sẵn sàng trong đợt cao điểm & Không áp dụng & $\ge 99\%$ uptime & Giới hạn lưu lượng tại Reverse Proxy và cô lập máy chủ cơ sở dữ liệu trong mạng nội bộ. \\
-\hline
-\end{tabularx}
-\end{table}
 
 \section{Hạn chế của đề tài}
 \label{sec:han-che}

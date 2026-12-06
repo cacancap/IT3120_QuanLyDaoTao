@@ -118,146 +118,12 @@ Mối liên kết cấu trúc giữa tám khái niệm miền được xác đ�
 
 Để kiểm chứng mô hình lớp phân tích bằng dữ liệu cụ thể tại thời điểm chạy, Hình~\ref{fig:object-diagram} minh họa Biểu đồ đối tượng thực nghiệm (Object Diagram) cho kịch bản sinh viên Trần Minh Quân (\code{20225001}, khóa K67) đăng ký lớp học phần \code{152301} của môn \code{IT3120} (3 tín chỉ, yêu cầu tiên quyết \code{IT3011}). Khi hệ thống xác nhận sinh viên có bản ghi kết quả đạt môn \code{IT3011}, đợt đăng ký đang mở trong hạn mức `[12, 24]` tín chỉ, không trùng lịch học Thứ 3 (tiết 1--3, phòng D3-301) và lớp còn chỗ trống (`44/60`), một đối tượng phiếu đăng ký mới trạng thái `REGISTERED` được khởi tạo và sĩ số lớp tăng lên `45`.
 
-\insertfig[0.92\textwidth]{lab-03/object-diagram-snapshot.png}{Biểu đồ đối tượng thực nghiệm kịch bản sinh viên đăng ký lớp 152301}{fig:object-diagram}
-
-Kiểm tra đối chiếu chéo giữa 12 chức năng hệ thống (F01--F12) và 8 khái niệm miền tại Bảng~\ref{tab:func-domain-check} cho thấy toàn bộ chức năng đều có đủ thực thể và thuộc tính phục vụ, đồng thời không có khái niệm miền nào dư thừa ngoài phạm vi.
-
-\begin{table}[htbp]
-\centering
-\caption{Đối chiếu chức năng hệ thống với các khái niệm miền}
-\label{tab:func-domain-check}
-\small
-\begin{tabularx}{\textwidth}{|C{1.1cm}|L{4.8cm}|Y|C{1.5cm}|}
-\hline
-\theadrow \thcell{Mã} & \thcell{Tên chức năng hệ thống} & \thcell{Khái niệm miền tham gia} & \thcell{Độ đầy đủ} \\
-\hline
-F01 & Cấu hình đợt đăng ký và hạn mức tín chỉ & \code{AcademicStaff}, \code{RegistrationPeriod} & Đạt \\
-\hline
-F02 & Quản lý danh mục lớp mở và chỉ tiêu sĩ số & \code{AcademicStaff}, \code{RegistrationPeriod}, \code{Course}, \code{ClassSection}, \code{ScheduleSlot} & Đạt \\
-\hline
-F03 & Theo dõi tỷ lệ lấp đầy và cảnh báo sĩ số & \code{AcademicStaff}, \code{RegistrationPeriod}, \code{ClassSection}, \code{Course} & Đạt \\
-\hline
-F04 & Đóng cổng, lọc và hủy lớp thiếu sĩ số & \code{AcademicStaff}, \code{RegistrationPeriod}, \code{ClassSection}, \code{Registration} & Đạt \\
-\hline
-F05 & Chốt kết quả chỉ đọc và xuất danh sách & \code{AcademicStaff}, \code{RegistrationPeriod}, \code{ClassSection}, \code{Registration}, \code{Student} & Đạt \\
-\hline
-F06 & Tìm kiếm và lọc danh mục lớp mở & \code{RegistrationPeriod}, \code{Course}, \code{ClassSection}, \code{ScheduleSlot} & Đạt \\
-\hline
-F07 & Hiển thị chi tiết lớp và chỗ trống thực tế & \code{Course}, \code{ClassSection}, \code{ScheduleSlot} & Đạt \\
-\hline
-F08 & Tổng hợp kết quả và dựng thời khóa biểu & \code{Student}, \code{Registration}, \code{ClassSection}, \code{Course}, \code{ScheduleSlot} & Đạt \\
-\hline
-F09 & Kiểm tra thời hạn cổng và điều kiện học vụ & \code{Student}, \code{AcademicRecord}, \code{RegistrationPeriod}, \code{Course}, \code{ClassSection}, \code{ScheduleSlot}, \code{Registration} & Đạt \\
-\hline
-F10 & Khóa, cập nhật sĩ số nguyên tử và lưu phiếu & \code{Student}, \code{ClassSection}, \code{Registration} & Đạt \\
-\hline
-F11 & Xử lý hủy lớp và hoàn trả chỗ trống tức thời & \code{Student}, \code{RegistrationPeriod}, \code{Course}, \code{ClassSection}, \code{Registration} & Đạt \\
-\hline
-F12 & Xử lý đổi lớp nguyên tử bảo toàn lớp cũ & \code{Student}, \code{RegistrationPeriod}, \code{Course}, \code{ClassSection}, \code{ScheduleSlot}, \code{Registration} & Đạt \\
-\hline
-\end{tabularx}
-\end{table}
+\insertfig[0.85\textwidth]{lab-03/object-diagram-snapshot.png}{Biểu đồ đối tượng thực nghiệm kịch bản sinh viên đăng ký lớp 152301}{fig:object-diagram}
 
 \section{Thiết kế lớp và đối tượng}
 \label{sec:thiet-ke-lop}
 
-\subsection{Chuyển đổi từ lớp phân tích sang lớp thiết kế}
-
-Từ mô hình tám lớp phân tích, nhóm áp dụng kiến trúc Biên -- Điều khiển -- Thực thể (Boundary -- Control -- Entity -- BCE) kết hợp mẫu Chiến lược (Strategy Pattern) và mẫu Kho lưu trữ (Repository Pattern) theo nguyên lý Đảo ngược phụ thuộc (Dependency Inversion Principle -- DIP) để hình thành tập lớp thiết kế (Design Class) hoàn chỉnh như tổng hợp trong Bảng~\ref{tab:analysis-to-design}. Trong quá trình chuyển đổi, hai lớp \code{Student} và \code{AcademicStaff} được trừu tượng hóa lên lớp cha \code{User} nhằm loại bỏ trùng lặp thuộc tính định danh, đồng thời loại bỏ các mã khóa ngoại thô khỏi thực thể miền để giữ tính thuần khiết hướng đối tượng.
-
-\begin{longtable}{|L{3.2cm}|L{4.0cm}|L{2.5cm}|L{4.7cm}|}
-\caption{Chuyển đổi từ lớp phân tích sang lớp thiết kế} \label{tab:analysis-to-design} \\
-\hline
-\theadrow \thcell{Nguồn phân tích} & \thcell{Lớp / Giao diện thiết kế} & \thcell{Quyết định} & \thcell{Lý do kỹ thuật} \\
-\hline
-\endfirsthead
-\hline
-\theadrow \thcell{Nguồn phân tích} & \thcell{Lớp / Giao diện thiết kế} & \thcell{Quyết định} & \thcell{Lý do kỹ thuật} \\
-\hline
-\endhead
-\hline
-\endfoot
-Trừu tượng hóa Student \& AcademicStaff & \code{User} (\code{<<abstract>>}) & Bổ sung mới & Gom thuộc tính chung (\code{userId}, \code{fullName}, \code{email}) và khai báo \code{getRole()}. \\
-\hline
-Student, AcademicStaff & \code{Student}, \code{AcademicStaff} & Giữ \& bổ sung & Kế thừa \code{User}; \code{Student} thêm hàm lọc môn đã đạt; \code{AcademicStaff} lưu đơn vị công tác. \\
-\hline
-RegistrationPeriod & \code{RegistrationPeriod} & Giữ \& bổ sung & Thêm \code{isOpen()}, kiểm tra hạn mức tín chỉ, \code{closePeriod()} và \code{finalizePeriod()}. \\
-\hline
-Course, AcademicRecord & \code{Course}, \code{AcademicRecord} & Giữ \& tinh chỉnh & \code{Course} tự kiểm tra tiên quyết qua \code{checkPrerequisites()}; \code{AcademicRecord} gắn trực tiếp \code{Course}. \\
-\hline
-ClassSection, ScheduleSlot, Registration & \code{ClassSection}, \code{ScheduleSlot}, \code{Registration} & Giữ \& bổ sung & Thêm kiểm tra trùng lịch (\code{hasScheduleConflict()}, \code{conflictsWith()}), tăng/giảm sĩ số và chuyển trạng thái. \\
-\hline
-Lớp biên giao diện & \code{RegistrationPage} (\code{<<boundary>>}) & Bổ sung mới & Tiếp nhận thao tác người dùng phía sinh viên, hiển thị phản hồi và lưới thời khóa biểu. \\
-\hline
-Lớp điều phối & \code{RegistrationController}, \code{TrainingAdminController} & Bổ sung mới & Tách điều phối hai phân hệ Sinh viên và Cán bộ Phòng Đào tạo. \\
-\hline
-Dịch vụ quy chế (Strategy) & \code{RuleValidationService}, \code{IRegistrationRule} \& 6 lớp Rule & Bổ sung mới & Tách sáu quy tắc kiểm tra độc lập bảo đảm nguyên lý Đóng/Mở (OCP) khi quy chế thay đổi. \\
-\hline
-Dịch vụ thống kê \& chốt & \code{RosterAndReportService} & Bổ sung mới & Tổng hợp sĩ số, đóng/giữ mở lớp thiếu sĩ số, khóa chốt đợt và xuất danh sách lớp. \\
-\hline
-Tầng truy xuất dữ liệu & 4 giao diện \code{I*Repository} \& 4 lớp \code{Sql*Repository} & Bổ sung mới & Cô lập SQL khỏi logic nghiệp vụ theo DIP; cài đặt cập nhật sĩ số nguyên tử và giao dịch ACID. \\
-\hline
-\end{longtable}
-
-\subsection{Phân chia trách nhiệm theo mô hình CRC}
-
-Bảng~\ref{tab:crc-table} phân định rõ trách nhiệm (Responsibility) và các lớp cộng tác (Collaborators) của từng thành phần theo bốn tầng kiến trúc lớp: Giao diện và Điều phối, Thực thể miền, Nghiệp vụ và Quy chế và Truy cập dữ liệu.
-
-\begin{longtable}{|L{3.7cm}|L{6.2cm}|L{4.5cm}|}
-\caption{Bảng phân chia trách nhiệm và cộng tác lớp (CRC)} \label{tab:crc-table} \\
-\hline
-\theadrow \thcell{Lớp / Giao diện} & \thcell{Trách nhiệm chính} & \thcell{Lớp cộng tác} \\
-\hline
-\endfirsthead
-\hline
-\theadrow \thcell{Lớp / Giao diện} & \thcell{Trách nhiệm chính} & \thcell{Lớp cộng tác} \\
-\hline
-\endhead
-\hline
-\endfoot
-\multicolumn{3}{|l|}{\textbf{Tầng Giao diện và Điều phối}} \\
-\hline
-\code{RegistrationPage} & Hiển thị danh sách lớp mở, tiếp nhận yêu cầu từ sinh viên và hiển thị kết quả hoặc thời khóa biểu tuần. & \code{RegistrationController} \\
-\hline
-\code{RegistrationController} & Điều phối tra cứu lớp mở, đăng ký, hủy/đổi lớp an toàn và dựng \code{TimetableView}; quản lý biên giao dịch ACID. & \code{RuleValidationService}, 4 \code{I*Repository}, \code{ClassSection}, \code{Registration} \\
-\hline
-\code{TrainingAdminController} & Điều phối cấu hình đợt, quản lý lớp mở, xem thống kê, xử lý lớp thiếu sĩ số và chốt xuất danh sách. & \code{RosterAndReportService}, \code{IPeriodRepository}, \code{ISectionRepository}, \code{RegistrationPeriod} \\
-\hline
-\multicolumn{3}{|l|}{\textbf{Tầng Thực thể miền}} \\
-\hline
-\code{User} (abstract) & Lưu định danh chung (\code{userId}, \code{fullName}, \code{email}) và khai báo \code{getRole()}. & (Không có) \\
-\hline
-\code{Student} & Lưu chuyên ngành, khóa học, danh sách \code{AcademicRecord}; trích xuất tập mã môn đã đạt. & \code{User}, \code{AcademicRecord} \\
-\hline
-\code{AcademicStaff} & Lưu đơn vị công tác, cài đặt \code{getRole()} xác định cán bộ Phòng Đào tạo. & \code{User} \\
-\hline
-\code{RegistrationPeriod} & Lưu khung thời gian, hạn mức tín chỉ, \code{PeriodStatus}; tự kiểm tra mở cổng, ngưỡng tín chỉ và chốt đợt. & \code{PeriodStatus} \\
-\hline
-\code{Course} & Lưu mã, tên, tín chỉ, môn tiên quyết; kiểm tra điều kiện tiên quyết \code{checkPrerequisites()}. & \code{Course} \\
-\hline
-\code{AcademicRecord} & Lưu kết quả học tập gắn với \code{Course} và xác nhận đạt \code{isPassed()}. & \code{Course} \\
-\hline
-\code{ClassSection} & Lưu sĩ số tối thiểu/tối đa/hiện tại, \code{SectionStatus}, lịch học; kiểm tra chỗ trống, trùng lịch và chuyển trạng thái. & \code{RegistrationPeriod}, \code{Course}, \code{ScheduleSlot}, \code{SectionStatus} \\
-\hline
-\code{ScheduleSlot} & Lưu khung giờ bất biến (thứ, tiết, tuần, phòng), kiểm tra xung đột \code{conflictsWith()} và định dạng hiển thị. & \code{ScheduleSlot} \\
-\hline
-\code{Registration} & Lưu bản ghi nối \code{Student} và \code{ClassSection}; quản lý vòng đời \code{REGISTERED} sang \code{DROPPED}/\code{CANCELLED}. & \code{Student}, \code{ClassSection}, \code{RegistrationStatus} \\
-\hline
-\multicolumn{3}{|l|}{\textbf{Tầng Nghiệp vụ và Quy chế}} \\
-\hline
-\code{RuleValidationService} & Nhận \code{ValidationContext} và thực thi tuần tự tập \code{IRegistrationRule} theo chiến lược dừng sớm. & \code{IRegistrationRule}, \code{Student}, \code{RegistrationPeriod}, \code{ClassSection}, \code{Registration} \\
-\hline
-\code{IRegistrationRule} \& 6 lớp Rule & Định nghĩa hợp đồng \code{validate(context)} và cài đặt sáu quy tắc bất biến độc lập (QT01--QT06). & Các thực thể miền trong \code{ValidationContext} \\
-\hline
-\code{RosterAndReportService} & Tổng hợp thống kê sĩ số, lọc lớp thiếu sĩ số, đóng/giữ mở lớp, khóa đợt và xuất \code{ClassRosterDTO}. & \code{IPeriodRepository}, \code{ISectionRepository}, \code{IRegistrationRepository} \\
-\hline
-\multicolumn{3}{|l|}{\textbf{Tầng Truy cập dữ liệu}} \\
-\hline
-\code{IStudentRepository}, \code{IPeriodRepository}, \code{ISectionRepository}, \code{IRegistrationRepository} & Định nghĩa hợp đồng truy vấn thực thể miền, cập nhật sĩ số nguyên tử và cập nhật hàng loạt trạng thái phiếu. & Các thực thể miền và Enums trạng thái \\
-\hline
-4 lớp \code{Sql*Repository} & Cài đặt 4 giao diện bằng SQL quan hệ; bảo đảm câu lệnh nguyên tử và giao dịch ACID. & 4 giao diện \code{I*Repository} \\
-\hline
-\end{longtable}
+Từ mô hình tám lớp phân tích, nhóm áp dụng kiến trúc Biên -- Điều khiển -- Thực thể (Boundary -- Control -- Entity -- BCE) kết hợp mẫu Chiến lược (Strategy Pattern) và mẫu Kho lưu trữ (Repository Pattern) theo nguyên lý Đảo ngược phụ thuộc (Dependency Inversion Principle -- DIP) để hình thành tập lớp thiết kế hoàn chỉnh. Trong quá trình chuyển đổi, hai lớp \code{Student} và \code{AcademicStaff} được trừu tượng hóa lên lớp cha \code{User} nhằm loại bỏ trùng lặp thuộc tính định danh, đồng thời tách các lớp điều phối (\code{RegistrationController}, \code{TrainingAdminController}), dịch vụ quy chế (\code{RuleValidationService}, \code{IRegistrationRule}) và bốn giao diện kho lưu trữ (\code{I*Repository}) khỏi thực thể miền.
 
 \subsection{Đặc tả chi tiết thuộc tính, phương thức và kiểu dữ liệu}
 
@@ -506,91 +372,7 @@ Bảng~\ref{tab:spec-boundary-controller}, Bảng~\ref{tab:spec-domain-classes},
 
 \insertfig[0.95\textwidth]{lab-03/design-class-layers.png}{Biểu đồ lớp thiết kế tầng giao diện, điều phối, nghiệp vụ và truy cập dữ liệu}{fig:design-layers}
 
-\insertfig[0.85\textwidth]{lab-03/design-class-rules-strategy.png}{Biểu đồ lớp thiết kế bộ kiểm tra quy chế theo mẫu Chiến lược}{fig:design-strategy}
-
-\subsection{Bảng cộng tác lớp cho chức năng Đăng ký lớp học phần}
-
-Bảng~\ref{tab:collab-happy} và Bảng~\ref{tab:collab-exceptions} lần lượt trình bày chuỗi trao đổi thông điệp từng bước cho kịch bản thành công chính và bốn kịch bản ngoại lệ cốt lõi của chức năng Đăng ký lớp học phần.
-
-\begin{longtable}{|C{0.8cm}|L{3.3cm}|L{3.3cm}|L{3.6cm}|L{2.8cm}|}
-\caption{Bảng cộng tác lớp cho kịch bản thành công chính (UC02)} \label{tab:collab-happy} \\
-\hline
-\theadrow \thcell{Bước} & \thcell{Bên gửi} & \thcell{Bên nhận} & \thcell{Thông điệp} & \thcell{Kết quả trả về} \\
-\hline
-\endfirsthead
-\hline
-\theadrow \thcell{Bước} & \thcell{Bên gửi} & \thcell{Bên nhận} & \thcell{Thông điệp} & \thcell{Kết quả trả về} \\
-\hline
-\endhead
-\hline
-\endfoot
-1 & \code{RegistrationPage} & \code{RegistrationController} & \code{registerSection(\allowbreak studentId, sectionId, periodId)} & Bắt đầu phiên điều phối đăng ký. \\
-\hline
-2 & \code{RegistrationController} & \code{IPeriodRepository} & \code{findById(periodId)} & Đối tượng \code{RegistrationPeriod}. \\
-\hline
-3 & \code{RegistrationController} & \code{IStudentRepository} & \code{findById(studentId)} & Đối tượng \code{Student} kèm lịch sử điểm. \\
-\hline
-4 & \code{RegistrationController} & \code{ISectionRepository} & \code{findById(sectionId)} & Đối tượng \code{ClassSection} mục tiêu. \\
-\hline
-5 & \code{RegistrationController} & \code{IRegistrationRepository} & \code{findActiveByStudent\allowbreak AndPeriod(studentId, periodId)} & Danh sách phiếu \code{REGISTERED} hiện tại. \\
-\hline
-6 & \code{RegistrationController} & \code{RuleValidationService} & \code{validateRegistration(ctx)} & Duyệt tuần tự sáu quy tắc trả về hợp lệ. \\
-\hline
-7 & \code{RegistrationController} & \code{ISectionRepository} & \code{atomicIncrement\allowbreak Enrollment(sectionId)} & Trả về \code{true} sau khi tăng sĩ số nguyên tử. \\
-\hline
-8 & \code{RegistrationController} & \code{Registration} & \code{new(student, section, REGISTERED)} & Đối tượng phiếu đăng ký mới. \\
-\hline
-9 & \code{RegistrationController} & \code{IRegistrationRepository} & \code{save(registration)} & Lưu bền vững phiếu trong giao dịch ACID. \\
-\hline
-10 & \code{RegistrationController} & \code{RegistrationPage} & \code{ActionResult(true, "SUCCESS", ...)} & Cập nhật thời khóa biểu và chỗ trống trên UI. \\
-\hline
-\end{longtable}
-
-\begin{table}[htbp]
-\centering
-\caption{Xử lý các trường hợp ngoại lệ khi đăng ký lớp học phần}
-\label{tab:collab-exceptions}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{3.3cm}|L{3.2cm}|L{2.8cm}|C{1.4cm}|Y|}
-\hline
-\theadrow \thcell{Tình huống ngoại lệ} & \thcell{Lớp phát hiện} & \thcell{Lớp quyết định} & \thcell{Lưu phiếu?} & \thcell{Phản hồi trả về} \\
-\hline
-Ngoài hạn mở cổng hoặc đợt đã chốt & \code{PeriodOpenRule} & \code{RuleValidationService} $\rightarrow$ \code{RegistrationController} & Không & \code{ActionResult(false, "QT01", ...)} \\
-\hline
-Vi phạm tiên quyết, tín chỉ, trùng lịch hoặc trùng môn & Lớp Rule tương ứng & \code{RuleValidationService} $\rightarrow$ \code{RegistrationController} & Không & \code{ActionResult(false, code, thông báo chi tiết, null)} \\
-\hline
-Lớp vừa hết chỗ lúc bấm xác nhận & \code{SqlSectionRepository} (\code{atomic\allowbreak Increment\allowbreak Enrollment} trả \code{false}) & \code{RegistrationController} & Không & Rollback giao dịch; trả \code{ActionResult(false, "QT05", ...)} \\
-\hline
-Lỗi kết nối hoặc lỗi ghi cơ sở dữ liệu ở bước 9 & \code{SqlRegistration\allowbreak Repository} & \code{RegistrationController} & Không & Rollback hoàn trả chỗ ở bước 7; trả mã \code{ERR\_SYSTEM} \\
-\hline
-\end{tabularx}
-\end{table}
-
-\subsection{Tự đánh giá thiết kế}
-
-Bảng~\ref{tab:design-self-review} tổng hợp năm vấn đề kiến trúc được nhận diện và tinh chỉnh trong quá trình hoàn thiện mô hình lớp thiết kế.
-
-\begin{table}[htbp]
-\centering
-\caption{Tổng hợp tự đánh giá và tinh chỉnh mô hình lớp thiết kế}
-\label{tab:design-self-review}
-\small
-\begin{tabularx}{\textwidth}{|C{0.9cm}|L{4.2cm}|L{4.5cm}|Y|}
-\hline
-\theadrow \thcell{STT} & \thcell{Vấn đề phát hiện} & \thcell{Cách điều chỉnh} & \thcell{Lý do kỹ thuật} \\
-\hline
-1 & Dồn toàn bộ sáu kiểm tra quy chế vào một chuỗi rẽ nhánh lớn trong \code{RegistrationController} dễ tạo hàm phình to. & Tách \code{RuleValidationService} áp dụng mẫu Chiến lược qua \code{IRegistrationRule}. & Đạt nguyên lý đơn trách nhiệm và đóng/mở; dễ kiểm thử đơn vị từng quy tắc. \\
-\hline
-2 & Gộp mọi truy vấn vào một giao diện kho lưu trữ chung khiến lớp quản trị phụ thuộc dữ liệu không liên quan. & Tách thành bốn giao diện chuyên biệt cho từng thực thể lõi theo nguyên lý phân tách giao diện. & Giảm khớp nối giữa các ca sử dụng và bảo đảm đảo ngược phụ thuộc. \\
-\hline
-3 & Thực thể miền ban đầu chứa trùng lặp cả tham chiếu đối tượng lẫn mã khóa ngoại thô. & Giữ tham chiếu đối tượng sạch trên tầng miền; đẩy ánh xạ khóa ngoại xuống tầng \code{Sql*Repository}. & Tránh bất đồng bộ hai nguồn dữ liệu ngay trong bộ nhớ đối tượng. \\
-\hline
-4 & Chỉ kiểm tra sĩ số ở tầng dịch vụ không chống được tranh chấp chỗ cuối ở tải 1.500--2.000 người dùng đồng thời. & Kết hợp \code{CapacityRule} lọc sớm với câu lệnh cập nhật có điều kiện mức dòng tại tầng cơ sở dữ liệu. & Bảo đảm 0\% vượt sĩ số tối đa mà không gây nghẽn khóa toàn bảng. \\
-\hline
-5 & Cân nhắc thêm lớp dịch vụ trung gian rỗng giữa Controller và Repository cho bốn ca sử dụng sinh viên. & Giữ \code{RegistrationController} điều phối gọn qua \code{RuleValidationService} và bốn \code{I*Repository}. & Tránh lớp trung gian chuyển tiếp dư thừa nhưng vẫn sẵn sàng mở rộng khi cần. \\
-\hline
-\end{tabularx}
-\end{table}
+\insertfig[0.80\textwidth]{lab-03/design-class-rules-strategy.png}{Biểu đồ lớp thiết kế bộ kiểm tra quy chế theo mẫu Chiến lược}{fig:design-strategy}
 
 \section{Thiết kế cơ sở dữ liệu}
 \label{sec:thiet-ke-csdl}
@@ -643,200 +425,38 @@ Quan hệ tiên quyết N--N & \code{\seqsplit{course\_prerequisites}} & (\code{
 
 \insertfig[0.95\textwidth]{lab-03/erd.png}{Sơ đồ quan hệ thực thể cơ sở dữ liệu hệ thống}{fig:erd}
 
-\subsection{Từ điển dữ liệu mười bảng cơ sở dữ liệu}
+\subsection{Tóm tắt cấu trúc mười bảng cơ sở dữ liệu}
 
-Cấu trúc chi tiết cột, kiểu dữ liệu và ràng buộc toàn vẹn của 10 bảng trong lược đồ quan hệ được đặc tả tại Bảng~\ref{tab:dd-users} đến Bảng~\ref{tab:dd-registrations}.
-
-\begin{table}[htbp]
-\centering
-\caption{Đặc tả bảng \code{users}}
-\label{tab:dd-users}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{2.8cm}|L{2.6cm}|L{3.2cm}|Y|}
-\hline
-\theadrow \thcell{Tên cột} & \thcell{Kiểu dữ liệu} & \thcell{Ràng buộc} & \thcell{Mô tả} \\
-\hline
-\code{user\_id} & \code{VARCHAR(20)} & \code{PK, NOT NULL} & Mã định danh duy nhất của người dùng trong hệ thống. \\
-\hline
-\code{full\_name} & \code{VARCHAR(100)} & \code{NOT NULL} & Họ và tên đầy đủ của người dùng. \\
-\hline
-\code{email} & \code{VARCHAR(150)} & \code{UNIQUE, NOT NULL} & Địa chỉ thư điện tử do nhà trường cấp, không trùng lặp. \\
-\hline
-\code{role} & \code{VARCHAR(20)} & \code{NOT NULL, CHECK} & Phân loại vai trò (\code{'STUDENT'}, \code{'ACADEMIC\_STAFF'}). \\
-\hline
-\end{tabularx}
-\end{table}
+Bảng~\ref{tab:dd-summary} tóm tắt cấu trúc cột, khóa chính, khóa ngoại và các ràng buộc miền giá trị (\code{CHECK}) của mười bảng trong lược đồ quan hệ chuẩn 3NF.
 
 \begin{table}[htbp]
 \centering
-\caption{Đặc tả bảng \code{students} và \code{academic\_staff}}
-\label{tab:dd-students-staff}
+\caption{Tóm tắt cấu trúc và ràng buộc mười bảng cơ sở dữ liệu}
+\label{tab:dd-summary}
 \footnotesize
-\begin{tabularx}{\textwidth}{|L{2.8cm}|L{2.6cm}|L{3.2cm}|Y|}
+\begin{tabularx}{\textwidth}{|L{3.2cm}|L{2.8cm}|L{3.2cm}|Y|}
 \hline
-\theadrow \thcell{Tên bảng / Cột} & \thcell{Kiểu dữ liệu} & \thcell{Ràng buộc} & \thcell{Mô tả} \\
+\theadrow \thcell{Tên bảng} & \thcell{Khóa chính (PK)} & \thcell{Khóa ngoại (FK)} & \thcell{Các cột chính và ràng buộc nghiệp vụ} \\
 \hline
-\multicolumn{4}{|l|}{\textbf{Bảng \code{students}}} \\
+\code{users} & \code{user\_id} & --- & \code{full\_name}, \code{email} (\code{UNIQUE}), \code{role} (\code{'STUDENT'}, \code{'ACADEMIC\_STAFF'}). \\
 \hline
-\code{student\_id} & \code{VARCHAR(20)} & \code{PK, FK, NOT NULL} & Mã số sinh viên; tham chiếu \code{users(user\_id)} (\code{ON DELETE CASCADE}). \\
+\code{students} & \code{student\_id} & \code{student\_id} $\rightarrow$ \code{users} & \code{major}, \code{cohort}; xóa nối tầng (\code{ON DELETE CASCADE}). \\
 \hline
-\code{major} & \code{VARCHAR(100)} & \code{NOT NULL} & Chuyên ngành hoặc chương trình đào tạo sinh viên theo học. \\
+\code{academic\_staff} & \code{staff\_id} & \code{staff\_id} $\rightarrow$ \code{users} & \code{department}; xóa nối tầng (\code{ON DELETE CASCADE}). \\
 \hline
-\code{cohort} & \code{VARCHAR(20)} & \code{NOT NULL} & Khóa tuyển sinh của sinh viên (ví dụ: K67, K69). \\
+\code{registration\_periods} & \code{period\_id} & \code{staff\_id} $\rightarrow$ \code{academic\_staff} & \code{semester\_id}, \code{open\_at}, \code{close\_at} ($>$\code{open\_at}), \code{min\_credits}, \code{max\_credits}, \code{status} (\code{DRAFT/OPEN/CLOSED/FINALIZED}). \\
 \hline
-\multicolumn{4}{|l|}{\textbf{Bảng \code{academic\_staff}}} \\
+\code{courses} & \code{course\_id} & --- & \code{course\_name}, \code{credits} (\code{credits > 0}). \\
 \hline
-\code{staff\_id} & \code{VARCHAR(20)} & \code{PK, FK, NOT NULL} & Mã cán bộ; tham chiếu \code{users(user\_id)} (\code{ON DELETE CASCADE}). \\
+\code{course\_prerequisites} & \code{(course\_id, prereq\_course\_id)} & Tham chiếu \code{courses} & Ràng buộc \code{CHECK (course\_id <> prereq\_course\_id)} chặn tự tiên quyết. \\
 \hline
-\code{department} & \code{VARCHAR(100)} & \code{NOT NULL} & Đơn vị công tác thuộc Phòng Đào tạo hoặc Khoa chuyên môn. \\
+\code{academic\_records} & \code{record\_id} & \code{student\_id}, \code{course\_id} & \code{semester\_id}, \code{grade} (\code{0..10}), \code{passed}; \code{UNIQUE(student\_id, course\_id, semester\_id)}. \\
 \hline
-\end{tabularx}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{Đặc tả bảng \code{registration\_periods}}
-\label{tab:dd-periods}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{2.8cm}|L{2.6cm}|L{3.4cm}|Y|}
+\code{class\_sections} & \code{section\_id} & \code{period\_id}, \code{course\_id}, \code{approved\_by} & \code{instructor\_name}, \code{min\_slots}, \code{max\_slots}, \code{enrolled\_count} (\code{0..max\_slots}), \code{status} (\code{OPEN/CONFIRMED/CANCELLED}). \\
 \hline
-\theadrow \thcell{Tên cột} & \thcell{Kiểu dữ liệu} & \thcell{Ràng buộc} & \thcell{Mô tả} \\
+\code{schedule\_slots} & \code{slot\_id} (\code{SERIAL}) & \code{section\_id} $\rightarrow$ \code{class\_sections} & \code{day\_of\_week} (\code{2..8}), \code{start\_period}, \code{end\_period}, \code{week\_pattern}, \code{room} (\code{ON DELETE CASCADE}). \\
 \hline
-\code{period\_id} & \code{VARCHAR(20)} & \code{PK, NOT NULL} & Mã định danh duy nhất của đợt đăng ký (ví dụ: \code{20261\_D1}). \\
-\hline
-\code{staff\_id} & \code{VARCHAR(20)} & \code{FK, NOT NULL} & Mã cán bộ tạo đợt; tham chiếu \code{academic\_staff} (\code{ON DELETE RESTRICT}). \\
-\hline
-\code{semester\_id} & \code{VARCHAR(20)} & \code{NOT NULL} & Mã học kỳ áp dụng (ví dụ: \code{20261}). \\
-\hline
-\code{open\_at} & \code{TIMESTAMP} & \code{NOT NULL} & Thời điểm bắt đầu mở cổng cho sinh viên đăng ký. \\
-\hline
-\code{close\_at} & \code{TIMESTAMP} & \code{NOT NULL, CHECK} & Thời điểm đóng cổng; bắt buộc \code{close\_at > open\_at}. \\
-\hline
-\code{min\_credits} & \code{SMALLINT} & \code{NOT NULL, CHECK} & Ngưỡng tín chỉ tối thiểu trong kỳ (\code{min\_credits >= 0}). \\
-\hline
-\code{max\_credits} & \code{SMALLINT} & \code{NOT NULL, CHECK} & Trần tín chỉ tối đa trong kỳ (\code{max\_credits >= min\_credits}). \\
-\hline
-\code{status} & \code{VARCHAR(20)} & \code{NOT NULL, DEFAULT 'DRAFT', CHECK} & Trạng thái vòng đời đợt (\code{'DRAFT'}, \code{'OPEN'}, \code{'CLOSED'}, \code{'FINALIZED'}). \\
-\hline
-\end{tabularx}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{Đặc tả bảng \code{courses} và \code{course\_prerequisites}}
-\label{tab:dd-courses}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{3.0cm}|L{2.4cm}|L{3.4cm}|Y|}
-\hline
-\theadrow \thcell{Tên bảng / Cột} & \thcell{Kiểu dữ liệu} & \thcell{Ràng buộc} & \thcell{Mô tả} \\
-\hline
-\multicolumn{4}{|l|}{\textbf{Bảng \code{courses}}} \\
-\hline
-\code{course\_id} & \code{VARCHAR(20)} & \code{PK, NOT NULL} & Mã học phần chuẩn của nhà trường (ví dụ: \code{IT3120}). \\
-\hline
-\code{course\_name} & \code{VARCHAR(150)} & \code{NOT NULL} & Tên đầy đủ của học phần. \\
-\hline
-\code{credits} & \code{SMALLINT} & \code{NOT NULL, CHECK} & Số tín chỉ của học phần (\code{credits > 0}). \\
-\hline
-\multicolumn{4}{|l|}{\textbf{Bảng \code{course\_prerequisites}}} \\
-\hline
-\code{course\_id} & \code{VARCHAR(20)} & \code{PK, FK, NOT NULL} & Mã học phần cần kiểm tra điều kiện; tham chiếu \code{courses}. \\
-\hline
-\code{prereq\_course\_id} & \code{VARCHAR(20)} & \code{PK, FK, NOT NULL, CHECK} & Mã học phần bắt buộc đạt trước; ràng buộc \code{course\_id <> prereq\_course\_id}. \\
-\hline
-\end{tabularx}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{Đặc tả bảng \code{academic\_records}}
-\label{tab:dd-records}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{2.8cm}|L{2.6cm}|L{3.2cm}|Y|}
-\hline
-\theadrow \thcell{Tên cột} & \thcell{Kiểu dữ liệu} & \thcell{Ràng buộc} & \thcell{Mô tả} \\
-\hline
-\code{record\_id} & \code{VARCHAR(30)} & \code{PK, NOT NULL} & Mã định danh bản ghi kết quả học tập. \\
-\hline
-\code{student\_id} & \code{VARCHAR(20)} & \code{FK, NOT NULL} & Sinh viên sở hữu kết quả; tham chiếu \code{students} (\code{ON DELETE CASCADE}). \\
-\hline
-\code{course\_id} & \code{VARCHAR(20)} & \code{FK, NOT NULL} & Học phần đã học; tham chiếu \code{courses} (\code{ON DELETE RESTRICT}). \\
-\hline
-\code{semester\_id} & \code{VARCHAR(20)} & \code{NOT NULL} & Học kỳ ghi nhận kết quả học phần đó. \\
-\hline
-\code{grade} & \code{DECIMAL(4,2)} & \code{NOT NULL, CHECK} & Điểm tổng kết thang 10 (\code{0.00 <= grade <= 10.00}). \\
-\hline
-\code{passed} & \code{BOOLEAN} & \code{NOT NULL} & Cờ đánh dấu đã đạt (\code{TRUE}) hay chưa đạt phục vụ kiểm tra tiên quyết. \\
-\hline
-\end{tabularx}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{Đặc tả bảng \code{class\_sections}}
-\label{tab:dd-sections}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{3.0cm}|L{2.5cm}|L{3.4cm}|Y|}
-\hline
-\theadrow \thcell{Tên cột} & \thcell{Kiểu dữ liệu} & \thcell{Ràng buộc} & \thcell{Mô tả} \\
-\hline
-\code{section\_id} & \code{VARCHAR(20)} & \code{PK, NOT NULL} & Mã lớp học phần duy nhất trong hệ thống (ví dụ: \code{152304}). \\
-\hline
-\code{period\_id} & \code{VARCHAR(20)} & \code{FK, NOT NULL} & Đợt đăng ký tổ chức lớp; tham chiếu \code{registration\_periods}. \\
-\hline
-\code{course\_id} & \code{VARCHAR(20)} & \code{FK, NOT NULL} & Học phần mà lớp triển khai; tham chiếu \code{courses}. \\
-\hline
-\code{approved\_by} & \code{VARCHAR(20)} & \code{FK, NULL} & Mã cán bộ phê duyệt giữ mở hoặc đóng lớp (\code{ON DELETE SET NULL}). \\
-\hline
-\code{instructor\_name} & \code{VARCHAR(100)} & \code{NOT NULL} & Họ tên giảng viên phụ trách giảng dạy lớp. \\
-\hline
-\code{min\_slots} & \code{SMALLINT} & \code{NOT NULL, CHECK} & Ngưỡng sĩ số tối thiểu để mở lớp (\code{min\_slots >= 0}). \\
-\hline
-\code{max\_slots} & \code{SMALLINT} & \code{NOT NULL, CHECK} & Sức chứa tối đa của lớp (\code{max\_slots >= min\_slots} và \code{max\_slots > 0}). \\
-\hline
-\code{enrolled\_count} & \code{SMALLINT} & \code{NOT NULL, DEFAULT 0, CHECK} & Số sinh viên đã đăng ký hợp lệ (\code{0 <= enrolled\_count <= max\_slots}). \\
-\hline
-\code{status} & \code{VARCHAR(20)} & \code{NOT NULL, DEFAULT 'OPEN', CHECK} & Trạng thái lớp (\code{'OPEN'}, \code{'CONFIRMED'}, \code{'CANCELLED'}). \\
-\hline
-\end{tabularx}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{Đặc tả bảng \code{schedule\_slots} và \code{registrations}}
-\label{tab:dd-registrations}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{2.9cm}|L{2.5cm}|L{3.4cm}|Y|}
-\hline
-\theadrow \thcell{Tên bảng / Cột} & \thcell{Kiểu dữ liệu} & \thcell{Ràng buộc} & \thcell{Mô tả} \\
-\hline
-\multicolumn{4}{|l|}{\textbf{Bảng \code{schedule\_slots}}} \\
-\hline
-\code{slot\_id} & \code{SERIAL} & \code{PK, NOT NULL} & Khóa chính tự tăng đại diện cho từng buổi học trong tuần của lớp. \\
-\hline
-\code{section\_id} & \code{VARCHAR(20)} & \code{FK, NOT NULL} & Lớp học phần sở hữu lịch; tham chiếu \code{class\_sections} (\code{ON DELETE CASCADE}). \\
-\hline
-\code{day\_of\_week} & \code{SMALLINT} & \code{NOT NULL, CHECK} & Thứ trong tuần (\code{2 <= day\_of\_week <= 8}, với 8 là Chủ nhật). \\
-\hline
-\code{start\_period} & \code{SMALLINT} & \code{NOT NULL, CHECK} & Tiết bắt đầu buổi học (\code{start\_period >= 1}). \\
-\hline
-\code{end\_period} & \code{SMALLINT} & \code{NOT NULL, CHECK} & Tiết kết thúc (\code{end\_period >= start\_period}). \\
-\hline
-\code{week\_pattern} & \code{VARCHAR(50)} & \code{NOT NULL} & Chuỗi biểu diễn các tuần học áp dụng (ví dụ: \code{25-32,34-41}). \\
-\hline
-\code{room} & \code{VARCHAR(30)} & \code{NOT NULL} & Mã phòng học hoặc giảng đường (ví dụ: \code{D9-301}). \\
-\hline
-\multicolumn{4}{|l|}{\textbf{Bảng \code{registrations}}} \\
-\hline
-\code{registration\_id} & \code{VARCHAR(30)} & \code{PK, NOT NULL} & Mã định danh duy nhất của phiếu đăng ký. \\
-\hline
-\code{student\_id} & \code{VARCHAR(20)} & \code{FK, NOT NULL} & Sinh viên thực hiện đăng ký; tham chiếu \code{students} (\code{ON DELETE RESTRICT}). \\
-\hline
-\code{section\_id} & \code{VARCHAR(20)} & \code{FK, NOT NULL} & Lớp học phần được đăng ký; tham chiếu \code{class\_sections} (\code{ON DELETE RESTRICT}). \\
-\hline
-\code{registered\_at} & \code{TIMESTAMP} & \code{NOT NULL, DEFAULT NOW} & Thời điểm hệ thống ghi nhận giao dịch thành công. \\
-\hline
-\code{status} & \code{VARCHAR(20)} & \code{NOT NULL, DEFAULT 'REGISTERED', CHECK} & Trạng thái phiếu (\code{'REGISTERED'}, \code{'DROPPED'}, \code{'CANCELLED'}). \\
+\code{registrations} & \code{registration\_id} & \code{student\_id}, \code{section\_id} & \code{registered\_at}, \code{status} (\code{REGISTERED/DROPPED/CANCELLED}). \\
 \hline
 \end{tabularx}
 \end{table}

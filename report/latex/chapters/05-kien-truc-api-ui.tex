@@ -38,33 +38,11 @@ Tách hai cổng giao diện độc lập, chấm dứt mã hóa TLS tại Rever
 \end{tabularx}
 \end{table}
 
-\subsection{Kiến trúc logic phân lớp và góc nhìn kiến trúc doanh nghiệp}
+\subsection{Kiến trúc logic phân lớp}
 
 Hình~\ref{fig:layered-arch} mô tả kiến trúc logic bốn tầng của hệ thống. Lựa chọn kiến trúc đơn khối mô-đun phù hợp với quy mô khoảng 10.000 sinh viên và 1.500--2.000 người dùng đồng thời, giúp thực thi giao dịch ACID chặt chẽ cho quy tắc sĩ số và đổi lớp an toàn mà không phát sinh chi phí phức tạp của giao dịch phân tán. Hạn chế về việc dùng chung tài nguyên máy chủ ứng dụng được kiểm soát bằng nhóm kết nối cơ sở dữ liệu, giới hạn lưu lượng tại Reverse Proxy và hệ thống chỉ mục tối ưu.
 
-\insertfig[0.92\textwidth]{lab-05/layered-architecture.png}{Sơ đồ kiến trúc logic phân lớp bốn tầng của hệ thống}{fig:layered-arch}
-
-Ở góc nhìn kiến trúc doanh nghiệp (Enterprise Architecture View) ba tầng gồm Nghiệp vụ, Ứng dụng và Dữ liệu (Hình~\ref{fig:ea-view}), ba dịch vụ ứng dụng cốt lõi ánh xạ chặt chẽ tới năm nhóm đối tượng dữ liệu như chỉ ra ở Bảng~\ref{tab:ea-data-map}.
-
-\insertfig[0.92\textwidth]{lab-05/ea-view-3-tang.png}{Mô hình kiến trúc doanh nghiệp ba tầng của hệ thống}{fig:ea-view}
-
-\begin{table}[htbp]
-\centering
-\caption{Ánh xạ giữa dịch vụ ứng dụng và đối tượng dữ liệu}
-\label{tab:ea-data-map}
-\small
-\begin{tabularx}{\textwidth}{|L{4.8cm}|Y|}
-\hline
-\theadrow \thcell{Dịch vụ ứng dụng} & \thcell{Đối tượng dữ liệu sử dụng} \\
-\hline
-\code{Registration Management} & Dữ liệu Sinh viên \& Học vụ, Dữ liệu Lớp học phần, Dữ liệu Phiếu đăng ký, Nhật ký kiểm toán \\
-\hline
-\code{Academic Rule Validation} & Dữ liệu Sinh viên \& Học vụ, Dữ liệu Học phần \& Lịch học, Dữ liệu Đợt đăng ký, Dữ liệu Lớp học phần \\
-\hline
-\code{Period \& Roster Management} & Dữ liệu Đợt đăng ký, Dữ liệu Lớp học phần, Dữ liệu Phiếu đăng ký, Nhật ký kiểm toán \\
-\hline
-\end{tabularx}
-\end{table}
+\insertfig[0.85\textwidth]{lab-05/layered-architecture.png}{Sơ đồ kiến trúc logic phân lớp bốn tầng của hệ thống}{fig:layered-arch}
 
 \subsection{Ma trận trách nhiệm tầng và thành phần}
 
@@ -104,125 +82,19 @@ Data Store & \code{Course Registration DB} & PostgreSQL DBMS & Lưu trữ lượ
 
 \subsection{Biểu đồ gói mã nguồn và hướng phụ thuộc}
 
-Ở mức tổ chức mã nguồn dịch vụ phía máy chủ, hệ thống chia thành bốn gói chính: \code{api} (bộ điều phối và đối tượng truyền dữ liệu), \code{application} (dịch vụ nghiệp vụ và sáu lớp quy tắc), \code{domain} (lõi thực thể miền và bốn giao diện kho lưu trữ) và \code{infrastructure} (cấu hình nhóm kết nối và bốn lớp cài đặt SQL). Hình~\ref{fig:package-dep} và Bảng~\ref{tab:dependency-rules} khẳng định cấu trúc phụ thuộc một chiều không chu trình tuân thủ nghiêm ngặt nguyên lý Đảo ngược phụ thuộc.
+Ở mức tổ chức mã nguồn dịch vụ phía máy chủ, hệ thống chia thành bốn gói chính: \code{api} (bộ điều phối và đối tượng truyền dữ liệu), \code{application} (dịch vụ nghiệp vụ và sáu lớp quy tắc), \code{domain} (lõi thực thể miền và bốn giao diện kho lưu trữ) và \code{infrastructure} (cấu hình nhóm kết nối và bốn lớp cài đặt SQL). Hình~\ref{fig:package-dep} khẳng định cấu trúc phụ thuộc một chiều không chu trình tuân thủ nghiêm ngặt nguyên lý Đảo ngược phụ thuộc: \code{Presentation} $\rightarrow$ \code{api} $\rightarrow$ \code{application} $\rightarrow$ \code{domain}, còn \code{infrastructure} phụ thuộc ngược vào \code{domain} để cài đặt bốn giao diện \code{I*Repository}.
 
-\insertfig[0.95\textwidth]{lab-05/package-dependency.png}{Biểu đồ gói mã nguồn và hướng phụ thuộc của dịch vụ máy chủ}{fig:package-dep}
+\insertfig[0.88\textwidth]{lab-05/package-dependency.png}{Biểu đồ gói mã nguồn và hướng phụ thuộc của dịch vụ máy chủ}{fig:package-dep}
 
-\begin{table}[htbp]
-\centering
-\caption{Giải thích các hướng phụ thuộc giữa tầng và gói mã nguồn}
-\label{tab:dependency-rules}
-\small
-\begin{tabularx}{\textwidth}{|L{4.2cm}|Y|}
-\hline
-\theadrow \thcell{Hướng phụ thuộc} & \thcell{Ý nghĩa kiến trúc và kiểm soát phụ thuộc} \\
-\hline
-\code{Presentation} $\rightarrow$ \code{api} & Giao tiếp một chiều qua HTTP/REST JSON; giao diện Web không truy cập trực tiếp tầng dịch vụ hay dữ liệu. \\
-\hline
-\code{api} $\rightarrow$ \code{application} \& \code{domain} & Bộ điều phối gọi dịch vụ kiểm tra quy chế hoặc thống kê và làm việc thông qua giao diện kho lưu trữ cùng thực thể miền. \\
-\hline
-\code{application} $\rightarrow$ \code{domain} & Toàn bộ quy tắc học vụ và xử lý chốt đợt vận hành thuần trên thực thể miền, thuận tiện kiểm thử đơn vị độc lập cơ sở dữ liệu. \\
-\hline
-\code{infrastructure} $\dashrightarrow$ \code{domain} & Tầng hạ tầng cài đặt ngược bốn giao diện \code{I*Repository} nằm trong \code{domain}; không tồn tại phụ thuộc ngược từ lõi nghiệp vụ xuống SQL. \\
-\hline
-\end{tabularx}
-\end{table}
+\subsection{Quyết định kiến trúc và kịch bản kiểm chứng}
 
-\subsection{Ma trận ánh xạ chức năng và khái niệm miền vào thành phần}
-
-Bảng~\ref{tab:func-comp-map} ánh xạ đầy đủ 12 chức năng hệ thống (F01--F12) và Bảng~\ref{tab:domain-comp-map} ánh xạ tám khái niệm miền vào các thành phần kiến trúc tương ứng. Khác với sự phân chia theo đối tượng dữ liệu của khái niệm miền, các thành phần kiến trúc được tổ chức theo ranh giới xử lý và bảo mật; do đó một thành phần như \code{Academic Rule Validation} phối hợp đồng thời bảy khái niệm miền để kiểm tra quy chế, còn thực thể \code{ClassSection} tham gia xuyên suốt cả ba thành phần nghiệp vụ.
-
-\begin{longtable}{|C{0.9cm}|L{3.2cm}|L{2.8cm}|L{3.4cm}|L{3.5cm}|}
-\caption{Ma trận ánh xạ chức năng hệ thống vào thành phần kiến trúc} \label{tab:func-comp-map} \\
-\hline
-\theadrow \thcell{Mã} & \thcell{Chức năng hệ thống} & \thcell{Presentation} & \thcell{Application / Business} & \thcell{Data Access} \\
-\hline
-\endfirsthead
-\hline
-\theadrow \thcell{Mã} & \thcell{Chức năng hệ thống} & \thcell{Presentation} & \thcell{Application / Business} & \thcell{Data Access} \\
-\hline
-\endhead
-\hline
-\endfoot
-F01 & Cấu hình đợt đăng ký & \code{Training Admin UI} & \code{Period \& Roster Management} & \code{Section \& Period Data Access} \\
-\hline
-F02 & Quản lý danh mục lớp mở & \code{Training Admin UI} & \code{Period \& Roster Management} & \code{Section \& Period Data Access} \\
-\hline
-F03 & Theo dõi tỷ lệ lấp đầy & \code{Training Admin UI} & \code{Period \& Roster Management} & \code{Section \& Period}, \code{Registration Data Access} \\
-\hline
-F04 & Đóng cổng và hủy lớp vắng & \code{Training Admin UI} & \code{Period \& Roster Management} & \code{Section \& Period}, \code{Registration Data Access} \\
-\hline
-F05 & Chốt chỉ đọc và xuất danh sách & \code{Training Admin UI} & \code{Period \& Roster Management} & \code{Section \& Period}, \code{Registration Data Access} \\
-\hline
-F06 & Tìm kiếm và lọc lớp mở & \code{Student Registration UI} & \code{Registration Management} & \code{Section \& Period Data Access} \\
-\hline
-F07 & Hiển thị chi tiết và chỗ trống & \code{Student Registration UI} & \code{Registration Management} & \code{Section \& Period Data Access} \\
-\hline
-F08 & Tổng hợp kết quả và TKB & \code{Student Registration UI} & \code{Registration Management} & \code{Registration}, \code{Section \& Period Data Access} \\
-\hline
-F09 & Kiểm tra hạn cổng và quy chế & \code{Student Registration UI} & \code{Academic Rule Validation} & \code{Student}, \code{Section \& Period}, \code{Registration Data Access} \\
-\hline
-F10 & Khóa, cập nhật sĩ số và lưu phiếu & \code{Student Registration UI} & \code{Registration Management}, \code{Academic Rule Validation} & \code{Section \& Period}, \code{Registration Data Access} \\
-\hline
-F11 & Hủy lớp và hoàn trả chỗ trống & \code{Student Registration UI} & \code{Registration Management}, \code{Academic Rule Validation} & \code{Section \& Period}, \code{Registration Data Access} \\
-\hline
-F12 & Đổi lớp bảo toàn lớp cũ & \code{Student Registration UI} & \code{Registration Management}, \code{Academic Rule Validation} & \code{Section \& Period}, \code{Registration Data Access} \\
-\hline
-\end{longtable}
-
-\begin{table}[htbp]
-\centering
-\caption{Ma trận ánh xạ khái niệm miền vào thành phần kiến trúc}
-\label{tab:domain-comp-map}
-\small
-\begin{tabularx}{\textwidth}{|L{3.2cm}|L{5.6cm}|Y|}
-\hline
-\theadrow \thcell{Khái niệm miền} & \thcell{Thành phần nghiệp vụ sử dụng} & \thcell{Thành phần truy xuất dữ liệu} \\
-\hline
-\code{Student} & \code{Registration Management}, \code{Academic Rule Validation} & \code{Student \& Academic Data Access} \\
-\hline
-\code{AcademicStaff} & \code{Period \& Roster Management} & \code{Student \& Academic Data Access} \\
-\hline
-\code{RegistrationPeriod} & \code{Period \& Roster Management}, \code{Academic Rule Validation} & \code{Section \& Period Data Access} \\
-\hline
-\code{Course} & \code{Academic Rule Validation}, \code{Registration Management} & \code{Section \& Period}, \code{Student \& Academic Data Access} \\
-\hline
-\code{AcademicRecord} & \code{Academic Rule Validation} & \code{Student \& Academic Data Access} \\
-\hline
-\code{ClassSection} & \code{Registration Management}, \code{Academic Rule Validation}, \code{Period \& Roster Management} & \code{Section \& Period Data Access} \\
-\hline
-\code{ScheduleSlot} & \code{Academic Rule Validation}, \code{Registration Management}, \code{Period \& Roster Management} & \code{Section \& Period Data Access} \\
-\hline
-\code{Registration} & \code{Registration Management}, \code{Academic Rule Validation}, \code{Period \& Roster Management} & \code{Registration Data Access} \\
-\hline
-\end{tabularx}
-\end{table}
-
-\subsection{Ghi chú quyết định kiến trúc và kịch bản kiểm chứng}
-
-Bảng~\ref{tab:adr-list} tổng hợp bốn quyết định kiến trúc (Architecture Decision Records -- ADR) cùng lý do lựa chọn, lợi ích và biện pháp kiểm soát hạn chế.
-
-\begin{longtable}{|C{1.2cm}|L{3.1cm}|L{3.1cm}|L{3.1cm}|L{3.3cm}|}
-\caption{Tổng hợp các ghi chú quyết định kiến trúc} \label{tab:adr-list} \\
-\hline
-\theadrow \thcell{Mã ADR} & \thcell{Quyết định} & \thcell{Lý do lựa chọn} & \thcell{Lợi ích} & \thcell{Hạn chế và kiểm soát} \\
-\hline
-\endfirsthead
-\hline
-\theadrow \thcell{Mã ADR} & \thcell{Quyết định} & \thcell{Lý do lựa chọn} & \thcell{Lợi ích} & \thcell{Hạn chế và kiểm soát} \\
-\hline
-\endhead
-\hline
-\endfoot
-ADR-01 & Kiến trúc phân lớp 4 tầng đơn khối mô-đun (\code{api}, \code{application}, \code{domain}, \code{infrastructure}). & Quy mô ~10.000 sinh viên và 1.500--2.000 CCU ưu tiên giao dịch ACID chặt chẽ hơn phân tán nhiều dịch vụ. & Triển khai gọn, dễ bảo đảm toàn vẹn giao dịch giữ chỗ và đổi lớp. & Chung tiến trình ứng dụng; kiểm soát bằng nhóm kết nối, chỉ mục DB và tách luồng đọc. \\
-\hline
-ADR-02 & Cập nhật sĩ số nguyên tử mức dòng trong giao dịch ACID kết hợp \code{CHECK} và Partial Unique Index. & Nếu chỉ đọc kiểm tra sĩ số ở tầng dịch vụ sẽ gây vượt sĩ số tối đa khi tranh chấp chỗ cuối. & Bảo đảm 0\% vượt sĩ số, chống gửi đúp và hoàn tác trọn vẹn khi đổi lớp lỗi. & Cạnh tranh khóa dòng ở lớp nóng; giảm thiểu bằng cập nhật duy nhất theo khóa chính và Rate Limiting. \\
-\hline
-ADR-03 & Áp dụng Strategy Pattern cho 6 quy tắc và DIP cho 4 giao diện kho lưu trữ. & Quy chế đào tạo có thể thay đổi theo học kỳ; tầng lưu trữ cần độc lập logic nghiệp vụ. & Thêm/sửa quy tắc đạt nguyên lý Đóng/Mở; dễ viết kiểm thử đơn vị giả lập. & Tăng số lớp và giao diện nhỏ; đổi lại tránh phình to lớp điều phối. \\
-\hline
-ADR-04 & Tách hai cổng giao diện, đặt Nginx Reverse Proxy (TLS + Rate Limiting) và cách ly PostgreSQL nội bộ. & Đáp ứng độ khả dụng $\ge 99\%$, phân quyền chặt hai vai trò và bảo vệ tải giờ mở cổng. & Chặn truy cập trực tiếp từ Internet tới cơ sở dữ liệu và điều tiết lưu lượng đột biến. & Phát sinh điểm cấu hình Reverse Proxy và quản lý chứng chỉ TLS. \\
-\hline
-\end{longtable}
+Các quyết định kiến trúc cốt lõi của hệ thống bao gồm:
+\begin{itemize}
+  \item \textbf{Đơn khối mô-đun bốn tầng:} Ưu tiên giao dịch ACID chặt chẽ cho quy mô ~10.000 sinh viên và 1.500--2.000 người dùng đồng thời; kiểm soát tải bằng nhóm kết nối và bảy chỉ mục B-Tree.
+  \item \textbf{Cập nhật sĩ số nguyên tử mức dòng:} Kết hợp câu lệnh cập nhật có điều kiện, ràng buộc \code{CHECK} và Partial Unique Index để bảo đảm 0\% vượt sĩ số tối đa và chống gửi đúp yêu cầu.
+  \item \textbf{Chiến lược quy chế và Đảo ngược phụ thuộc:} Tách sáu quy tắc qua \code{IRegistrationRule} (OCP) và cô lập tầng dữ liệu qua bốn giao diện \code{I*Repository} (DIP).
+  \item \textbf{Bảo mật và sẵn sàng:} Tách hai cổng giao diện, đặt Nginx Reverse Proxy xử lý TLS/Rate Limiting và cách ly PostgreSQL trong mạng nội bộ.
+\end{itemize}
 
 \textbf{Kịch bản kiểm chứng kiến trúc:} Khi sinh viên mã \code{20235001} gửi yêu cầu đăng ký lớp \code{152304} (học phần \code{IT3120}) trong đợt \code{20261\_D1}, yêu cầu đi qua HTTPS tới Nginx Reverse Proxy (kiểm soát Rate Limiting và giải mã TLS), chuyển tiếp tới \code{RegistrationController} để giải mã mã thông báo JWT xác thực vai trò \code{STUDENT} và nạp ngữ cảnh từ bốn kho lưu trữ. Tiếp theo, \code{RuleValidationService} chạy tuần tự sáu quy tắc theo chiến lược dừng sớm. Khi hợp lệ, \code{SqlSectionRepository} gọi \code{atomicIncrement\allowbreak Enrollment()} khóa mức dòng duy nhất trên bản ghi \code{152304}, tăng \code{enrolled\_count} thêm 1 nếu còn chỗ và lưu phiếu \code{REGISTERED} vào bảng \code{registrations} trong cùng giao dịch ACID, đồng thời ghi nhật ký kiểm toán và trả kết quả HTTP \code{201 Created} trong giới hạn $\le 3$ giây.
 

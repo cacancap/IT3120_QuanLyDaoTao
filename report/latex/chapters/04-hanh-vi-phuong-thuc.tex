@@ -3,100 +3,12 @@
 
 Chương này mô hình hóa hành vi động của hệ thống cho luồng nghiệp vụ trọng tâm Đăng ký lớp học phần (UC02) nhằm kiểm chứng sự nhất quán giữa đặc tả ca sử dụng ở Chương~\ref{chap:nghiep-vu-yeu-cau} và mô hình lớp thiết kế ở Chương~\ref{chap:cau-truc-du-lieu}. Trước hết, nhóm phân rã kịch bản tương tác chi tiết, dựng biểu đồ tuần tự và biểu đồ cộng tác trên cùng tập đối tượng và thông điệp. Tiếp theo, biểu đồ hoạt động phân làn và các biểu đồ máy trạng thái làm rõ luồng xử lý song song cùng vòng đời của ba thực thể lõi, trước khi hoàn tất đặc tả thuật toán chi tiết cho bốn phương thức nghiệp vụ cốt lõi.
 
-\section{Kịch bản ca sử dụng và Biểu đồ tuần tự}
+\section{Biểu đồ tuần tự}
 \label{sec:sequence}
 
-\subsection{Đặc tả kịch bản ca sử dụng Đăng ký lớp học phần}
+Chỉ những đối tượng trực tiếp trao đổi thông điệp trong kịch bản Đăng ký lớp học phần (UC02) được chọn làm đường sống (Lifeline) gồm \code{Student}, \code{RegistrationPage}, \code{RegistrationController}, \code{RuleValidationService}, \code{IRegistrationRule}, bốn giao diện \code{I*Repository} và \code{Registration}. Hình~\ref{fig:sequence-uc02} trình bày Biểu đồ tuần tự hoàn chỉnh với các khối \code{alt} xử lý rẽ nhánh ngoại lệ (lỗi dữ liệu, vi phạm quy chế \code{QT01}--\code{QT06}, hết chỗ \code{QT05}) và khối \code{loop} duyệt tập quy tắc học vụ.
 
-Với bối cảnh vận hành khoảng 10.000 sinh viên, 500 lớp học phần mỗi kỳ và tải cao điểm 1.500--2.000 người dùng đồng thời, kịch bản ca sử dụng Đăng ký lớp học phần phải bảo đảm thời gian phản hồi tối đa 3 giây và 0\% ca vượt quá sĩ số tối đa. Bảng~\ref{tab:uc02-scenario-main} và Bảng~\ref{tab:uc02-scenario-exc} đặc tả chi tiết luồng thành công chính cùng các luồng ngoại lệ gắn trực tiếp với từng lớp thiết kế.
-
-\begin{longtable}{|C{0.9cm}|L{2.8cm}|L{6.5cm}|L{4.2cm}|}
-\caption{Kịch bản thành công chính của ca sử dụng UC02} \label{tab:uc02-scenario-main} \\
-\hline
-\theadrow \thcell{Bước} & \thcell{Thành phần thực hiện} & \thcell{Mô tả hành động chi tiết} & \thcell{Phương thức thực thi} \\
-\hline
-\endfirsthead
-\hline
-\theadrow \thcell{Bước} & \thcell{Thành phần thực hiện} & \thcell{Mô tả hành động chi tiết} & \thcell{Phương thức thực thi} \\
-\hline
-\endhead
-\hline
-\endfoot
-1 & Sinh viên & Chọn lớp học phần mục tiêu còn chỗ trên màn hình tra cứu và bấm nút Đăng ký. & \code{RegistrationPage.\allowbreak onSubmitRegister()} \\
-\hline
-2 & \code{RegistrationPage} & Tiếp nhận sự kiện và chuyển tham số yêu cầu tới bộ điều phối phân hệ Sinh viên. & \code{RegistrationController.\allowbreak registerSection()} \\
-\hline
-3 & \code{RegistrationController} & Kiểm tra đầu vào và nạp bốn thành phần ngữ cảnh: đợt đăng ký, hồ sơ kèm lịch sử điểm, lớp mục tiêu và danh sách phiếu hiệu lực. & \code{findById()}, \code{findActiveByStudent\allowbreak AndPeriod()} \\
-\hline
-4 & \code{RegistrationController} & Đóng gói ngữ cảnh \code{ValidationContext} và gọi dịch vụ kiểm tra quy chế học vụ. & \code{RuleValidationService.\allowbreak validateRegistration()} \\
-\hline
-5 & \code{RuleValidationService} & Duyệt tuần tự sáu chiến lược quy tắc theo cơ chế dừng sớm (Fail-Fast): mở cổng, trùng môn, tiên quyết, tín chỉ, trùng lịch và sức chứa. & \code{IRegistrationRule.\allowbreak validate()} \\
-\hline
-6 & \code{RegistrationController} & Mở giao dịch ACID và cập nhật tăng sĩ số nguyên tử mức dòng tại cơ sở dữ liệu, trả về \code{true}. & \code{ISectionRepository.\allowbreak atomicIncrementEnrollment()} \\
-\hline
-7 & \code{RegistrationController} & Khởi tạo thực thể phiếu đăng ký mới ở trạng thái \code{REGISTERED} kèm dấu thời gian. & \code{\seqsplit{new Registration(...)}} \\
-\hline
-8 & \code{RegistrationController} & Lưu bền vững bản ghi phiếu đăng ký mới vào cơ sở dữ liệu và xác nhận hoàn tất giao dịch. & \code{IRegistrationRepository.save()} \\
-\hline
-9 & Hệ thống & Ghi nhật ký kiểm toán thao tác và đóng gói kết quả \code{ActionResult} thành công trả về lớp biên. & Ghi nhật ký \& \code{ActionResult} \\
-\hline
-10 & \code{RegistrationPage} & Hiển thị thông báo thành công, cập nhật chỗ trống lớp mở và làm mới lưới thời khóa biểu tuần. & \code{showResult()}, \code{renderTimetable()} \\
-\hline
-\end{longtable}
-
-\begin{table}[htbp]
-\centering
-\caption{Các luồng thay thế và ngoại lệ của kịch bản UC02}
-\label{tab:uc02-scenario-exc}
-\footnotesize
-\begin{tabularx}{\textwidth}{|C{1.0cm}|C{1.5cm}|L{3.5cm}|L{2.5cm}|Y|}
-\hline
-\theadrow \thcell{Mã} & \thcell{Điểm rẽ} & \thcell{Nguyên nhân} & \thcell{Mã lỗi} & \thcell{Cách xử lý và phản hồi} \\
-\hline
-E1 & Bước 3 & Không tìm thấy đợt, sinh viên hoặc lớp học phần trong cơ sở dữ liệu. & \code{ERR\_NOT\_FOUND} & Dừng luồng trước bước kiểm tra quy chế và báo dữ liệu không tồn tại. \\
-\hline
-E2 & Bước 5 & Đợt chưa mở, hết hạn mở cổng hoặc đã chốt chỉ đọc. & \code{QT01} / \code{QT08} & Dừng ngay không mở giao dịch ghi; báo hết hạn hoặc đã chốt danh sách. \\
-\hline
-E3 & Bước 5 & Vi phạm trùng học phần, thiếu tiên quyết, vượt trần tín chỉ hoặc trùng lịch học. & \code{QT06} / \code{QT02} / \code{QT03} / \code{QT04} & Dừng sớm theo chiến lược Fail-Fast, trả thông báo nêu rõ mã môn thiếu hoặc lớp bị trùng lịch. \\
-\hline
-E4 & Bước 5--6 & Lớp vừa hết chỗ đúng mili-giây xác nhận do tranh chấp chỗ cuối. & \code{QT05} & Rollback giao dịch ở bước 6 nếu có, giữ nguyên sĩ số và báo lớp đã hết chỗ. \\
-\hline
-E5 & Bước 8 & Gửi đúp hai yêu cầu giống hệt nhau chạm ràng buộc duy nhất tại cơ sở dữ liệu. & \code{QT06} & Bắt lỗi khóa duy nhất, rollback bước tăng sĩ số và trả mã lỗi trùng học phần. \\
-\hline
-E6 & Bước 6, 8 & Lỗi kết nối hoặc lỗi ghi cơ sở dữ liệu giữa giao dịch. & \code{ERR\_SYSTEM} & Rollback toàn phần bảo toàn sĩ số, ghi nhật ký kỹ thuật và báo thử lại sau. \\
-\hline
-\end{tabularx}
-\end{table}
-
-\subsection{Đối tượng tham gia và Biểu đồ tuần tự}
-
-Thay vì đưa toàn bộ các lớp trong hệ thống vào một sơ đồ, chỉ những đối tượng trực tiếp trao đổi thông điệp trong kịch bản UC02 được chọn làm đường sống (Lifeline) như Bảng~\ref{tab:seq-participants}. Hình~\ref{fig:sequence-uc02} trình bày Biểu đồ tuần tự (Sequence Diagram) hoàn chỉnh với các khối \code{alt} xử lý rẽ nhánh ngoại lệ và khối \code{loop} duyệt tập quy tắc học vụ.
-
-\begin{table}[htbp]
-\centering
-\caption{Danh sách đối tượng tham gia tương tác trong ca sử dụng UC02}
-\label{tab:seq-participants}
-\small
-\begin{tabularx}{\textwidth}{|L{4.0cm}|L{2.8cm}|Y|}
-\hline
-\theadrow \thcell{Đối tượng tham gia} & \thcell{Vai trò / Phân loại} & \thcell{Trách nhiệm trong tương tác} \\
-\hline
-\code{Student} & Actor & Khởi tạo thao tác chọn và gửi yêu cầu đăng ký lớp; tiếp nhận kết quả hoặc thông báo lỗi. \\
-\hline
-\code{RegistrationPage} & Boundary & Tiếp nhận sự kiện bấm đăng ký từ sinh viên, gọi Controller và cập nhật thời khóa biểu lên giao diện. \\
-\hline
-\code{RegistrationController} & Control & Điều phối nạp dữ liệu ngữ cảnh, gọi kiểm tra quy chế, giữ chỗ nguyên tử, khởi tạo và lưu phiếu. \\
-\hline
-\code{RuleValidationService} \& \code{IRegistrationRule} & Service / Interface & Đóng gói ngữ cảnh và thực thi đa hình tuần tự sáu quy tắc học vụ (QT01--QT06). \\
-\hline
-4 giao diện \code{I*Repository} & Repository Interfaces & Truy xuất dữ liệu miền, cập nhật tăng sĩ số nguyên tử và lưu bền vững phiếu đăng ký. \\
-\hline
-\code{Registration} & Entity & Được khởi tạo ở trạng thái \code{REGISTERED} khi toàn bộ quy tắc hợp lệ và giữ chỗ thành công. \\
-\hline
-\end{tabularx}
-\end{table}
-
-\insertfig[0.98\textwidth]{lab-04/uc02-dang-ky-sequence.png}{Biểu đồ tuần tự cho ca sử dụng Đăng ký lớp học phần}{fig:sequence-uc02}
+\insertfig[0.95\textwidth]{lab-04/uc02-dang-ky-sequence.png}{Biểu đồ tuần tự cho ca sử dụng Đăng ký lớp học phần}{fig:sequence-uc02}
 
 Kiểm tra đối chiếu tại Bảng~\ref{tab:seq-class-consistency} xác nhận 100\% thông điệp trên Biểu đồ tuần tự đều khớp chính xác với tên và tham số phương thức đã khai báo trong Biểu đồ lớp thiết kế ở Chương~\ref{chap:cau-truc-du-lieu}.
 
@@ -139,43 +51,9 @@ Kiểm tra đối chiếu tại Bảng~\ref{tab:seq-class-consistency} xác nh�
 \section{Biểu đồ cộng tác}
 \label{sec:communication}
 
-Biểu đồ cộng tác (Communication Diagram) biểu diễn cùng tập 10 đối tượng và 11 thông điệp với Biểu đồ tuần tự dưới góc nhìn cấu trúc liên kết và đánh số thứ tự phân cấp (Hình~\ref{fig:communication-uc02}, Bảng~\ref{tab:comm-messages}). Sơ đồ cho thấy rõ vai trò điểm điều phối trung tâm của \code{:RegistrationController} khi kết nối tới bốn kho lưu trữ, dịch vụ kiểm tra quy chế và thực thể \code{:Registration}, đồng thời xác nhận tính đóng gói của mẫu Chiến lược do lớp điều phối chỉ gọi gián tiếp tới \code{:IRegistrationRule} thông qua \code{:RuleValidationService}. Bên cạnh đó, việc \code{:ISectionRepository} và \code{:IRegistrationRepository} đều được gọi hai lần (một lần đọc ngữ cảnh và một lần ghi cập nhật) khẳng định nhu cầu bọc các bước 1.1.6--1.1.8 trong cùng một giao dịch ACID.
+Biểu đồ cộng tác (Communication Diagram) biểu diễn cùng tập 10 đối tượng và 11 thông điệp với Biểu đồ tuần tự dưới góc nhìn cấu trúc liên kết và đánh số thứ tự phân cấp từ \code{1} đến \code{1.1.8} (Hình~\ref{fig:communication-uc02}). Sơ đồ cho thấy rõ vai trò điểm điều phối trung tâm của \code{:RegistrationController} khi kết nối tới bốn kho lưu trữ, dịch vụ kiểm tra quy chế và thực thể \code{:Registration}, đồng thời xác nhận tính đóng gói của mẫu Chiến lược do lớp điều phối chỉ gọi gián tiếp tới \code{:IRegistrationRule} thông qua \code{:RuleValidationService}. Bên cạnh đó, việc \code{:ISectionRepository} và \code{:IRegistrationRepository} đều được gọi hai lần (một lần đọc ngữ cảnh và một lần ghi cập nhật) khẳng định nhu cầu bọc các bước \code{1.1.6}--\code{1.1.8} trong cùng một giao dịch ACID.
 
-\insertfig[0.95\textwidth]{lab-04/uc02-dang-ky-communication.png}{Biểu đồ cộng tác cho kịch bản Đăng ký lớp học phần}{fig:communication-uc02}
-
-\begin{table}[htbp]
-\centering
-\caption{Bảng đánh số phân cấp thông điệp trên Biểu đồ cộng tác}
-\label{tab:comm-messages}
-\footnotesize
-\begin{tabularx}{\textwidth}{|C{1.5cm}|L{4.8cm}|Y|}
-\hline
-\theadrow \thcell{Thứ tự} & \thcell{Liên kết (Gửi $\rightarrow$ Nhận)} & \thcell{Thông điệp} \\
-\hline
-1 & \code{Student} $\rightarrow$ \code{:RegistrationPage} & \code{\seqsplit{onSubmitRegister(studentId, sectionId, periodId)}} \\
-\hline
-1.1 & \code{:RegistrationPage} $\rightarrow$ \code{:RegistrationController} & \code{\seqsplit{registerSection(studentId, sectionId, periodId)}} \\
-\hline
-1.1.1 & \code{:RegistrationController} $\rightarrow$ \code{:IPeriodRepository} & \code{findById(periodId)} \\
-\hline
-1.1.2 & \code{:RegistrationController} $\rightarrow$ \code{:IStudentRepository} & \code{findById(studentId)} \\
-\hline
-1.1.3 & \code{:RegistrationController} $\rightarrow$ \code{:ISectionRepository} & \code{findById(sectionId)} \\
-\hline
-1.1.4 & \code{:RegistrationController} $\rightarrow$ \code{:IRegistrationRepository} & \code{\seqsplit{findActiveByStudentAndPeriod(studentId, periodId)}} \\
-\hline
-1.1.5 & \code{:RegistrationController} $\rightarrow$ \code{:RuleValidationService} & \code{validateRegistration(ctx)} \\
-\hline
-1.1.5.1 & \code{:RuleValidationService} $\rightarrow$ \code{:IRegistrationRule} & \code{*[QT01..QT06] validate(ctx)} \\
-\hline
-1.1.6 & \code{:RegistrationController} $\rightarrow$ \code{:ISectionRepository} & \code{[valid] atomicIncrementEnrollment(sectionId)} \\
-\hline
-1.1.7 & \code{:RegistrationController} $\rightarrow$ \code{:Registration} & \code{\seqsplit{[updated] <<create>> new(student, targetSection, REGISTERED)}} \\
-\hline
-1.1.8 & \code{:RegistrationController} $\rightarrow$ \code{:IRegistrationRepository} & \code{[updated] save(registration)} \\
-\hline
-\end{tabularx}
-\end{table}
+\insertfig[0.92\textwidth]{lab-04/uc02-dang-ky-communication.png}{Biểu đồ cộng tác cho kịch bản Đăng ký lớp học phần}{fig:communication-uc02}
 
 \section{Biểu đồ hoạt động}
 \label{sec:activity}
@@ -262,29 +140,7 @@ Dưới đây là đặc tả chi tiết hợp đồng và thuật toán xử l�
 
 \subsubsection{Phương thức RegistrationController.registerSection()}
 
-\begin{table}[htbp]
-\centering
-\caption{Đặc tả phương thức \code{RegistrationController.registerSection()}}
-\label{tab:method-register}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{3.6cm}|Y|}
-\hline
-\theadrow \thcell{Hạng mục} & \thcell{Nội dung đặc tả chi tiết} \\
-\hline
-Chữ ký phương thức & \code{+ registerSection(studentId: String, sectionId: String, periodId: String): ActionResult} \\
-\hline
-Trách nhiệm & Điều phối trọn vẹn giao dịch đăng ký: nạp ngữ cảnh, kiểm tra sáu quy chế học vụ, giữ chỗ nguyên tử, lưu phiếu mới và ghi nhật ký kiểm toán. \\
-\hline
-Tham số đầu vào & \code{studentId}: mã sinh viên; \code{sectionId}: mã lớp mục tiêu; \code{periodId}: mã đợt hiện hành. \\
-\hline
-Giá trị trả về & Đối tượng \code{ActionResult(success, code, message, data)} phản hồi về \code{RegistrationPage}. \\
-\hline
-Tiền điều kiện & Các chuỗi đầu vào khác rỗng; sinh viên đã xác thực phiên đăng nhập hợp lệ. \\
-\hline
-Hậu điều kiện & Thành công: \code{enrolled\_count} tăng thêm 1 và một bản ghi \code{REGISTERED} được lưu bền vững. Thất bại: hoàn tác toàn bộ thay đổi ở tầng dữ liệu. \\
-\hline
-\end{tabularx}
-\end{table}
+Phương thức \code{registerSection(studentId, sectionId, periodId): ActionResult} điều phối trọn vẹn giao dịch đăng ký: nạp ngữ cảnh, kiểm tra sáu quy chế học vụ, giữ chỗ nguyên tử, lưu phiếu mới và ghi nhật ký kiểm toán.
 
 \begin{vcodebox}
 METHOD registerSection(studentId, sectionId, periodId):
@@ -321,27 +177,7 @@ METHOD registerSection(studentId, sectionId, periodId):
 
 \subsubsection{Phương thức RuleValidationService.validateRegistration()}
 
-\begin{table}[htbp]
-\centering
-\caption{Đặc tả phương thức \code{RuleValidationService.validateRegistration()}}
-\label{tab:method-validate}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{3.6cm}|Y|}
-\hline
-\theadrow \thcell{Hạng mục} & \thcell{Nội dung đặc tả chi tiết} \\
-\hline
-Chữ ký phương thức & \code{+ validateRegistration(ctx: ValidationContext): ValidationResult} \\
-\hline
-Trách nhiệm & Duyệt tuần tự tập quy chế đăng ký qua giao diện \code{IRegistrationRule} theo chiến lược dừng sớm khi phát hiện vi phạm đầu tiên. \\
-\hline
-Tham số đầu vào & \code{ctx}: ngữ cảnh chứa thông tin sinh viên, đợt, lớp mục tiêu, danh sách phiếu đang giữ và thời điểm gửi. \\
-\hline
-Giá trị trả về & \code{ValidationResult(valid, errorCode, message)} mang kết quả hợp lệ hoặc mã quy chế vi phạm đầu tiên. \\
-\hline
-Tiền và Hậu điều kiện & \code{ctx} đủ trường bắt buộc; phương thức thuần túy đọc và kiểm tra, không làm thay đổi trạng thái các thực thể miền. \\
-\hline
-\end{tabularx}
-\end{table}
+Phương thức \code{validateRegistration(ctx: ValidationContext): ValidationResult} duyệt tuần tự tập quy chế đăng ký qua giao diện \code{IRegistrationRule} theo chiến lược dừng sớm khi phát hiện vi phạm đầu tiên, bảo đảm thuần túy đọc và không làm thay đổi trạng thái các thực thể miền.
 
 \begin{vcodebox}
 METHOD validateRegistration(ctx):
@@ -356,27 +192,7 @@ METHOD validateRegistration(ctx):
 
 \subsubsection{Phương thức ClassSection.hasScheduleConflict()}
 
-\begin{table}[htbp]
-\centering
-\caption{Đặc tả phương thức \code{ClassSection.hasScheduleConflict()}}
-\label{tab:method-conflict}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{3.6cm}|Y|}
-\hline
-\theadrow \thcell{Hạng mục} & \thcell{Nội dung đặc tả chi tiết} \\
-\hline
-Chữ ký phương thức & \code{+ hasScheduleConflict(other: ClassSection): boolean} \\
-\hline
-Trách nhiệm & Kiểm tra hai lớp học phần có giao nhau về thứ, tiết học và tuần học hay không theo nguyên lý chuyên gia thông tin. \\
-\hline
-Tham số đầu vào & \code{other}: đối tượng \code{ClassSection} thuộc danh sách lớp sinh viên đã đăng ký hợp lệ. \\
-\hline
-Giá trị trả về & \code{true} nếu tồn tại ít nhất một cặp buổi học xung đột; \code{false} nếu hoàn toàn không trùng lịch. \\
-\hline
-Tiền và Hậu điều kiện & Danh sách \code{scheduleSlots} của hai lớp đã được nạp đầy đủ; không làm thay đổi trạng thái đối tượng. \\
-\hline
-\end{tabularx}
-\end{table}
+Phương thức \code{hasScheduleConflict(other: ClassSection): boolean} kiểm tra hai lớp học phần có giao nhau về thứ, tiết học và tuần học hay không theo nguyên lý chuyên gia thông tin.
 
 \begin{vcodebox}
 METHOD ClassSection.hasScheduleConflict(other):
@@ -402,27 +218,7 @@ METHOD ScheduleSlot.conflictsWith(other):
 
 \subsubsection{Phương thức SqlSectionRepository.atomicIncrementEnrollment()}
 
-\begin{table}[htbp]
-\centering
-\caption{Đặc tả phương thức \code{SqlSectionRepository.atomicIncrementEnrollment()}}
-\label{tab:method-atomic}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{3.6cm}|Y|}
-\hline
-\theadrow \thcell{Hạng mục} & \thcell{Nội dung đặc tả chi tiết} \\
-\hline
-Chữ ký phương thức & \code{+ atomicIncrementEnrollment(sectionId: String): boolean} \\
-\hline
-Trách nhiệm & Tăng \code{enrolled\_count} thêm 1 đơn vị một cách nguyên tử trực tiếp tại tầng cơ sở dữ liệu với điều kiện lớp đang mở và còn chỗ, triệt tiêu tranh chấp đồng thời. \\
-\hline
-Tham số đầu vào & \code{sectionId}: mã lớp học phần cần giữ chỗ. \\
-\hline
-Giá trị trả về & \code{true} nếu cập nhật thành công đúng một bản ghi; \code{false} nếu lớp vừa hết chỗ hoặc đã bị đóng. \\
-\hline
-Tiền và Hậu điều kiện & Nằm trong cùng giao dịch ACID với bước lưu phiếu; luôn bảo toàn bất biến \code{enrolled\_count <= max\_slots}. \\
-\hline
-\end{tabularx}
-\end{table}
+Phương thức \code{atomicIncrementEnrollment(sectionId: String): boolean} tăng \code{enrolled\_count} thêm 1 đơn vị một cách nguyên tử trực tiếp tại tầng cơ sở dữ liệu với điều kiện lớp đang mở và còn chỗ, triệt tiêu tranh chấp đồng thời trong cùng giao dịch ACID với bước lưu phiếu.
 
 \begin{vcodebox}
 UPDATE class_sections
