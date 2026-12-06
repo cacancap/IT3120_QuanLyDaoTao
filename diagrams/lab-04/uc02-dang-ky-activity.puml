@@ -38,7 +38,7 @@ repeat
         :Cập nhật danh sách lớp đã đăng ký\n& Thời khóa biểu cá nhân (F08);
       end fork
       |#EBF5FB|Sinh viên|
-      #ECFDF5:Nhận thông báo thành công &\nxem Thời khóa biểu mới;
+      :Nhận thông báo thành công &\nxem Thời khóa biểu mới;
       stop
     endif
   endif

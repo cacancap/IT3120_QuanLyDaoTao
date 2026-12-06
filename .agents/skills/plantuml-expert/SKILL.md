@@ -109,7 +109,7 @@ start
 |#E8F8F5|Hệ thống (Controller / Service)|
 :Kiểm tra thời gian mở cổng đăng ký (QT01);
 if (Đợt đăng ký đang mở?) then (không)
-  #Pink:Báo lỗi ngoài thời hạn đăng ký;
+  :Báo lỗi ngoài thời hạn đăng ký;
   |Sinh viên|
   :Xem thông báo từ chối;
   stop
@@ -122,7 +122,7 @@ endif
 :Kiểm tra trùng lịch học (QT04);
 
 if (Đáp ứng mọi điều kiện quy chế?) then (không)
-  #Pink:Báo lỗi vi phạm quy tắc tương ứng;
+  :Báo lỗi vi phạm quy tắc tương ứng;
   |Sinh viên|
   :Xem chi tiết lỗi và điều chỉnh lựa chọn;
   stop
@@ -131,14 +131,14 @@ endif
 
 :Khóa và kiểm tra sĩ số lớp còn chỗ (QT05);
 if (Còn chỗ trống?) then (không)
-  #Pink:Báo lỗi lớp đã đầy sĩ số tối đa;
+  :Báo lỗi lớp đã đầy sĩ số tối đa;
   |Sinh viên|
   :Chọn lớp học phần khác thay thế;
   stop
 else (có)
   :Tăng sĩ số lớp và lưu phiếu đăng ký (REGISTERED);
   |Sinh viên|
-  #PaleGreen:Nhận xác nhận và xem TKB cập nhật;
+  :Nhận xác nhận và xem TKB cập nhật;
   stop
 endif
 @enduml
