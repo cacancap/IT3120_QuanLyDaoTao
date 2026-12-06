@@ -54,6 +54,7 @@
 | `Registration` | `[*]` $\rightarrow$ `REGISTERED` | `registerSection()` (`Sinh viên`) | Thỏa mãn `QT01`–`QT06` và giữ chỗ nguyên tử thành công | Khởi tạo phiếu, ghi nhận `registeredAt` |
 | `Registration` | `REGISTERED` $\rightarrow$ `DROPPED` | `dropSection()` / `switchSection()` (`Sinh viên`) | `period.isOpen(now) == true` (`QT01`) | Gọi `markAsDropped()`, giảm sĩ số lớp cũ (`QT07`) |
 | `Registration` | `REGISTERED` $\rightarrow$ `CANCELLED` | `closeSectionAndCancelRegistrations()` (`Cán bộ Phòng Đào tạo`) | Đợt ở trạng thái `CLOSED` và lớp bị quyết định đóng (`UC09`) | Gọi `markAsCancelledByAdmin()` hàng loạt |
+| `Registration` | `REGISTERED` $\rightarrow$ `[*]` *(khóa chỉ đọc)* | `finalizePeriod()` (`Cán bộ Phòng Đào tạo`) | Đợt chuyển `FINALIZED` (`UC09`) | Cố định phiếu ở chế độ chỉ đọc để xuất danh sách chính thức theo `QT08` |
 | `ClassSection` | `OPEN` $\rightarrow$ `CONFIRMED` | Chốt đợt / `confirmSectionKeepOpen()` (`Cán bộ Phòng Đào tạo`) | Đạt `enrolledCount >= minSlots` hoặc được cán bộ phê duyệt giữ mở (`UC09`) | Gọi `confirmOpen()`, lưu vết phê duyệt (`NFR07`) |
 | `ClassSection` | `OPEN` $\rightarrow$ `CANCELLED` | `closeSectionAndCancelRegistrations()` (`Cán bộ Phòng Đào tạo`) | `isUnderEnrolled() == true` và đợt đã `CLOSED` (`UC09`) | Gọi `cancelSection()`, hủy toàn bộ phiếu `REGISTERED` thuộc lớp |
 | `RegistrationPeriod` | `DRAFT` $\rightarrow$ `OPEN` | Thời gian hệ thống / kích hoạt mở (`Hệ thống` / `Cán bộ Phòng Đào tạo`) | `openAt <= now <= closeAt` | Mở cổng tiếp nhận `UC02`, `UC04` |
@@ -118,6 +119,8 @@ METHOD registerSection(studentId, sectionId, periodId):
    auditLog.record("REGISTER_SECTION", studentId, sectionId, savedReg.getRegistrationId())  // NFR07
    RETURN ActionResult(true, "SUCCESS", "Đăng ký lớp học phần thành công", savedReg)
 ```
+
+*(Ghi chú: Lời gọi khởi tạo đầy đủ `new Registration(generateId(), student, targetSection, LocalDateTime.now(), REGISTERED)` tự sinh mã định danh `registrationId` và dấu thời gian `registeredAt`, tương ứng với dạng viết gọn `new(student, targetSection, REGISTERED)` trên Sequence/Communication Diagram và Bảng 4.2.)*
 
 **Xử lý ngoại lệ:**
 * Bắt `DuplicateKeyException` từ ràng buộc `uq_registrations_active_student_section` (trường hợp sinh viên gửi đúp hai yêu cầu giống hệt nhau trong cùng mili-giây) $\rightarrow$ `ROLLBACK` giao dịch (hoàn tác bước tăng sĩ số) và trả về mã `"QT06"`.
