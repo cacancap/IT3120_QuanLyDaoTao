@@ -1,0 +1,69 @@
+name: Render PlantUML Diagrams
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'diagrams/**/*.puml'
+      - '.github/workflows/render-plantuml.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-plantuml-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render-diagrams:
+    name: Render .puml to renders/*.png
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Graphviz and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y graphviz fonts-liberation fonts-dejavu-core
+          java -version
+          dot -V
+
+      - name: Download latest PlantUML
+        run: |
+          curl -fsSL -L -o /tmp/plantuml.jar \
+            https://github.com/plantuml/plantuml/releases/latest/download/plantuml.jar
+          java -jar /tmp/plantuml.jar -version
+
+      - name: Render all PlantUML diagrams
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r -d '' file; do
+            rel_dir="$(dirname "${file#diagrams/}")"
+            if [ "$rel_dir" = "." ]; then
+              abs_target_dir="$PWD/renders"
+            else
+              abs_target_dir="$PWD/renders/$rel_dir"
+            fi
+            mkdir -p "$abs_target_dir"
+            echo "Rendering $file -> $abs_target_dir"
+            java -Djava.awt.headless=true -jar /tmp/plantuml.jar -charset UTF-8 -tpng -o "$abs_target_dir" "$file"
+            count=$((count + 1))
+          done < <(find diagrams -type f -name '*.puml' -print0 | sort -z)
+          echo "Successfully rendered $count PlantUML diagram(s)."
+
+      - name: Commit and push rendered PNGs
+        run: |
+          if [ -n "$(git status --porcelain renders/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add renders/
+            git commit -m "chore(renders): auto-render PlantUML diagrams [skip ci]"
+            git push
+          else
+            echo "No changes in renders/ to commit."
+          fi
