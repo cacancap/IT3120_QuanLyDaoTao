@@ -34,11 +34,25 @@ public class SqlPeriodRepository implements IPeriodRepository {
 
     @Override
     public Optional<RegistrationPeriod> findById(String periodId) {
+        return findPeriod(periodId, "");
+    }
+
+    @Override
+    public Optional<RegistrationPeriod> findByIdForUpdate(String periodId) {
+        return findPeriod(periodId, " FOR UPDATE");
+    }
+
+    @Override
+    public Optional<RegistrationPeriod> findByIdForShare(String periodId) {
+        return findPeriod(periodId, " FOR SHARE");
+    }
+
+    private Optional<RegistrationPeriod> findPeriod(String periodId, String lockClause) {
         String sql = """
                 SELECT period_id, staff_id, semester_id, open_at, close_at, min_credits, max_credits, status
                 FROM registration_periods
                 WHERE period_id = :periodId
-                """;
+                """ + lockClause;
         List<RegistrationPeriod> list = jdbc.query(sql, new MapSqlParameterSource("periodId", periodId), PERIOD_MAPPER);
         return list.stream().findFirst();
     }

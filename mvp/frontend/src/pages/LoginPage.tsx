@@ -91,7 +91,9 @@ export function LoginPage() {
             </label>
             <input
               id="userId"
+              name="userId"
               type="text"
+              autoComplete="username"
               required
               value={userId}
               onChange={(e) => setUserId(e.target.value)}
@@ -106,7 +108,9 @@ export function LoginPage() {
             </label>
             <input
               id="password"
+              name="password"
               type="password"
+              autoComplete="current-password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}

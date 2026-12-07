@@ -200,6 +200,24 @@ public class SqlRegistrationRepository implements IRegistrationRepository {
     }
 
     @Override
+    public boolean markAsDroppedIfActive(String registrationId, LocalDateTime updatedAt) {
+        String sql = """
+                UPDATE registrations
+                SET status = 'DROPPED',
+                    updated_at = :updatedAt
+                WHERE registration_id = :registrationId
+                  AND status = 'REGISTERED'
+                """;
+        int updated = jdbc.update(
+                sql,
+                new MapSqlParameterSource()
+                        .addValue("registrationId", registrationId)
+                        .addValue("updatedAt", Timestamp.valueOf(updatedAt))
+        );
+        return updated == 1;
+    }
+
+    @Override
     public int batchUpdateStatusBySection(String sectionId, RegistrationStatus status) {
         String sql = """
                 UPDATE registrations

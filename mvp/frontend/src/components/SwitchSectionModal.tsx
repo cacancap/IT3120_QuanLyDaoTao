@@ -1,16 +1,28 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AlertTriangle, ArrowLeftRight, Loader2, ShieldCheck, Trash2, X } from 'lucide-react';
 import { ApiError } from '../api/client';
 import { searchSections } from '../api/studentApi';
-import type { RegistrationDTO, SectionDTO } from '../types/api';
+import type { SectionDTO } from '../types/api';
 import { RuleAlertBanner } from './RuleAlertBanner';
+
+export interface SectionActionTarget {
+  sectionId: string;
+  courseId: string;
+  courseName: string;
+  credits: number;
+  remainingCreditsIfDropped: number;
+  minCredits: number;
+  dropBelowMinCredits: boolean;
+  dropWarningMessage: string | null;
+}
 
 interface SwitchSectionModalProps {
   isOpen: boolean;
   periodId: string;
-  oldRegistration: RegistrationDTO | null;
+  oldRegistration: SectionActionTarget | null;
   onClose: () => void;
   onConfirmSwitch: (oldSectionId: string, newSectionId: string) => Promise<void>;
+  onSyncAfterFailure?: () => Promise<void>;
 }
 
 export function SwitchSectionModal({
@@ -19,45 +31,36 @@ export function SwitchSectionModal({
   oldRegistration,
   onClose,
   onConfirmSwitch,
+  onSyncAfterFailure,
 }: SwitchSectionModalProps) {
   const [candidates, setCandidates] = useState<SectionDTO[]>([]);
   const [loading, setLoading] = useState(false);
   const [submittingId, setSubmittingId] = useState<string | null>(null);
   const [errorBanner, setErrorBanner] = useState<{ code?: string; message: string } | null>(null);
 
+  const loadCandidates = useCallback(async () => {
+    if (!isOpen || !oldRegistration) {
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await searchSections(periodId, '', false, oldRegistration.sectionId);
+      setCandidates(res.data);
+    } catch (err) {
+      const msg = err instanceof ApiError ? err.message : 'Không thể tải danh sách lớp cùng học phần.';
+      setErrorBanner({ code: err instanceof ApiError ? err.code : 'ERR_SYSTEM', message: msg });
+    } finally {
+      setLoading(false);
+    }
+  }, [isOpen, periodId, oldRegistration]);
+
   useEffect(() => {
     if (!isOpen || !oldRegistration) {
       return;
     }
-    let cancelled = false;
-    setLoading(true);
     setErrorBanner(null);
-
-    searchSections(periodId, oldRegistration.courseId, false)
-      .then((res) => {
-        if (!cancelled) {
-          const sameCourseAlternatives = res.data.filter(
-            (s) => s.courseId === oldRegistration.courseId && s.sectionId !== oldRegistration.sectionId
-          );
-          setCandidates(sameCourseAlternatives);
-        }
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          const msg = err instanceof ApiError ? err.message : 'Không thể tải danh sách lớp cùng học phần.';
-          setErrorBanner({ code: err instanceof ApiError ? err.code : 'ERR_SYSTEM', message: msg });
-        }
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setLoading(false);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [isOpen, periodId, oldRegistration]);
+    loadCandidates();
+  }, [isOpen, oldRegistration, loadCandidates]);
 
   if (!isOpen || !oldRegistration) {
     return null;
@@ -75,6 +78,7 @@ export function SwitchSectionModal({
       } else {
         setErrorBanner({ code: 'ERR_SYSTEM', message: 'Không thể đổi lớp học phần.' });
       }
+      await Promise.all([loadCandidates(), onSyncAfterFailure?.()]);
     } finally {
       setSubmittingId(null);
     }
@@ -100,6 +104,7 @@ export function SwitchSectionModal({
           <button
             type="button"
             onClick={onClose}
+            aria-label="Đóng"
             className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
           >
             <X className="h-5 w-5" />
@@ -134,7 +139,7 @@ export function SwitchSectionModal({
           ) : (
             <div className="max-h-80 space-y-2.5 overflow-y-auto pr-1">
               {candidates.map((sec) => {
-                const isFull = sec.remainingSlots <= 0;
+                const isFull = sec.full;
                 const isBusy = submittingId === sec.sectionId;
                 return (
                   <div
@@ -164,6 +169,11 @@ export function SwitchSectionModal({
                           </p>
                         ))}
                       </div>
+                      {sec.blockCode && sec.blockReason && (
+                        <p className="text-xs font-medium text-red-700">
+                          [{sec.blockCode}] {sec.blockReason}
+                        </p>
+                      )}
                     </div>
 
                     <button
@@ -171,14 +181,18 @@ export function SwitchSectionModal({
                       disabled={submittingId !== null}
                       onClick={() => handleSelect(sec.sectionId)}
                       className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
-                        isFull
+                        !sec.canSwitchFromSameCourse
                           ? 'border border-slate-300 bg-slate-100 text-slate-600 hover:bg-slate-200'
                           : 'bg-blue-600 text-white hover:bg-blue-700'
                       } disabled:opacity-50`}
-                      title={isFull ? 'Thử đổi để kiểm chứng rollback an toàn QT05/QT07' : 'Chuyển sang lớp này'}
+                      title={
+                        sec.blockReason
+                          ? `${sec.blockReason} (Bấm để kiểm chứng phản hồi máy chủ)`
+                          : 'Chuyển sang lớp này'
+                      }
                     >
                       {isBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ArrowLeftRight className="h-3.5 w-3.5" />}
-                      {isFull ? 'Thử đổi (Đầy)' : 'Đổi sang lớp này'}
+                      {isFull ? 'Thử đổi (Đầy)' : !sec.canSwitchFromSameCourse && sec.blockCode ? `Thử đổi (${sec.blockCode})` : 'Đổi sang lớp này'}
                     </button>
                   </div>
                 );
@@ -203,9 +217,7 @@ export function SwitchSectionModal({
 
 interface DropConfirmModalProps {
   isOpen: boolean;
-  registration: RegistrationDTO | null;
-  currentTotalCredits: number;
-  minCredits: number;
+  registration: SectionActionTarget | null;
   onClose: () => void;
   onConfirmDrop: (sectionId: string) => Promise<void>;
 }
@@ -213,8 +225,6 @@ interface DropConfirmModalProps {
 export function DropConfirmModal({
   isOpen,
   registration,
-  currentTotalCredits,
-  minCredits,
   onClose,
   onConfirmDrop,
 }: DropConfirmModalProps) {
@@ -224,8 +234,8 @@ export function DropConfirmModal({
     return null;
   }
 
-  const remainingCredits = Math.max(0, currentTotalCredits - registration.credits);
-  const willDropBelowMin = remainingCredits < minCredits;
+  const remainingCredits = registration.remainingCreditsIfDropped;
+  const willDropBelowMin = registration.dropBelowMinCredits;
 
   const handleConfirm = async () => {
     setSubmitting(true);
@@ -250,6 +260,7 @@ export function DropConfirmModal({
           <button
             type="button"
             onClick={onClose}
+            aria-label="Đóng"
             className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
           >
             <X className="h-5 w-5" />
@@ -266,14 +277,14 @@ export function DropConfirmModal({
           </p>
 
           <div className="rounded-xl bg-slate-50 p-3 text-xs text-slate-600">
-            Tổng tín chỉ sau khi hủy: <strong className="text-slate-900">{remainingCredits} TC</strong> (yêu cầu tối thiểu: {minCredits} TC)
+            Tổng tín chỉ sau khi hủy: <strong className="text-slate-900">{remainingCredits} TC</strong> (yêu cầu tối thiểu: {registration.minCredits} TC)
           </div>
 
-          {willDropBelowMin && (
+          {willDropBelowMin && registration.dropWarningMessage && (
             <div className="flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
               <p>
-                <strong>Cảnh báo mềm (QT03):</strong> Tổng tín chỉ còn lại ({remainingCredits} TC) sẽ thấp hơn mức tối thiểu ({minCredits} TC). Hệ thống vẫn cho phép hủy trong thời gian mở đợt để bạn chủ động sắp xếp lại lịch, nhưng hãy đăng ký bù trước khi đóng đợt.
+                <strong>Cảnh báo mềm (QT03):</strong> {registration.dropWarningMessage}
               </p>
             </div>
           )}

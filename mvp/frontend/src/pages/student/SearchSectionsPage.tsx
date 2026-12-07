@@ -1,4 +1,4 @@
-import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeftRight,
   CheckCircle2,
@@ -12,13 +12,24 @@ import {
 import { ApiError } from '../../api/client';
 import { dropSection, registerSection, searchSections, switchSection } from '../../api/studentApi';
 import { usePortal } from '../../components/PortalLayout';
-import { DropConfirmModal, SwitchSectionModal } from '../../components/SwitchSectionModal';
-import { useAuth } from '../../context/AuthContext';
-import type { RegistrationDTO, SectionDTO } from '../../types/api';
+import { DropConfirmModal, type SectionActionTarget, SwitchSectionModal } from '../../components/SwitchSectionModal';
+import type { SectionDTO } from '../../types/api';
+
+function toActionTarget(sec: SectionDTO): SectionActionTarget {
+  return {
+    sectionId: sec.sectionId,
+    courseId: sec.courseId,
+    courseName: sec.courseName,
+    credits: sec.credits,
+    remainingCreditsIfDropped: sec.remainingCreditsIfDropped,
+    minCredits: sec.periodMinCredits,
+    dropBelowMinCredits: sec.dropBelowMinCredits,
+    dropWarningMessage: sec.dropWarningMessage,
+  };
+}
 
 export function SearchSectionsPage() {
-  const { user } = useAuth();
-  const { selectedPeriodId, selectedPeriod, timetable, refreshTimetable, setBanner } = usePortal();
+  const { selectedPeriodId, selectedPeriod, refreshTimetable, setBanner } = usePortal();
 
   const [keyword, setKeyword] = useState('');
   const [onlyAvailable, setOnlyAvailable] = useState(false);
@@ -26,32 +37,54 @@ export function SearchSectionsPage() {
   const [loading, setLoading] = useState(false);
   const [busySectionId, setBusySectionId] = useState<string | null>(null);
 
-  const [switchTargetReg, setSwitchTargetReg] = useState<RegistrationDTO | null>(null);
-  const [dropTargetReg, setDropTargetReg] = useState<RegistrationDTO | null>(null);
-
-  const loadSections = useCallback(async () => {
-    if (!selectedPeriodId) {
-      return;
-    }
-    setLoading(true);
-    try {
-      const res = await searchSections(selectedPeriodId, keyword, onlyAvailable);
-      setSections(res.data);
-    } catch (err) {
-      const msg = err instanceof ApiError ? err.message : 'Không thể tải danh sách lớp học phần.';
-      setBanner({ variant: 'error', code: err instanceof ApiError ? err.code : 'ERR_SYSTEM', message: msg });
-    } finally {
-      setLoading(false);
-    }
-  }, [selectedPeriodId, keyword, onlyAvailable, setBanner]);
+  const [switchTargetReg, setSwitchTargetReg] = useState<SectionActionTarget | null>(null);
+  const [dropTargetReg, setDropTargetReg] = useState<SectionActionTarget | null>(null);
+  const searchReqSeq = useRef(0);
+  const [debouncedKeyword, setDebouncedKeyword] = useState('');
 
   useEffect(() => {
-    loadSections();
-  }, [loadSections]);
+    const timer = window.setTimeout(() => {
+      setDebouncedKeyword(keyword);
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [keyword]);
+
+  const fetchSections = useCallback(
+    async (kw: string) => {
+      if (!selectedPeriodId) {
+        return;
+      }
+      const seq = ++searchReqSeq.current;
+      setLoading(true);
+      try {
+        const res = await searchSections(selectedPeriodId, kw, onlyAvailable);
+        if (seq === searchReqSeq.current) {
+          setSections(res.data);
+        }
+      } catch (err) {
+        if (seq === searchReqSeq.current) {
+          const msg = err instanceof ApiError ? err.message : 'Không thể tải danh sách lớp học phần.';
+          setBanner({ variant: 'error', code: err instanceof ApiError ? err.code : 'ERR_SYSTEM', message: msg });
+        }
+      } finally {
+        if (seq === searchReqSeq.current) {
+          setLoading(false);
+        }
+      }
+    },
+    [selectedPeriodId, onlyAvailable, setBanner]
+  );
+
+  const loadSections = useCallback(() => fetchSections(keyword), [fetchSections, keyword]);
+
+  useEffect(() => {
+    fetchSections(debouncedKeyword);
+  }, [fetchSections, debouncedKeyword]);
 
   const handleSearchSubmit = (e: FormEvent) => {
     e.preventDefault();
-    loadSections();
+    setDebouncedKeyword(keyword);
+    fetchSections(keyword);
   };
 
   const handleRegister = async (sectionId: string) => {
@@ -65,7 +98,6 @@ export function SearchSectionsPage() {
         code: 'SUCCESS',
         message: `${res.message}: ${res.data.sectionId} — ${res.data.courseId} (${res.data.courseName})`,
       });
-      await Promise.all([refreshTimetable(), loadSections()]);
     } catch (err) {
       if (err instanceof ApiError) {
         setBanner({ variant: 'error', code: err.code, message: err.message });
@@ -73,11 +105,12 @@ export function SearchSectionsPage() {
         setBanner({ variant: 'error', code: 'ERR_SYSTEM', message: 'Đăng ký lớp thất bại.' });
       }
     } finally {
+      await Promise.all([refreshTimetable(), loadSections()]);
       setBusySectionId(null);
     }
   };
 
-  const handleQuickSwitch = async (oldSectionId: string, newSectionId: string) => {
+  const handleQuickSwitch = async (oldSectionId: string, newSectionId: string, showPageError = true) => {
     if (!selectedPeriodId) return;
     setBusySectionId(newSectionId);
     setBanner(null);
@@ -88,15 +121,17 @@ export function SearchSectionsPage() {
         code: 'SUCCESS',
         message: `Đổi lớp thành công: ${oldSectionId} → ${res.data.sectionId} (${res.data.courseId})`,
       });
-      await Promise.all([refreshTimetable(), loadSections()]);
     } catch (err) {
-      if (err instanceof ApiError) {
-        setBanner({ variant: 'error', code: err.code, message: err.message });
-      } else {
-        setBanner({ variant: 'error', code: 'ERR_SYSTEM', message: 'Đổi lớp thất bại.' });
+      if (showPageError) {
+        if (err instanceof ApiError) {
+          setBanner({ variant: 'error', code: err.code, message: err.message });
+        } else {
+          setBanner({ variant: 'error', code: 'ERR_SYSTEM', message: 'Đổi lớp thất bại.' });
+        }
       }
       throw err;
     } finally {
+      await Promise.all([refreshTimetable(), loadSections()]);
       setBusySectionId(null);
     }
   };
@@ -119,21 +154,19 @@ export function SearchSectionsPage() {
           message: `Đã hủy lớp ${sectionId}. Tín chỉ còn lại: ${res.data.remainingCredits} TC.`,
         });
       }
-      await Promise.all([refreshTimetable(), loadSections()]);
     } catch (err) {
       if (err instanceof ApiError) {
         setBanner({ variant: 'error', code: err.code, message: err.message });
       } else {
         setBanner({ variant: 'error', code: 'ERR_SYSTEM', message: 'Hủy lớp thất bại.' });
       }
+    } finally {
+      await Promise.all([refreshTimetable(), loadSections()]);
     }
   };
 
-  const activeRegs = timetable?.items ?? [];
-  const regBySectionId = new Map(activeRegs.map((r) => [r.sectionId, r]));
-  const regByCourseId = new Map(activeRegs.map((r) => [r.courseId, r]));
-  const passedSet = new Set(user?.passedCourseIds ?? []);
-  const isPeriodReadOnly = selectedPeriod ? selectedPeriod.status !== 'OPEN' : false;
+  const isPeriodReadOnly = sections[0]?.periodReadOnly ?? selectedPeriod?.readOnly ?? false;
+  const readOnlyCode = sections[0]?.periodReadOnlyCode ?? (selectedPeriod?.status === 'FINALIZED' ? 'QT08' : 'QT01');
 
   return (
     <div className="space-y-4">
@@ -141,9 +174,9 @@ export function SearchSectionsPage() {
         <div className="flex items-center gap-3 rounded-xl border border-slate-300 bg-slate-100 px-4 py-3 text-sm text-slate-800">
           <Lock className="h-5 w-5 shrink-0 text-slate-600" />
           <div>
-            <strong>Chế độ chỉ đọc ({selectedPeriod.status === 'FINALIZED' ? 'QT08' : 'QT01'}):</strong>{' '}
+            <strong>Chế độ chỉ đọc ({readOnlyCode}):</strong>{' '}
             Đợt đăng ký <strong>{selectedPeriod.periodId}</strong> đang ở trạng thái{' '}
-            <span className="font-semibold">{selectedPeriod.status}</span>. Bạn vẫn có thể xem thông tin hoặc bấm thử để kiểm chứng bảo vệ từ máy chủ, nhưng dữ liệu đã khóa chỉnh sửa.
+            <span className="font-semibold">{selectedPeriod.status}</span> (ngoài thời hạn chỉnh sửa). Các thao tác đăng ký, đổi và hủy lớp đã được khóa.
           </div>
         </div>
       )}
@@ -153,7 +186,10 @@ export function SearchSectionsPage() {
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
+              id="section-search-input"
+              name="keyword"
               type="text"
+              aria-label="Tìm kiếm lớp học phần"
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
               placeholder="Tìm theo mã lớp (152304), mã môn (IT3120), tên học phần hoặc giảng viên..."
@@ -221,17 +257,19 @@ export function SearchSectionsPage() {
                 </tr>
               ) : (
                 sections.map((sec) => {
-                  const exactReg = regBySectionId.get(sec.sectionId);
-                  const sameCourseReg = regByCourseId.get(sec.courseId);
-                  const hasOtherSectionOfCourse = Boolean(sameCourseReg && sameCourseReg.sectionId !== sec.sectionId);
-                  const isFull = sec.remainingSlots <= 0;
+                  const isRegistered = sec.registered;
+                  const sameCourseSectionId = sec.registeredSameCourseSectionId;
+                  const hasOtherSectionOfCourse = Boolean(!isRegistered && sameCourseSectionId);
+                  const missingPrereqs = new Set(sec.missingPrerequisiteIds ?? []);
+                  const isSectionClosed = !sec.sectionOpen;
+                  const isFull = sec.full;
                   const fillPercent = sec.maxSlots > 0 ? Math.min(100, Math.round((sec.enrolledCount / sec.maxSlots) * 100)) : 0;
                   const isBusy = busySectionId === sec.sectionId;
 
                   return (
                     <tr
                       key={sec.sectionId}
-                      className={`transition hover:bg-slate-50/80 ${exactReg ? 'bg-blue-50/40' : ''}`}
+                      className={`transition hover:bg-slate-50/80 ${isRegistered ? 'bg-blue-50/40' : ''}`}
                     >
                       <td className="px-4 py-3.5 align-top">
                         <div className="flex flex-wrap items-center gap-2">
@@ -254,7 +292,7 @@ export function SearchSectionsPage() {
                         ) : (
                           <div className="flex flex-wrap gap-1">
                             {sec.prerequisiteCourseIds.map((pr) => {
-                              const passed = passedSet.has(pr);
+                              const passed = !missingPrereqs.has(pr);
                               return (
                                 <span
                                   key={pr}
@@ -291,14 +329,22 @@ export function SearchSectionsPage() {
                             </span>
                             <span
                               className={`font-semibold ${
-                                isFull
-                                  ? 'text-red-600'
-                                  : sec.remainingSlots <= 3
-                                    ? 'text-amber-600'
-                                    : 'text-emerald-600'
+                                isSectionClosed
+                                  ? 'text-slate-600'
+                                  : isFull
+                                    ? 'text-red-600'
+                                    : sec.remainingSlots <= 3
+                                      ? 'text-amber-600'
+                                      : 'text-emerald-600'
                               }`}
                             >
-                              {isFull ? 'Hết chỗ' : `Còn ${sec.remainingSlots}`}
+                              {sec.status === 'CONFIRMED'
+                                ? 'Đã chốt'
+                                : sec.status === 'CANCELLED'
+                                  ? 'Đã hủy'
+                                  : isFull
+                                    ? 'Hết chỗ'
+                                    : `Còn ${sec.remainingSlots}`}
                             </span>
                           </div>
                           <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
@@ -313,57 +359,68 @@ export function SearchSectionsPage() {
                       </td>
 
                       <td className="px-4 py-3.5 text-right align-top">
-                        {exactReg ? (
+                        {isRegistered ? (
                           <div className="flex flex-wrap justify-end gap-1.5">
                             <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-100 px-2.5 py-1.5 text-xs font-semibold text-emerald-800">
                               <CheckCircle2 className="h-3.5 w-3.5" />
                               Đã ĐK
                             </span>
-                            {!isPeriodReadOnly && (
+                            {!sec.periodReadOnly && (sec.canSwitch || sec.canDrop) && (
                               <>
-                                <button
-                                  type="button"
-                                  onClick={() => setSwitchTargetReg(exactReg)}
-                                  className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100"
-                                >
-                                  <ArrowLeftRight className="h-3.5 w-3.5" />
-                                  Đổi
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => setDropTargetReg(exactReg)}
-                                  className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
-                                >
-                                  <Trash2 className="h-3.5 w-3.5" />
-                                  Hủy
-                                </button>
+                                {sec.canSwitch && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setSwitchTargetReg(toActionTarget(sec))}
+                                    className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100"
+                                  >
+                                    <ArrowLeftRight className="h-3.5 w-3.5" />
+                                    Đổi
+                                  </button>
+                                )}
+                                {sec.canDrop && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setDropTargetReg(toActionTarget(sec))}
+                                    className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+                                  >
+                                    <Trash2 className="h-3.5 w-3.5" />
+                                    Hủy
+                                  </button>
+                                )}
                               </>
                             )}
                           </div>
-                        ) : hasOtherSectionOfCourse && sameCourseReg ? (
+                        ) : hasOtherSectionOfCourse && sameCourseSectionId ? (
                           <button
                             type="button"
-                            disabled={isBusy || isPeriodReadOnly}
-                            onClick={() => handleQuickSwitch(sameCourseReg.sectionId, sec.sectionId).catch(() => {})}
+                            disabled={isBusy || isPeriodReadOnly || isSectionClosed}
+                            onClick={() => handleQuickSwitch(sameCourseSectionId, sec.sectionId).catch(() => {})}
                             className="inline-flex items-center gap-1.5 rounded-lg border border-blue-300 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 disabled:cursor-not-allowed disabled:opacity-50"
+                            title={sec.blockReason ?? `Đổi từ lớp ${sameCourseSectionId} sang ${sec.sectionId}`}
                           >
                             {isBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ArrowLeftRight className="h-3.5 w-3.5" />}
-                            Đổi từ {sameCourseReg.sectionId}
+                            {isSectionClosed ? 'Ngừng mở ĐK' : `Đổi từ ${sameCourseSectionId}`}
                           </button>
                         ) : (
                           <button
                             type="button"
-                            disabled={isBusy || isPeriodReadOnly}
+                            disabled={isBusy || isPeriodReadOnly || isSectionClosed}
                             onClick={() => handleRegister(sec.sectionId)}
                             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
-                              isFull
+                              isFull || isSectionClosed || !sec.canRegister
                                 ? 'border border-slate-300 bg-slate-100 text-slate-600 hover:bg-slate-200'
                                 : 'bg-blue-600 text-white hover:bg-blue-700'
                             }`}
-                            title={isFull ? 'Thử đăng ký lớp đã đầy để xem kiểm tra QT05 từ server' : 'Đăng ký lớp học phần này'}
+                            title={
+                              isSectionClosed
+                                ? 'Lớp học phần đã ngừng nhận đăng ký mới'
+                                : sec.blockReason
+                                  ? `${sec.blockReason} (Bấm để xem phản hồi quy chế từ máy chủ)`
+                                  : 'Đăng ký lớp học phần này'
+                            }
                           >
                             {isBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <PlusCircle className="h-3.5 w-3.5" />}
-                            {isFull ? 'Thử ĐK (Đầy)' : 'Đăng ký'}
+                            {isSectionClosed ? 'Ngừng mở ĐK' : isFull ? 'Thử ĐK (Đầy)' : 'Đăng ký'}
                           </button>
                         )}
                       </td>
@@ -381,14 +438,15 @@ export function SearchSectionsPage() {
         periodId={selectedPeriodId}
         oldRegistration={switchTargetReg}
         onClose={() => setSwitchTargetReg(null)}
-        onConfirmSwitch={handleQuickSwitch}
+        onConfirmSwitch={(oldId, newId) => handleQuickSwitch(oldId, newId, false)}
+        onSyncAfterFailure={async () => {
+          await Promise.all([refreshTimetable(), loadSections()]);
+        }}
       />
 
       <DropConfirmModal
         isOpen={dropTargetReg !== null}
         registration={dropTargetReg}
-        currentTotalCredits={timetable?.totalCredits ?? 0}
-        minCredits={timetable?.minCredits ?? selectedPeriod?.minCredits ?? 12}
         onClose={() => setDropTargetReg(null)}
         onConfirmDrop={handleConfirmDrop}
       />

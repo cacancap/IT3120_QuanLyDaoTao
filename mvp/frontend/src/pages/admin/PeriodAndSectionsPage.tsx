@@ -150,7 +150,6 @@ export function PeriodAndSectionsPage() {
         message: `Đã cập nhật sĩ số tối đa lớp ${res.data.sectionId} thành ${res.data.maxSlots}.`,
       });
       setEditingCapId(null);
-      await refreshAll(selectedPeriodId);
     } catch (err) {
       if (err instanceof ApiError) {
         setBanner({ variant: 'error', code: err.code, message: err.message });
@@ -158,6 +157,7 @@ export function PeriodAndSectionsPage() {
         setBanner({ variant: 'error', code: 'ERR_SYSTEM', message: 'Không thể cập nhật sĩ số tối đa.' });
       }
     } finally {
+      await refreshAll(selectedPeriodId);
       setSavingCap(false);
     }
   };
@@ -361,7 +361,6 @@ export function PeriodAndSectionsPage() {
                 </tr>
               ) : (
                 sections.map((sec) => {
-                  const locked = isFinalized || sec.status === 'CANCELLED';
                   return (
                     <tr key={sec.sectionId} className="hover:bg-slate-50/70">
                       <td className="px-4 py-3.5 align-top">
@@ -442,7 +441,7 @@ export function PeriodAndSectionsPage() {
                         <div className="flex justify-end gap-1.5">
                           <button
                             type="button"
-                            disabled={locked}
+                            disabled={!sec.canUpdateCapacity}
                             onClick={() => {
                               setEditingCapId(sec.sectionId);
                               setCapInput(sec.maxSlots);
@@ -454,7 +453,7 @@ export function PeriodAndSectionsPage() {
                           </button>
                           <button
                             type="button"
-                            disabled={locked}
+                            disabled={!sec.canEdit}
                             onClick={() => {
                               setEditingSection(sec);
                               setSectionModalOpen(true);

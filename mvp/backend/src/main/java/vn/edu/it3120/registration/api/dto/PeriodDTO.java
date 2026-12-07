@@ -9,6 +9,8 @@ public record PeriodDTO(
         LocalDateTime closeAt,
         int minCredits,
         int maxCredits,
-        String status
+        String status,
+        boolean openNow,
+        boolean readOnly
 ) {
 }

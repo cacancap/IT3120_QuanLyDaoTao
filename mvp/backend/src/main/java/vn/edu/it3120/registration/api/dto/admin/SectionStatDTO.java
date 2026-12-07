@@ -17,6 +17,8 @@ public record SectionStatDTO(
         String status,
         boolean underEnrolled,
         boolean full,
+        boolean canEdit,
+        boolean canUpdateCapacity,
         List<ScheduleSlotDTO> scheduleSlots
 ) {
 }

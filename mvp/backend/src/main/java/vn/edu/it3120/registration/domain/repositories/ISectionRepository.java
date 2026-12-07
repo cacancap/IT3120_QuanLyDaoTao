@@ -8,6 +8,8 @@ import java.util.Optional;
 public interface ISectionRepository {
     Optional<ClassSection> findById(String sectionId);
 
+    Optional<ClassSection> findByIdForUpdate(String sectionId);
+
     List<ClassSection> searchOpenSections(String periodId, String keyword, boolean onlyAvailable);
 
     List<ClassSection> findAllByPeriod(String periodId);
@@ -17,6 +19,8 @@ public interface ISectionRepository {
     boolean atomicIncrementEnrollment(String sectionId);
 
     boolean atomicDecrementEnrollment(String sectionId);
+
+    void lockSectionsInOrder(List<String> sectionIds);
 
     ClassSection save(ClassSection section);
 }

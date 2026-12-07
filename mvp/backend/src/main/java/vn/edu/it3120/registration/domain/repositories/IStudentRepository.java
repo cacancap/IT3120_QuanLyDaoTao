@@ -9,5 +9,7 @@ import java.util.Optional;
 public interface IStudentRepository {
     Optional<Student> findById(String studentId);
 
+    Optional<Student> findByIdForUpdate(String studentId);
+
     List<AcademicRecord> findAcademicRecords(String studentId);
 }

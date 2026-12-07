@@ -8,6 +8,10 @@ import java.util.Optional;
 public interface IPeriodRepository {
     Optional<RegistrationPeriod> findById(String periodId);
 
+    Optional<RegistrationPeriod> findByIdForUpdate(String periodId);
+
+    Optional<RegistrationPeriod> findByIdForShare(String periodId);
+
     Optional<RegistrationPeriod> findActivePeriod();
 
     List<RegistrationPeriod> findAll();

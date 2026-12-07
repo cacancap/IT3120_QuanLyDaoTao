@@ -19,7 +19,8 @@ export async function listPeriods(): Promise<ActionResult<PeriodDTO[]>> {
 export async function searchSections(
   periodId: string,
   keyword = '',
-  onlyAvailable = false
+  onlyAvailable = false,
+  switchFromSectionId?: string
 ): Promise<ActionResult<SectionDTO[]>> {
   const params = new URLSearchParams({ periodId });
   if (keyword.trim()) {
@@ -27,6 +28,9 @@ export async function searchSections(
   }
   if (onlyAvailable) {
     params.set('onlyAvailable', 'true');
+  }
+  if (switchFromSectionId && switchFromSectionId.trim()) {
+    params.set('switchFromSectionId', switchFromSectionId.trim());
   }
   return apiFetch<SectionDTO[]>(`/api/v1/sections?${params.toString()}`);
 }

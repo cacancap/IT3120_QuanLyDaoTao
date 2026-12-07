@@ -10,10 +10,12 @@ public record TimetableView(
         LocalDateTime openAt,
         LocalDateTime closeAt,
         boolean readOnly,
+        String readOnlyCode,
         int totalCredits,
         int minCredits,
         int maxCredits,
         boolean belowMinCredits,
+        String creditWarningMessage,
         List<RegistrationDTO> items
 ) {
 }

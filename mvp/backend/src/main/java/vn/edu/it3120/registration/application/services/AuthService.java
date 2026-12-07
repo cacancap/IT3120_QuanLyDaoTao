@@ -55,6 +55,7 @@ public class AuthService {
                 ? studentRepository.findAcademicRecords(user.userId()).stream()
                         .filter(AcademicRecord::isPassed)
                         .map(AcademicRecord::getCourseId)
+                        .distinct()
                         .toList()
                 : List.of();
         return new UserInfoDTO(

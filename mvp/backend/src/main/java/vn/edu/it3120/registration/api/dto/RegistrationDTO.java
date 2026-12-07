@@ -12,6 +12,14 @@ public record RegistrationDTO(
         String instructorName,
         String status,
         LocalDateTime registeredAt,
-        List<ScheduleSlotDTO> scheduleSlots
+        List<ScheduleSlotDTO> scheduleSlots,
+        int enrolledCount,
+        int remainingSlots,
+        int totalCreditsInPeriod,
+        boolean canDrop,
+        boolean canSwitch,
+        int remainingCreditsIfDropped,
+        boolean dropBelowMinCredits,
+        String dropWarningMessage
 ) {
 }

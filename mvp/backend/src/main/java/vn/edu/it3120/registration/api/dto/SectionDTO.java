@@ -15,6 +15,24 @@ public record SectionDTO(
         int enrolledCount,
         int remainingSlots,
         String status,
-        List<ScheduleSlotDTO> scheduleSlots
+        List<ScheduleSlotDTO> scheduleSlots,
+        boolean periodReadOnly,
+        String periodReadOnlyCode,
+        boolean sectionOpen,
+        boolean full,
+        boolean registered,
+        String registrationId,
+        String registeredSameCourseSectionId,
+        List<String> missingPrerequisiteIds,
+        boolean canRegister,
+        boolean canSwitchFromSameCourse,
+        boolean canSwitch,
+        boolean canDrop,
+        int remainingCreditsIfDropped,
+        int periodMinCredits,
+        boolean dropBelowMinCredits,
+        String dropWarningMessage,
+        String blockCode,
+        String blockReason
 ) {
 }

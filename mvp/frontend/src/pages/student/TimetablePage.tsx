@@ -10,8 +10,21 @@ import {
 import { ApiError } from '../../api/client';
 import { dropSection, switchSection } from '../../api/studentApi';
 import { usePortal } from '../../components/PortalLayout';
-import { DropConfirmModal, SwitchSectionModal } from '../../components/SwitchSectionModal';
+import { DropConfirmModal, type SectionActionTarget, SwitchSectionModal } from '../../components/SwitchSectionModal';
 import type { RegistrationDTO } from '../../types/api';
+
+function toActionTarget(reg: RegistrationDTO, minCredits: number): SectionActionTarget {
+  return {
+    sectionId: reg.sectionId,
+    courseId: reg.courseId,
+    courseName: reg.courseName,
+    credits: reg.credits,
+    remainingCreditsIfDropped: reg.remainingCreditsIfDropped,
+    minCredits,
+    dropBelowMinCredits: reg.dropBelowMinCredits,
+    dropWarningMessage: reg.dropWarningMessage,
+  };
+}
 
 const DAYS = [
   { dayOfWeek: 2, label: 'Thứ 2' },
@@ -50,22 +63,13 @@ export function TimetablePage() {
   const handleConfirmSwitch = async (oldSectionId: string, newSectionId: string) => {
     if (!selectedPeriodId) return;
     setBanner(null);
-    try {
-      const res = await switchSection(selectedPeriodId, oldSectionId, newSectionId);
-      setBanner({
-        variant: 'success',
-        code: 'SUCCESS',
-        message: `Đổi lớp thành công: ${oldSectionId} → ${res.data.sectionId} (${res.data.courseId})`,
-      });
-      await refreshTimetable();
-    } catch (err) {
-      if (err instanceof ApiError) {
-        setBanner({ variant: 'error', code: err.code, message: err.message });
-      } else {
-        setBanner({ variant: 'error', code: 'ERR_SYSTEM', message: 'Đổi lớp thất bại.' });
-      }
-      throw err;
-    }
+    const res = await switchSection(selectedPeriodId, oldSectionId, newSectionId);
+    setBanner({
+      variant: 'success',
+      code: 'SUCCESS',
+      message: `Đổi lớp thành công: ${oldSectionId} → ${res.data.sectionId} (${res.data.courseId})`,
+    });
+    await refreshTimetable();
   };
 
   const handleConfirmDrop = async (sectionId: string) => {
@@ -86,13 +90,14 @@ export function TimetablePage() {
           message: `Đã hủy lớp ${sectionId}. Tín chỉ còn lại: ${res.data.remainingCredits} TC.`,
         });
       }
-      await refreshTimetable();
     } catch (err) {
       if (err instanceof ApiError) {
         setBanner({ variant: 'error', code: err.code, message: err.message });
       } else {
         setBanner({ variant: 'error', code: 'ERR_SYSTEM', message: 'Hủy lớp thất bại.' });
       }
+    } finally {
+      await refreshTimetable();
     }
   };
 
@@ -114,18 +119,18 @@ export function TimetablePage() {
         <div className="flex items-center gap-3 rounded-xl border border-slate-300 bg-slate-100 px-4 py-3 text-sm text-slate-800">
           <Lock className="h-5 w-5 shrink-0 text-slate-600" />
           <div>
-            <strong>Chế độ chỉ đọc ({timetable.periodStatus === 'FINALIZED' ? 'QT08' : 'QT01'}):</strong>{' '}
+            <strong>Chế độ chỉ đọc ({timetable.readOnlyCode ?? 'QT01'}):</strong>{' '}
             Kết quả đăng ký đợt <strong>{timetable.periodId}</strong> (HK {timetable.semesterId}) đã được chốt ở trạng thái{' '}
             <span className="font-semibold">{timetable.periodStatus}</span>. Các nút Đổi lớp / Hủy lớp đã bị khóa.
           </div>
         </div>
       )}
 
-      {timetable && timetable.belowMinCredits && timetable.totalCredits > 0 && (
+      {timetable && timetable.creditWarningMessage && (
         <div className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
           <div>
-            <strong>Cảnh báo tín chỉ tối thiểu (QT03):</strong> Tổng tín chỉ hiện tại ({timetable.totalCredits} TC) đang thấp hơn mức tối thiểu của đợt ({timetable.minCredits} TC). Bạn nên đăng ký bổ sung trước khi đợt kết thúc.
+            <strong>Cảnh báo tín chỉ tối thiểu (QT03):</strong> {timetable.creditWarningMessage}
           </div>
         </div>
       )}
@@ -218,8 +223,12 @@ export function TimetablePage() {
         </div>
         {items.length === 0 ? (
           <div className="px-5 py-10 text-center text-sm text-slate-500">
-            Bạn chưa đăng ký lớp học phần nào trong đợt {timetable?.periodId || selectedPeriodId}. Hãy chuyển sang tab{' '}
-            <strong>Tra cứu &amp; Đăng ký lớp</strong> để chọn môn học.
+            Bạn chưa đăng ký lớp học phần nào trong đợt {timetable?.periodId || selectedPeriodId}.
+            {!readOnly && (
+              <>
+                {' '}Hãy chuyển sang tab <strong>Tra cứu &amp; Đăng ký lớp</strong> để chọn môn học.
+              </>
+            )}
           </div>
         ) : (
           <div className="divide-y divide-slate-100">
@@ -248,24 +257,28 @@ export function TimetablePage() {
                   </div>
                 </div>
 
-                {!readOnly && (
+                {!readOnly && (reg.canSwitch || reg.canDrop) && (
                   <div className="flex shrink-0 items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setSwitchTargetReg(reg)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
-                    >
-                      <ArrowLeftRight className="h-3.5 w-3.5" />
-                      Đổi lớp (QT07)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setDropTargetReg(reg)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                      Hủy lớp
-                    </button>
+                    {reg.canSwitch && (
+                      <button
+                        type="button"
+                        onClick={() => setSwitchTargetReg(reg)}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
+                      >
+                        <ArrowLeftRight className="h-3.5 w-3.5" />
+                        Đổi lớp (QT07)
+                      </button>
+                    )}
+                    {reg.canDrop && (
+                      <button
+                        type="button"
+                        onClick={() => setDropTargetReg(reg)}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        Hủy lớp
+                      </button>
+                    )}
                   </div>
                 )}
               </div>
@@ -277,16 +290,15 @@ export function TimetablePage() {
       <SwitchSectionModal
         isOpen={switchTargetReg !== null}
         periodId={selectedPeriodId}
-        oldRegistration={switchTargetReg}
+        oldRegistration={switchTargetReg ? toActionTarget(switchTargetReg, timetable?.minCredits ?? 12) : null}
         onClose={() => setSwitchTargetReg(null)}
         onConfirmSwitch={handleConfirmSwitch}
+        onSyncAfterFailure={refreshTimetable}
       />
 
       <DropConfirmModal
         isOpen={dropTargetReg !== null}
-        registration={dropTargetReg}
-        currentTotalCredits={timetable?.totalCredits ?? 0}
-        minCredits={timetable?.minCredits ?? 12}
+        registration={dropTargetReg ? toActionTarget(dropTargetReg, timetable?.minCredits ?? 12) : null}
         onClose={() => setDropTargetReg(null)}
         onConfirmDrop={handleConfirmDrop}
       />

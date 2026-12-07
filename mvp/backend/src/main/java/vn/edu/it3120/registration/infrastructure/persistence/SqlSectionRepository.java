@@ -31,6 +31,15 @@ public class SqlSectionRepository implements ISectionRepository {
 
     @Override
     public Optional<ClassSection> findById(String sectionId) {
+        return findSection(sectionId, false);
+    }
+
+    @Override
+    public Optional<ClassSection> findByIdForUpdate(String sectionId) {
+        return findSection(sectionId, true);
+    }
+
+    private Optional<ClassSection> findSection(String sectionId, boolean forUpdate) {
         String sql = """
                 SELECT cs.section_id, cs.approved_by, cs.instructor_name,
                        cs.min_slots, cs.max_slots, cs.enrolled_count, cs.status AS section_status,
@@ -41,7 +50,7 @@ public class SqlSectionRepository implements ISectionRepository {
                 JOIN registration_periods rp ON rp.period_id = cs.period_id
                 JOIN courses c ON c.course_id = cs.course_id
                 WHERE cs.section_id = :sectionId
-                """;
+                """ + (forUpdate ? " FOR UPDATE OF cs" : "");
         List<SectionRow> rows = querySectionRows(sql, new MapSqlParameterSource("sectionId", sectionId));
         List<ClassSection> hydrated = hydrateSections(rows);
         return hydrated.stream().findFirst();
@@ -64,12 +73,12 @@ public class SqlSectionRepository implements ISectionRepository {
         MapSqlParameterSource params = new MapSqlParameterSource("periodId", periodId);
         if (keyword != null && !keyword.isBlank()) {
             sql.append("""
-                      AND (LOWER(cs.section_id) LIKE :kw
-                           OR LOWER(c.course_id) LIKE :kw
-                           OR LOWER(c.course_name) LIKE :kw
-                           OR LOWER(cs.instructor_name) LIKE :kw)
+                      AND (LOWER(cs.section_id) LIKE :kw ESCAPE '\\'
+                           OR LOWER(c.course_id) LIKE :kw ESCAPE '\\'
+                           OR LOWER(c.course_name) LIKE :kw ESCAPE '\\'
+                           OR LOWER(cs.instructor_name) LIKE :kw ESCAPE '\\')
                     """);
-            params.addValue("kw", "%" + keyword.trim().toLowerCase() + "%");
+            params.addValue("kw", "%" + escapeLike(keyword.trim().toLowerCase()) + "%");
         }
         if (onlyAvailable) {
             sql.append("  AND cs.status = 'OPEN' AND cs.enrolled_count < cs.max_slots\n");
@@ -137,6 +146,36 @@ public class SqlSectionRepository implements ISectionRepository {
                 """;
         int updated = jdbc.update(sql, new MapSqlParameterSource("sectionId", sectionId));
         return updated == 1;
+    }
+
+    @Override
+    public void lockSectionsInOrder(List<String> sectionIds) {
+        if (sectionIds == null || sectionIds.isEmpty()) {
+            return;
+        }
+        List<String> sortedIds = sectionIds.stream()
+                .filter(id -> id != null && !id.isBlank())
+                .distinct()
+                .sorted()
+                .toList();
+        if (sortedIds.isEmpty()) {
+            return;
+        }
+        // Acquire row-level locks in deterministic section_id order to prevent switch deadlocks
+        String sql = """
+                SELECT section_id
+                FROM class_sections
+                WHERE section_id IN (:sectionIds)
+                ORDER BY section_id
+                FOR UPDATE
+                """;
+        jdbc.query(sql, new MapSqlParameterSource("sectionIds", sortedIds), (rs, rowNum) -> rs.getString("section_id"));
+    }
+
+    private String escapeLike(String value) {
+        return value.replace("\\", "\\\\")
+                .replace("%", "\\%")
+                .replace("_", "\\_");
     }
 
     @Override

@@ -268,6 +268,120 @@ class AdminWorkflowIntegrationTest {
         assertFalse(csvText.contains("TEST_M2_LOW"));
     }
 
+    @Test
+    void uc07_sectionCreateAndUpdate_enforcesRoomConflictAndStudentScheduleIntegrity() {
+        String staffToken = loginAndGetToken("staff01", "123456");
+        HttpHeaders staffHeaders = jsonHeaders(staffToken);
+
+        LocalDateTime now = LocalDateTime.now();
+        PeriodConfigRequest periodReq = new PeriodConfigRequest(
+                "20261", now.minusHours(1), now.plusDays(7), 12, 24, "OPEN"
+        );
+        restTemplate.exchange(
+                "/api/v1/admin/periods/TEST_P_VAL",
+                HttpMethod.PUT,
+                new HttpEntity<>(periodReq, staffHeaders),
+                new ParameterizedTypeReference<ActionResult<PeriodDTO>>() {}
+        );
+
+        // 1. Self-overlapping slots inside one section -> rejected 422
+        SectionUpsertRequest selfOverlap = new SectionUpsertRequest(
+                "TEST_VAL_01", "TEST_P_VAL", "IT3120", "GV A", 15, 60,
+                List.of(
+                        new ScheduleSlotInput(2, 1, 3, "2-9", "D9-101"),
+                        new ScheduleSlotInput(2, 3, 5, "5-12", "D9-101")
+                )
+        );
+        ResponseEntity<ActionResult<Void>> selfOverlapRes = restTemplate.exchange(
+                "/api/v1/admin/sections",
+                HttpMethod.POST,
+                new HttpEntity<>(selfOverlap, staffHeaders),
+                new ParameterizedTypeReference<>() {}
+        );
+        assertEquals(HttpStatus.UNPROCESSABLE_ENTITY, selfOverlapRes.getStatusCode());
+
+        // 2. Create two valid sections
+        SectionUpsertRequest sec1Req = new SectionUpsertRequest(
+                "TEST_VAL_01", "TEST_P_VAL", "IT3120", "GV A", 15, 60,
+                List.of(new ScheduleSlotInput(2, 1, 3, "2-9", "D9-101"))
+        );
+        assertEquals(HttpStatus.CREATED, restTemplate.exchange(
+                "/api/v1/admin/sections",
+                HttpMethod.POST,
+                new HttpEntity<>(sec1Req, staffHeaders),
+                new ParameterizedTypeReference<ActionResult<SectionDTO>>() {}
+        ).getStatusCode());
+
+        SectionUpsertRequest sec2Req = new SectionUpsertRequest(
+                "TEST_VAL_02", "TEST_P_VAL", "IT4409", "GV B", 15, 60,
+                List.of(new ScheduleSlotInput(3, 1, 3, "2-9", "D9-102"))
+        );
+        assertEquals(HttpStatus.CREATED, restTemplate.exchange(
+                "/api/v1/admin/sections",
+                HttpMethod.POST,
+                new HttpEntity<>(sec2Req, staffHeaders),
+                new ParameterizedTypeReference<ActionResult<SectionDTO>>() {}
+        ).getStatusCode());
+
+        // 3. Creating section in same room & overlapping time -> 409 QT04
+        SectionUpsertRequest roomConflictReq = new SectionUpsertRequest(
+                "TEST_VAL_03", "TEST_P_VAL", "IT3190", "GV C", 15, 60,
+                List.of(new ScheduleSlotInput(2, 2, 4, "3-10", " d9-101 "))
+        );
+        ResponseEntity<ActionResult<Void>> roomConflictRes = restTemplate.exchange(
+                "/api/v1/admin/sections",
+                HttpMethod.POST,
+                new HttpEntity<>(roomConflictReq, staffHeaders),
+                new ParameterizedTypeReference<>() {}
+        );
+        assertEquals(HttpStatus.CONFLICT, roomConflictRes.getStatusCode());
+        assertEquals("QT04", roomConflictRes.getBody().code());
+
+        // 4. Student 20235002 registers both TEST_VAL_01 and TEST_VAL_02
+        String stToken = loginAndGetToken("20235002", "123456");
+        HttpHeaders stHeaders = jsonHeaders(stToken);
+        assertEquals(HttpStatus.CREATED, restTemplate.exchange(
+                "/api/v1/registrations",
+                HttpMethod.POST,
+                new HttpEntity<>(new RegisterRequest("TEST_P_VAL", "TEST_VAL_01"), stHeaders),
+                new ParameterizedTypeReference<ActionResult<RegistrationDTO>>() {}
+        ).getStatusCode());
+        assertEquals(HttpStatus.CREATED, restTemplate.exchange(
+                "/api/v1/registrations",
+                HttpMethod.POST,
+                new HttpEntity<>(new RegisterRequest("TEST_P_VAL", "TEST_VAL_02"), stHeaders),
+                new ParameterizedTypeReference<ActionResult<RegistrationDTO>>() {}
+        ).getStatusCode());
+
+        // 5. Updating TEST_VAL_02 schedule to conflict with student's TEST_VAL_01 -> rejected 409 QT04
+        SectionUpsertRequest breakStudentSchedule = new SectionUpsertRequest(
+                "TEST_VAL_02", "TEST_P_VAL", "IT4409", "GV B", 15, 60,
+                List.of(new ScheduleSlotInput(2, 1, 3, "2-9", "D9-202"))
+        );
+        ResponseEntity<ActionResult<Void>> studentConflictRes = restTemplate.exchange(
+                "/api/v1/admin/sections/TEST_VAL_02",
+                HttpMethod.PUT,
+                new HttpEntity<>(breakStudentSchedule, staffHeaders),
+                new ParameterizedTypeReference<>() {}
+        );
+        assertEquals(HttpStatus.CONFLICT, studentConflictRes.getStatusCode());
+        assertEquals("QT04", studentConflictRes.getBody().code());
+
+        // 6. Updating TEST_VAL_02 with mismatched courseId -> rejected 422 ERR_VALIDATION
+        SectionUpsertRequest wrongCourse = new SectionUpsertRequest(
+                "TEST_VAL_02", "TEST_P_VAL", "IT3120", "GV B", 15, 60,
+                List.of(new ScheduleSlotInput(3, 1, 3, "2-9", "D9-102"))
+        );
+        ResponseEntity<ActionResult<Void>> wrongCourseRes = restTemplate.exchange(
+                "/api/v1/admin/sections/TEST_VAL_02",
+                HttpMethod.PUT,
+                new HttpEntity<>(wrongCourse, staffHeaders),
+                new ParameterizedTypeReference<>() {}
+        );
+        assertEquals(HttpStatus.UNPROCESSABLE_ENTITY, wrongCourseRes.getStatusCode());
+        assertEquals("ERR_VALIDATION", wrongCourseRes.getBody().code());
+    }
+
     private String loginAndGetToken(String userId, String password) {
         ResponseEntity<ActionResult<AuthResponse>> loginRes = restTemplate.exchange(
                 "/api/v1/auth/login",

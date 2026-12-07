@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { CalendarDays, GraduationCap, Lock, LogOut, Search } from 'lucide-react';
-import { NavLink, Outlet, useOutletContext } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useOutletContext } from 'react-router-dom';
 import { ApiError } from '../api/client';
 import { getTimetable, listPeriods } from '../api/studentApi';
 import { useAuth } from '../context/AuthContext';
@@ -38,11 +38,18 @@ function periodBadgeStyle(status: string): string {
 
 export function PortalLayout() {
   const { user, logout } = useAuth();
+  const location = useLocation();
   const [periods, setPeriods] = useState<PeriodDTO[]>([]);
   const [selectedPeriodId, setSelectedPeriodId] = useState<string>('');
   const [timetable, setTimetable] = useState<TimetableView | null>(null);
   const [loadingTimetable, setLoadingTimetable] = useState(false);
   const [banner, setBanner] = useState<BannerMessage | null>(null);
+  const timetableReqSeq = useRef(0);
+  const periodStorageKey = user ? `it3120_student_period_${user.userId}` : null;
+
+  useEffect(() => {
+    setBanner(null);
+  }, [location.pathname]);
 
   useEffect(() => {
     let cancelled = false;
@@ -50,9 +57,12 @@ export function PortalLayout() {
       .then((res) => {
         if (!cancelled) {
           setPeriods(res.data);
+          const storedId = periodStorageKey ? sessionStorage.getItem(periodStorageKey) : null;
+          const storedMatch = storedId ? res.data.find((p) => p.periodId === storedId) : undefined;
           const open = res.data.find((p) => p.status === 'OPEN') ?? res.data[0];
-          if (open) {
-            setSelectedPeriodId(open.periodId);
+          const initial = storedMatch ?? open;
+          if (initial) {
+            setSelectedPeriodId(initial.periodId);
           }
         }
       })
@@ -66,21 +76,42 @@ export function PortalLayout() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [periodStorageKey]);
+
+  const handleSelectPeriod = useCallback(
+    (nextPeriodId: string) => {
+      setBanner(null);
+      setTimetable((prev) => (prev && prev.periodId === nextPeriodId ? prev : null));
+      setSelectedPeriodId(nextPeriodId);
+      if (periodStorageKey) {
+        sessionStorage.setItem(periodStorageKey, nextPeriodId);
+      }
+    },
+    [periodStorageKey]
+  );
 
   const refreshTimetable = useCallback(async () => {
     if (!selectedPeriodId) {
       return;
     }
+    const seq = ++timetableReqSeq.current;
+    const targetPeriodId = selectedPeriodId;
     setLoadingTimetable(true);
     try {
-      const res = await getTimetable(selectedPeriodId);
-      setTimetable(res.data);
+      const [ttRes, periodsRes] = await Promise.all([getTimetable(targetPeriodId), listPeriods()]);
+      if (seq === timetableReqSeq.current) {
+        setTimetable(ttRes.data);
+        setPeriods(periodsRes.data);
+      }
     } catch (err) {
-      const msg = err instanceof ApiError ? err.message : 'Không thể tải thời khóa biểu.';
-      setBanner({ variant: 'error', code: err instanceof ApiError ? err.code : 'ERR_SYSTEM', message: msg });
+      if (seq === timetableReqSeq.current) {
+        const msg = err instanceof ApiError ? err.message : 'Không thể tải thời khóa biểu.';
+        setBanner({ variant: 'error', code: err instanceof ApiError ? err.code : 'ERR_SYSTEM', message: msg });
+      }
     } finally {
-      setLoadingTimetable(false);
+      if (seq === timetableReqSeq.current) {
+        setLoadingTimetable(false);
+      }
     }
   }, [selectedPeriodId]);
 
@@ -90,8 +121,8 @@ export function PortalLayout() {
 
   const selectedPeriod = periods.find((p) => p.periodId === selectedPeriodId) ?? null;
   const totalCredits = timetable?.totalCredits ?? 0;
-  const minCredits = selectedPeriod?.minCredits ?? timetable?.minCredits ?? 12;
-  const maxCredits = selectedPeriod?.maxCredits ?? timetable?.maxCredits ?? 24;
+  const minCredits = timetable?.minCredits ?? selectedPeriod?.minCredits ?? 12;
+  const maxCredits = timetable?.maxCredits ?? selectedPeriod?.maxCredits ?? 24;
   const progressPct = maxCredits > 0 ? Math.min(100, Math.round((totalCredits / maxCredits) * 100)) : 0;
   const minMarkerPct = maxCredits > 0 ? Math.min(100, Math.round((minCredits / maxCredits) * 100)) : 50;
 
@@ -128,10 +159,7 @@ export function PortalLayout() {
               <select
                 id="period-select"
                 value={selectedPeriodId}
-                onChange={(e) => {
-                  setBanner(null);
-                  setSelectedPeriodId(e.target.value);
-                }}
+                onChange={(e) => handleSelectPeriod(e.target.value)}
                 className="bg-transparent text-xs font-semibold text-slate-900 focus:outline-none"
               >
                 {periods.map((p) => (
@@ -234,7 +262,7 @@ export function PortalLayout() {
           context={{
             periods,
             selectedPeriodId,
-            setSelectedPeriodId,
+            setSelectedPeriodId: handleSelectPeriod,
             selectedPeriod,
             timetable,
             loadingTimetable,

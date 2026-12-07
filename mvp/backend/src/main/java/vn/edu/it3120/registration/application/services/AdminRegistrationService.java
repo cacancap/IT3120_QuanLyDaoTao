@@ -1,5 +1,6 @@
 package vn.edu.it3120.registration.application.services;
 
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 import vn.edu.it3120.registration.api.dto.PeriodDTO;
@@ -31,8 +32,11 @@ import vn.edu.it3120.registration.domain.repositories.IPeriodRepository;
 import vn.edu.it3120.registration.domain.repositories.IRegistrationRepository;
 import vn.edu.it3120.registration.domain.repositories.ISectionRepository;
 
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -88,7 +92,7 @@ public class AdminRegistrationService {
                 "UPSERT_PERIOD",
                 periodId,
                 () -> {
-                    Optional<RegistrationPeriod> existingOpt = periodRepository.findById(periodId);
+                    Optional<RegistrationPeriod> existingOpt = periodRepository.findByIdForUpdate(periodId);
                     RegistrationPeriod period;
                     if (existingOpt.isPresent()) {
                         period = existingOpt.get();
@@ -113,8 +117,13 @@ public class AdminRegistrationService {
                                 initialStatus
                         );
                     }
-                    RegistrationPeriod saved = periodRepository.save(period);
-                    return toPeriodDTO(saved);
+                    try {
+                        RegistrationPeriod saved = periodRepository.save(period);
+                        return toPeriodDTO(saved);
+                    } catch (DuplicateKeyException ex) {
+                        throw new BusinessRuleException("QT06", 409,
+                                "Mã đợt đăng ký " + periodId + " đã tồn tại.");
+                    }
                 },
                 dto -> "Lưu cấu hình đợt " + dto.periodId() + " (" + dto.status() + ")"
         );
@@ -126,7 +135,7 @@ public class AdminRegistrationService {
                 "UPDATE_PERIOD_STATUS",
                 periodId,
                 () -> {
-                    RegistrationPeriod period = periodRepository.findById(periodId)
+                    RegistrationPeriod period = periodRepository.findByIdForUpdate(periodId)
                             .orElseThrow(() -> new BusinessRuleException("ERR_NOT_FOUND", 404,
                                     "Không tìm thấy đợt đăng ký " + periodId));
                     if (period.isFinalized()) {
@@ -142,22 +151,29 @@ public class AdminRegistrationService {
 
     public SectionDTO createSection(String staffId, SectionUpsertRequest req) {
         String sectionId = req.sectionId() == null ? "" : req.sectionId().trim();
+        String periodId = req.periodId() == null ? "" : req.periodId().trim();
+        String courseId = req.courseId() == null ? "" : req.courseId().trim();
+        String instructorName = req.instructorName() == null ? "" : req.instructorName().trim();
         if (sectionId.isEmpty()) {
             throw new BusinessRuleException("ERR_VALIDATION", 400, "Mã lớp học phần (sectionId) không được để trống.");
         }
-        if (req.minSlots() > req.maxSlots()) {
-            throw new BusinessRuleException("ERR_VALIDATION", 422, "Sĩ số tối thiểu không được vượt quá sĩ số tối đa.");
+        if (instructorName.isEmpty()) {
+            throw new BusinessRuleException("ERR_VALIDATION", 400, "Tên giảng viên không được để trống.");
+        }
+        if (req.minSlots() < 0 || req.maxSlots() <= 0 || req.minSlots() > req.maxSlots()) {
+            throw new BusinessRuleException("ERR_VALIDATION", 422, "Sĩ số tối thiểu phải >= 0, tối đa >= 1 và minSlots <= maxSlots.");
         }
         List<ScheduleSlot> slots = buildScheduleSlots(req.scheduleSlots());
+        validateNoInternalSlotOverlap(slots);
 
         return executeAdminWithAudit(
                 staffId,
                 "CREATE_SECTION",
                 sectionId,
                 () -> {
-                    RegistrationPeriod period = periodRepository.findById(req.periodId())
+                    RegistrationPeriod period = periodRepository.findByIdForUpdate(periodId)
                             .orElseThrow(() -> new BusinessRuleException("ERR_NOT_FOUND", 404,
-                                    "Không tìm thấy đợt đăng ký " + req.periodId()));
+                                    "Không tìm thấy đợt đăng ký " + periodId));
                     if (period.isFinalized()) {
                         throw new BusinessRuleException("QT08", 403,
                                 "Đợt " + period.getPeriodId() + " đã chốt FINALIZED, không thể mở thêm lớp mới.");
@@ -166,16 +182,18 @@ public class AdminRegistrationService {
                         throw new BusinessRuleException("QT06", 409,
                                 "Mã lớp học phần " + sectionId + " đã tồn tại trong hệ thống.");
                     }
-                    Course course = courseRepository.findById(req.courseId())
+                    Course course = courseRepository.findById(courseId)
                             .orElseThrow(() -> new BusinessRuleException("ERR_NOT_FOUND", 404,
-                                    "Không tìm thấy học phần " + req.courseId()));
+                                    "Không tìm thấy học phần " + courseId));
+
+                    validateNoRoomConflict(periodId, sectionId, slots);
 
                     ClassSection created = new ClassSection(
                             sectionId,
                             period,
                             course,
                             null,
-                            req.instructorName().trim(),
+                            instructorName,
                             req.minSlots(),
                             req.maxSlots(),
                             0,
@@ -189,33 +207,59 @@ public class AdminRegistrationService {
     }
 
     public SectionDTO updateSection(String staffId, String sectionId, SectionUpsertRequest req) {
-        if (req.minSlots() > req.maxSlots()) {
-            throw new BusinessRuleException("ERR_VALIDATION", 422, "Sĩ số tối thiểu không được vượt quá sĩ số tối đa.");
+        String cleanSectionId = sectionId == null ? "" : sectionId.trim();
+        String instructorName = req.instructorName() == null ? "" : req.instructorName().trim();
+        if (instructorName.isEmpty()) {
+            throw new BusinessRuleException("ERR_VALIDATION", 400, "Tên giảng viên không được để trống.");
+        }
+        if (req.minSlots() < 0 || req.maxSlots() <= 0 || req.minSlots() > req.maxSlots()) {
+            throw new BusinessRuleException("ERR_VALIDATION", 422, "Sĩ số tối thiểu phải >= 0, tối đa >= 1 và minSlots <= maxSlots.");
         }
         List<ScheduleSlot> slots = buildScheduleSlots(req.scheduleSlots());
+        validateNoInternalSlotOverlap(slots);
 
         return executeAdminWithAudit(
                 staffId,
                 "UPDATE_SECTION",
-                sectionId,
+                cleanSectionId,
                 () -> {
-                    ClassSection section = sectionRepository.findById(sectionId)
+                    ClassSection preloaded = sectionRepository.findById(cleanSectionId)
                             .orElseThrow(() -> new BusinessRuleException("ERR_NOT_FOUND", 404,
-                                    "Không tìm thấy lớp học phần " + sectionId));
-                    if (section.getPeriod().isFinalized()) {
+                                    "Không tìm thấy lớp học phần " + cleanSectionId));
+                    String periodId = preloaded.getPeriod().getPeriodId();
+                    RegistrationPeriod period = periodRepository.findByIdForUpdate(periodId)
+                            .orElseThrow(() -> new BusinessRuleException("ERR_NOT_FOUND", 404,
+                                    "Không tìm thấy đợt đăng ký " + periodId));
+                    ClassSection section = sectionRepository.findByIdForUpdate(cleanSectionId)
+                            .orElseThrow(() -> new BusinessRuleException("ERR_NOT_FOUND", 404,
+                                    "Không tìm thấy lớp học phần " + cleanSectionId));
+
+                    if (!section.getPeriod().getPeriodId().equals(req.periodId().trim())) {
+                        throw new BusinessRuleException("ERR_VALIDATION", 422,
+                                "Không thể thay đổi mã đợt đăng ký của lớp học phần.");
+                    }
+                    if (!section.getCourse().getCourseId().equals(req.courseId().trim())) {
+                        throw new BusinessRuleException("ERR_VALIDATION", 422,
+                                "Không thể thay đổi mã học phần của lớp đã mở.");
+                    }
+                    if (period.isFinalized()) {
                         throw new BusinessRuleException("QT08", 403,
-                                "Đợt " + section.getPeriod().getPeriodId() + " đã chốt FINALIZED, không thể chỉnh sửa lớp.");
+                                "Đợt " + periodId + " đã chốt FINALIZED, không thể chỉnh sửa lớp.");
                     }
                     if (section.getStatus() == SectionStatus.CANCELLED) {
                         throw new BusinessRuleException("QT01", 409,
-                                "Lớp học phần " + sectionId + " đã bị hủy, không thể cập nhật.");
+                                "Lớp học phần " + cleanSectionId + " đã bị hủy, không thể cập nhật.");
                     }
                     if (req.maxSlots() < section.getEnrolledCount()) {
                         throw new BusinessRuleException("ERR_VALIDATION", 422,
                                 String.format("Sĩ số tối đa (%d) không thể nhỏ hơn số sinh viên đã đăng ký (%d).",
                                         req.maxSlots(), section.getEnrolledCount()));
                     }
-                    section.updateDetails(req.instructorName().trim(), req.minSlots(), req.maxSlots(), slots);
+
+                    validateNoRoomConflict(periodId, cleanSectionId, slots);
+                    validateNoStudentScheduleConflict(periodId, cleanSectionId, slots);
+
+                    section.updateDetails(instructorName, req.minSlots(), req.maxSlots(), slots);
                     return toSectionDTO(sectionRepository.save(section));
                 },
                 dto -> "Cập nhật thông tin lớp " + dto.sectionId()
@@ -223,21 +267,32 @@ public class AdminRegistrationService {
     }
 
     public SectionDTO updateSectionCapacity(String staffId, String sectionId, int newMax) {
+        String cleanSectionId = sectionId == null ? "" : sectionId.trim();
+        if (newMax <= 0) {
+            throw new BusinessRuleException("ERR_VALIDATION", 422, "Sĩ số tối đa mới phải lớn hơn 0.");
+        }
         return executeAdminWithAudit(
                 staffId,
                 "UPDATE_CAPACITY",
-                sectionId,
+                cleanSectionId,
                 () -> {
-                    ClassSection section = sectionRepository.findById(sectionId)
+                    ClassSection preloaded = sectionRepository.findById(cleanSectionId)
                             .orElseThrow(() -> new BusinessRuleException("ERR_NOT_FOUND", 404,
-                                    "Không tìm thấy lớp học phần " + sectionId));
-                    if (section.getPeriod().isFinalized()) {
+                                    "Không tìm thấy lớp học phần " + cleanSectionId));
+                    String periodId = preloaded.getPeriod().getPeriodId();
+                    RegistrationPeriod period = periodRepository.findByIdForUpdate(periodId)
+                            .orElseThrow(() -> new BusinessRuleException("ERR_NOT_FOUND", 404,
+                                    "Không tìm thấy đợt đăng ký " + periodId));
+                    ClassSection section = sectionRepository.findByIdForUpdate(cleanSectionId)
+                            .orElseThrow(() -> new BusinessRuleException("ERR_NOT_FOUND", 404,
+                                    "Không tìm thấy lớp học phần " + cleanSectionId));
+                    if (period.isFinalized()) {
                         throw new BusinessRuleException("QT08", 403,
-                                "Đợt " + section.getPeriod().getPeriodId() + " đã chốt FINALIZED, không thể điều chỉnh sĩ số.");
+                                "Đợt " + periodId + " đã chốt FINALIZED, không thể điều chỉnh sĩ số.");
                     }
                     if (section.getStatus() == SectionStatus.CANCELLED) {
                         throw new BusinessRuleException("QT01", 409,
-                                "Lớp học phần " + sectionId + " đã bị hủy.");
+                                "Lớp học phần " + cleanSectionId + " đã bị hủy.");
                     }
                     if (newMax < section.getEnrolledCount()) {
                         throw new BusinessRuleException("ERR_VALIDATION", 422,
@@ -303,12 +358,19 @@ public class AdminRegistrationService {
                 action,
                 sectionId,
                 () -> {
-                    ClassSection section = sectionRepository.findById(sectionId)
+                    ClassSection preloaded = sectionRepository.findById(sectionId)
                             .orElseThrow(() -> new BusinessRuleException("ERR_NOT_FOUND", 404,
                                     "Không tìm thấy lớp học phần " + sectionId));
-                    if (section.getPeriod().isFinalized()) {
+                    String periodId = preloaded.getPeriod().getPeriodId();
+                    RegistrationPeriod period = periodRepository.findByIdForUpdate(periodId)
+                            .orElseThrow(() -> new BusinessRuleException("ERR_NOT_FOUND", 404,
+                                    "Không tìm thấy đợt đăng ký " + periodId));
+                    ClassSection section = sectionRepository.findByIdForUpdate(sectionId)
+                            .orElseThrow(() -> new BusinessRuleException("ERR_NOT_FOUND", 404,
+                                    "Không tìm thấy lớp học phần " + sectionId));
+                    if (period.isFinalized()) {
                         throw new BusinessRuleException("QT08", 403,
-                                "Đợt " + section.getPeriod().getPeriodId() + " đã chốt FINALIZED, không thể thay đổi trạng thái lớp.");
+                                "Đợt " + periodId + " đã chốt FINALIZED, không thể thay đổi trạng thái lớp.");
                     }
                     if (section.getStatus() == SectionStatus.CANCELLED) {
                         throw new BusinessRuleException("QT01", 409,
@@ -339,7 +401,7 @@ public class AdminRegistrationService {
                 "FINALIZE_PERIOD",
                 periodId,
                 () -> {
-                    RegistrationPeriod period = periodRepository.findById(periodId)
+                    RegistrationPeriod period = periodRepository.findByIdForUpdate(periodId)
                             .orElseThrow(() -> new BusinessRuleException("ERR_NOT_FOUND", 404,
                                     "Không tìm thấy đợt đăng ký " + periodId));
                     if (period.isFinalized()) {
@@ -537,7 +599,70 @@ public class AdminRegistrationService {
         }
     }
 
+    private void validateNoInternalSlotOverlap(List<ScheduleSlot> slots) {
+        for (int i = 0; i < slots.size(); i++) {
+            for (int j = i + 1; j < slots.size(); j++) {
+                if (slots.get(i).conflictsWith(slots.get(j))) {
+                    throw new BusinessRuleException("ERR_VALIDATION", 422,
+                            "Các buổi học trong cùng một lớp không được trùng khung giờ với nhau.");
+                }
+            }
+        }
+    }
+
+    private void validateNoRoomConflict(String periodId, String selfSectionId, List<ScheduleSlot> candidateSlots) {
+        List<ClassSection> existingSections = sectionRepository.findAllByPeriod(periodId);
+        for (ClassSection other : existingSections) {
+            if (other.getSectionId().equals(selfSectionId) || other.getStatus() == SectionStatus.CANCELLED) {
+                continue;
+            }
+            for (ScheduleSlot slotA : candidateSlots) {
+                String roomA = slotA.room().trim();
+                if (roomA.isEmpty()) {
+                    continue;
+                }
+                for (ScheduleSlot slotB : other.getScheduleSlots()) {
+                    if (roomA.equalsIgnoreCase(slotB.room().trim()) && slotA.conflictsWith(slotB)) {
+                        throw new BusinessRuleException("QT04", 409,
+                                String.format("Trùng lịch phòng học %s (%s) với lớp %s (%s).",
+                                        roomA, slotA.toDisplayString(), other.getSectionId(), other.getCourse().getCourseId()));
+                    }
+                }
+            }
+        }
+    }
+
+    private void validateNoStudentScheduleConflict(String periodId, String sectionId, List<ScheduleSlot> newSlots) {
+        List<Registration> sectionRegs = registrationRepository.findActiveBySection(sectionId);
+        if (sectionRegs.isEmpty()) {
+            return;
+        }
+        Map<String, List<Registration>> studentRegsCache = new HashMap<>();
+        for (Registration reg : sectionRegs) {
+            String studentId = reg.getStudent().getUserId();
+            List<Registration> studentRegs = studentRegsCache.computeIfAbsent(
+                    studentId,
+                    id -> registrationRepository.findActiveByStudentAndPeriod(id, periodId)
+            );
+            for (Registration otherReg : studentRegs) {
+                if (otherReg.getSection().getSectionId().equals(sectionId)) {
+                    continue;
+                }
+                for (ScheduleSlot slotA : newSlots) {
+                    for (ScheduleSlot slotB : otherReg.getSection().getScheduleSlots()) {
+                        if (slotA.conflictsWith(slotB)) {
+                            throw new BusinessRuleException("QT04", 409,
+                                    String.format("Lịch mới gây trùng giờ (%s) cho sinh viên %s đã đăng ký lớp %s.",
+                                            slotA.toDisplayString(), studentId, otherReg.getSection().getSectionId()));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     private PeriodDTO toPeriodDTO(RegistrationPeriod p) {
+        boolean openNow = p.isOpen(LocalDateTime.now());
         return new PeriodDTO(
                 p.getPeriodId(),
                 p.getSemesterId(),
@@ -545,16 +670,21 @@ public class AdminRegistrationService {
                 p.getCloseAt(),
                 p.getMinCredits(),
                 p.getMaxCredits(),
-                p.getStatus().name()
+                p.getStatus().name(),
+                openNow,
+                !openNow
         );
     }
 
     private SectionDTO toSectionDTO(ClassSection s) {
         Course c = s.getCourse();
+        RegistrationPeriod period = s.getPeriod();
+        boolean periodReadOnly = !period.isOpen(LocalDateTime.now());
+        String readOnlyCode = period.isFinalized() ? "QT08" : (periodReadOnly ? "QT01" : null);
         List<String> prereqs = c.getPrerequisites().stream().map(Course::getCourseId).toList();
         return new SectionDTO(
                 s.getSectionId(),
-                s.getPeriod().getPeriodId(),
+                period.getPeriodId(),
                 c.getCourseId(),
                 c.getCourseName(),
                 c.getCredits(),
@@ -565,7 +695,25 @@ public class AdminRegistrationService {
                 s.getEnrolledCount(),
                 s.getRemainingSlots(),
                 s.getStatus().name(),
-                s.getScheduleSlots().stream().map(this::toSlotDTO).toList()
+                s.getScheduleSlots().stream().map(this::toSlotDTO).toList(),
+                periodReadOnly,
+                readOnlyCode,
+                s.getStatus() == SectionStatus.OPEN,
+                s.getEnrolledCount() >= s.getMaxSlots(),
+                false,
+                null,
+                null,
+                List.of(),
+                false,
+                false,
+                false,
+                false,
+                0,
+                period.getMinCredits(),
+                false,
+                null,
+                null,
+                null
         );
     }
 
@@ -576,6 +724,7 @@ public class AdminRegistrationService {
                 : 0.0;
         boolean underEnrolled = s.getStatus() == SectionStatus.OPEN && s.isUnderEnrolled();
         boolean full = s.getStatus() != SectionStatus.CANCELLED && s.getEnrolledCount() >= s.getMaxSlots();
+        boolean editable = !s.getPeriod().isFinalized() && s.getStatus() != SectionStatus.CANCELLED;
         return new SectionStatDTO(
                 s.getSectionId(),
                 c.getCourseId(),
@@ -589,6 +738,8 @@ public class AdminRegistrationService {
                 s.getStatus().name(),
                 underEnrolled,
                 full,
+                editable,
+                editable,
                 s.getScheduleSlots().stream().map(this::toSlotDTO).toList()
         );
     }

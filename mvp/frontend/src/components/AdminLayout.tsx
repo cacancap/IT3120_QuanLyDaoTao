@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { BarChart3, Lock, LogOut, Settings2, Shield } from 'lucide-react';
-import { NavLink, Outlet, useOutletContext } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useOutletContext } from 'react-router-dom';
 import { getPeriodStatistics, listCourses } from '../api/adminApi';
 import { ApiError } from '../api/client';
 import { listPeriods } from '../api/studentApi';
@@ -40,12 +40,18 @@ function periodBadgeStyle(status: string): string {
 
 export function AdminLayout() {
   const { user, logout } = useAuth();
+  const location = useLocation();
   const [periods, setPeriods] = useState<PeriodDTO[]>([]);
   const [courses, setCourses] = useState<CourseOptionDTO[]>([]);
   const [selectedPeriodId, setSelectedPeriodId] = useState<string>('');
   const [statistics, setStatistics] = useState<PeriodStatisticsDTO | null>(null);
   const [loadingStats, setLoadingStats] = useState(false);
   const [banner, setBanner] = useState<BannerMessage | null>(null);
+  const statsReqSeq = useRef(0);
+
+  useEffect(() => {
+    setBanner(null);
+  }, [location.pathname]);
 
   const loadMetadata = useCallback(async (preferredPeriodId?: string) => {
     const [periodRes, courseRes] = await Promise.all([listPeriods(), listCourses()]);
@@ -71,19 +77,26 @@ export function AdminLayout() {
       setStatistics(null);
       return;
     }
+    const seq = ++statsReqSeq.current;
     setLoadingStats(true);
     try {
       const res = await getPeriodStatistics(periodId);
-      setStatistics(res.data);
+      if (seq === statsReqSeq.current) {
+        setStatistics(res.data);
+      }
     } catch (err) {
-      const msg = err instanceof ApiError ? err.message : 'Không thể tải thống kê đợt đăng ký.';
-      setBanner({
-        variant: 'error',
-        code: err instanceof ApiError ? err.code : 'ERR_SYSTEM',
-        message: msg,
-      });
+      if (seq === statsReqSeq.current) {
+        const msg = err instanceof ApiError ? err.message : 'Không thể tải thống kê đợt đăng ký.';
+        setBanner({
+          variant: 'error',
+          code: err instanceof ApiError ? err.code : 'ERR_SYSTEM',
+          message: msg,
+        });
+      }
     } finally {
-      setLoadingStats(false);
+      if (seq === statsReqSeq.current) {
+        setLoadingStats(false);
+      }
     }
   }, []);
 

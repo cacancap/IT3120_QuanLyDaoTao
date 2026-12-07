@@ -5,6 +5,8 @@ public record DropResultDTO(
         int remainingCredits,
         int minCredits,
         boolean belowMinCredits,
-        String warningMessage
+        String warningMessage,
+        int enrolledCount,
+        int remainingSlots
 ) {
 }

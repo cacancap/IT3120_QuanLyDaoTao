@@ -37,10 +37,18 @@ public class RegistrationController {
 
     @GetMapping("/sections")
     public ActionResult<List<SectionDTO>> searchOpenSections(
+            @AuthenticationPrincipal AuthenticatedUser user,
             @RequestParam String periodId,
             @RequestParam(required = false) String keyword,
-            @RequestParam(defaultValue = "false") boolean onlyAvailable) {
-        List<SectionDTO> sections = registrationService.searchOpenSections(periodId, keyword, onlyAvailable);
+            @RequestParam(defaultValue = "false") boolean onlyAvailable,
+            @RequestParam(required = false) String switchFromSectionId) {
+        List<SectionDTO> sections = registrationService.searchOpenSections(
+                user != null ? user.userId() : null,
+                user != null ? user.role() : null,
+                periodId,
+                keyword,
+                onlyAvailable,
+                switchFromSectionId);
         return ActionResult.ok("Danh sách lớp học phần mở", sections);
     }
 

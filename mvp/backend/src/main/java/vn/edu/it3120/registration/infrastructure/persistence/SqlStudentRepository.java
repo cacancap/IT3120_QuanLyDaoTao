@@ -22,12 +22,21 @@ public class SqlStudentRepository implements IStudentRepository {
 
     @Override
     public Optional<Student> findById(String studentId) {
+        return findStudent(studentId, false);
+    }
+
+    @Override
+    public Optional<Student> findByIdForUpdate(String studentId) {
+        return findStudent(studentId, true);
+    }
+
+    private Optional<Student> findStudent(String studentId, boolean forUpdate) {
         String sql = """
                 SELECT u.user_id, u.full_name, u.email, s.major, s.cohort
                 FROM users u
                 JOIN students s ON s.student_id = u.user_id
                 WHERE u.user_id = :studentId
-                """;
+                """ + (forUpdate ? " FOR UPDATE OF s" : "");
         List<StudentHeader> rows = jdbc.query(
                 sql,
                 new MapSqlParameterSource("studentId", studentId),

@@ -31,6 +31,8 @@ export interface PeriodDTO {
   minCredits: number;
   maxCredits: number;
   status: PeriodStatus;
+  openNow: boolean;
+  readOnly: boolean;
 }
 
 export interface ScheduleSlotDTO {
@@ -56,6 +58,24 @@ export interface SectionDTO {
   remainingSlots: number;
   status: 'OPEN' | 'CONFIRMED' | 'CANCELLED';
   scheduleSlots: ScheduleSlotDTO[];
+  periodReadOnly: boolean;
+  periodReadOnlyCode: string | null;
+  sectionOpen: boolean;
+  full: boolean;
+  registered: boolean;
+  registrationId: string | null;
+  registeredSameCourseSectionId: string | null;
+  missingPrerequisiteIds: string[];
+  canRegister: boolean;
+  canSwitchFromSameCourse: boolean;
+  canSwitch: boolean;
+  canDrop: boolean;
+  remainingCreditsIfDropped: number;
+  periodMinCredits: number;
+  dropBelowMinCredits: boolean;
+  dropWarningMessage: string | null;
+  blockCode: string | null;
+  blockReason: string | null;
 }
 
 export interface RegistrationDTO {
@@ -68,6 +88,14 @@ export interface RegistrationDTO {
   status: 'REGISTERED' | 'DROPPED' | 'CANCELLED';
   registeredAt: string;
   scheduleSlots: ScheduleSlotDTO[];
+  enrolledCount: number;
+  remainingSlots: number;
+  totalCreditsInPeriod: number;
+  canDrop: boolean;
+  canSwitch: boolean;
+  remainingCreditsIfDropped: number;
+  dropBelowMinCredits: boolean;
+  dropWarningMessage: string | null;
 }
 
 export interface DropResultDTO {
@@ -76,6 +104,8 @@ export interface DropResultDTO {
   minCredits: number;
   belowMinCredits: boolean;
   warningMessage: string | null;
+  enrolledCount: number;
+  remainingSlots: number;
 }
 
 export interface TimetableView {
@@ -85,10 +115,12 @@ export interface TimetableView {
   openAt: string;
   closeAt: string;
   readOnly: boolean;
+  readOnlyCode: string | null;
   totalCredits: number;
   minCredits: number;
   maxCredits: number;
   belowMinCredits: boolean;
+  creditWarningMessage: string | null;
   items: RegistrationDTO[];
 }
 
@@ -139,6 +171,8 @@ export interface SectionStatDTO {
   status: 'OPEN' | 'CONFIRMED' | 'CANCELLED';
   underEnrolled: boolean;
   full: boolean;
+  canEdit: boolean;
+  canUpdateCapacity: boolean;
   scheduleSlots: ScheduleSlotDTO[];
 }
 
