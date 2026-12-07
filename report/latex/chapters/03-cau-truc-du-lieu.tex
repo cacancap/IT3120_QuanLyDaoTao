@@ -137,15 +137,20 @@ Các kiểu liệt kê trạng thái và đối tượng truyền dữ liệu h�
 
 Bảng~\ref{tab:spec-boundary-controller}, Bảng~\ref{tab:spec-domain-classes}, Bảng~\ref{tab:spec-service-layer} và Bảng~\ref{tab:spec-repo-layer} đặc tả đầy đủ thuộc tính và chữ ký phương thức của toàn bộ các lớp thiết kế.
 
-\begin{table}[htbp]
-\centering
-\caption{Đặc tả thuộc tính và phương thức tầng giao diện và điều phối}
-\label{tab:spec-boundary-controller}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{3.5cm}|L{4.0cm}|Y|}
+{\footnotesize
+\begin{xltabular}{\textwidth}{|L{3.5cm}|L{4.0cm}|Y|}
+\caption{Đặc tả thuộc tính và phương thức tầng giao diện và điều phối} \label{tab:spec-boundary-controller} \\
 \hline
 \theadrow \thcell{Tên lớp / Loại} & \thcell{Thuộc tính} & \thcell{Phương thức chính} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Tên lớp / Loại} & \thcell{Thuộc tính} & \thcell{Phương thức chính} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 \code{RegistrationPage} (\code{<<boundary>>}) & (Không giữ trạng thái nghiệp vụ) &
 \code{+ displayOpenSections(list: List<ClassSection>): void}\newline
 \code{+ onSubmitRegister(studentId: String, sectionId: String, periodId: String): void}\newline
@@ -177,8 +182,8 @@ Bảng~\ref{tab:spec-boundary-controller}, Bảng~\ref{tab:spec-domain-classes},
 \code{+ decideUnderEnrolledSection(sectionId: String, keepOpen: boolean): void}\newline
 \code{+ finalizeRegistrationPeriod(periodId: String): List<ClassRosterDTO>} \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
 \begin{longtable}{|L{3.5cm}|L{4.2cm}|L{6.7cm}|}
 \caption{Đặc tả thuộc tính và phương thức tầng thực thể miền} \label{tab:spec-domain-classes} \\
@@ -289,15 +294,20 @@ Bảng~\ref{tab:spec-boundary-controller}, Bảng~\ref{tab:spec-domain-classes},
 \hline
 \end{longtable}
 
-\begin{table}[htbp]
-\centering
-\caption{Đặc tả thuộc tính và phương thức tầng nghiệp vụ và quy chế}
-\label{tab:spec-service-layer}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{3.7cm}|L{3.8cm}|Y|}
+{\footnotesize
+\begin{xltabular}{\textwidth}{|L{3.7cm}|L{3.8cm}|Y|}
+\caption{Đặc tả thuộc tính và phương thức tầng nghiệp vụ và quy chế} \label{tab:spec-service-layer} \\
 \hline
 \theadrow \thcell{Tên lớp / Giao diện} & \thcell{Thuộc tính} & \thcell{Phương thức chính} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Tên lớp / Giao diện} & \thcell{Thuộc tính} & \thcell{Phương thức chính} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 \code{RuleValidationService} &
 \code{- registrationRules: List<IRegistrationRule>}\newline
 \code{- adjustmentRules: List<IRegistrationRule>} &
@@ -323,18 +333,23 @@ Bảng~\ref{tab:spec-boundary-controller}, Bảng~\ref{tab:spec-domain-classes},
 \code{+ confirmSectionKeepOpen(sectionId: String): void}\newline
 \code{+ finalizePeriodAndExportRosters(periodId: String): List<ClassRosterDTO>} \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
-\begin{table}[htbp]
-\centering
-\caption{Đặc tả giao diện và lớp tầng truy cập dữ liệu}
-\label{tab:spec-repo-layer}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{3.8cm}|L{2.8cm}|Y|}
+{\footnotesize
+\begin{xltabular}{\textwidth}{|L{3.8cm}|L{2.8cm}|Y|}
+\caption{Đặc tả giao diện và lớp tầng truy cập dữ liệu} \label{tab:spec-repo-layer} \\
 \hline
 \theadrow \thcell{Tên giao diện / Lớp} & \thcell{Thuộc tính} & \thcell{Phương thức chính} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Tên giao diện / Lớp} & \thcell{Thuộc tính} & \thcell{Phương thức chính} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 \code{IStudentRepository} (\code{<<interface>>}) & (Không có thuộc tính) &
 \code{+ findById(studentId: String): Student}\newline
 \code{+ findAcademicRecords(studentId: String): List<AcademicRecord>} \\
@@ -361,8 +376,8 @@ Bảng~\ref{tab:spec-boundary-controller}, Bảng~\ref{tab:spec-domain-classes},
 \hline
 4 lớp \code{Sql*Repository} & \code{- dataSource: DataSource} & Cài đặt bốn giao diện trên bằng SQL quan hệ; thực thi cập nhật sĩ số nguyên tử mức dòng và giao dịch ACID. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
 \subsection{Biểu đồ lớp thiết kế}
 
@@ -391,15 +406,20 @@ Bảng~\ref{tab:spec-boundary-controller}, Bảng~\ref{tab:spec-domain-classes},
 
 Bảng~\ref{tab:orm-mapping} tổng hợp kết quả chuyển đổi 10 bảng cơ sở dữ liệu và Hình~\ref{fig:erd} trình bày sơ đồ quan hệ thực thể (Entity Relationship Diagram -- ERD) hoàn chỉnh.
 
-\begin{table}[htbp]
-\centering
-\caption{Bảng ánh xạ từ tầng thực thể miền sang lược đồ quan hệ}
-\label{tab:orm-mapping}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{2.8cm}|L{2.9cm}|L{2.5cm}|L{2.9cm}|Y|}
+{\footnotesize
+\begin{xltabular}{\textwidth}{|L{2.8cm}|L{2.9cm}|L{2.5cm}|L{2.9cm}|Y|}
+\caption{Bảng ánh xạ từ tầng thực thể miền sang lược đồ quan hệ} \label{tab:orm-mapping} \\
 \hline
 \theadrow \thcell{Nguồn thiết kế} & \thcell{Bảng quan hệ} & \thcell{Khóa chính} & \thcell{Khóa ngoại} & \thcell{Quy tắc áp dụng} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Nguồn thiết kế} & \thcell{Bảng quan hệ} & \thcell{Khóa chính} & \thcell{Khóa ngoại} & \thcell{Quy tắc áp dụng} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 \code{User} & \code{users} & \code{user\_id} & (Không có) & Bảng cha chiến lược Joined Table, bổ sung cột \code{role}. \\
 \hline
 \code{Student} & \code{students} & \code{student\_id} & \code{student\_id} $\rightarrow$ \code{users} & Bảng con 1--1, \code{ON DELETE CASCADE}. \\
@@ -420,8 +440,8 @@ Quan hệ tiên quyết N--N & \code{\seqsplit{course\_prerequisites}} & (\code{
 \hline
 \code{Registration} & \code{registrations} & \code{registration\_id} & \code{student\_id} $\rightarrow$ \code{students}; \code{section\_id} $\rightarrow$ \code{class\_sections} & Bảng giao dịch đăng ký + Partial Unique Index. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
 \insertfig[0.95\textwidth]{lab-03/erd.png}{Sơ đồ quan hệ thực thể cơ sở dữ liệu hệ thống}{fig:erd}
 
@@ -429,15 +449,20 @@ Quan hệ tiên quyết N--N & \code{\seqsplit{course\_prerequisites}} & (\code{
 
 Bảng~\ref{tab:dd-summary} tóm tắt cấu trúc cột, khóa chính, khóa ngoại và các ràng buộc miền giá trị (\code{CHECK}) của mười bảng trong lược đồ quan hệ chuẩn 3NF.
 
-\begin{table}[htbp]
-\centering
-\caption{Tóm tắt cấu trúc và ràng buộc mười bảng cơ sở dữ liệu}
-\label{tab:dd-summary}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{3.2cm}|L{2.8cm}|L{3.2cm}|Y|}
+{\footnotesize
+\begin{xltabular}{\textwidth}{|L{3.2cm}|L{2.8cm}|L{3.2cm}|Y|}
+\caption{Tóm tắt cấu trúc và ràng buộc mười bảng cơ sở dữ liệu} \label{tab:dd-summary} \\
 \hline
 \theadrow \thcell{Tên bảng} & \thcell{Khóa chính (PK)} & \thcell{Khóa ngoại (FK)} & \thcell{Các cột chính và ràng buộc nghiệp vụ} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Tên bảng} & \thcell{Khóa chính (PK)} & \thcell{Khóa ngoại (FK)} & \thcell{Các cột chính và ràng buộc nghiệp vụ} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 \code{users} & \code{user\_id} & --- & \code{full\_name}, \code{email} (\code{UNIQUE}), \code{role} (\code{'STUDENT'}, \code{'ACADEMIC\_STAFF'}). \\
 \hline
 \code{students} & \code{student\_id} & \code{student\_id} $\rightarrow$ \code{users} & \code{major}, \code{cohort}; xóa nối tầng (\code{ON DELETE CASCADE}). \\
@@ -458,8 +483,8 @@ Bảng~\ref{tab:dd-summary} tóm tắt cấu trúc cột, khóa chính, khóa ng
 \hline
 \code{registrations} & \code{registration\_id} & \code{student\_id}, \code{section\_id} & \code{registered\_at}, \code{status} (\code{REGISTERED/DROPPED/CANCELLED}). \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
 \subsection{Ràng buộc toàn vẹn mức cơ sở dữ liệu và chiến lược chỉ mục}
 
@@ -473,15 +498,20 @@ Bên cạnh tầng kiểm tra quy chế tại ứng dụng, cơ sở dữ liệu
 
 Nhằm đáp ứng ngưỡng phản hồi tra cứu tối đa 2 giây và xác nhận đăng ký tối đa 3 giây trong khung giờ cao điểm, Bảng~\ref{tab:db-indexes} bố trí bảy chỉ mục B-Tree bám sát các truy vấn tần suất cao của bốn lớp cài đặt kho lưu trữ.
 
-\begin{table}[htbp]
-\centering
-\caption{Chiến lược đánh chỉ mục tối ưu truy vấn}
-\label{tab:db-indexes}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{4.0cm}|L{3.8cm}|Y|}
+{\footnotesize
+\begin{xltabular}{\textwidth}{|L{4.0cm}|L{3.8cm}|Y|}
+\caption{Chiến lược đánh chỉ mục tối ưu truy vấn} \label{tab:db-indexes} \\
 \hline
 \theadrow \thcell{Tên chỉ mục} & \thcell{Bảng và cột đánh chỉ mục} & \thcell{Tác dụng tối ưu truy vấn} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Tên chỉ mục} & \thcell{Bảng và cột đánh chỉ mục} & \thcell{Tác dụng tối ưu truy vấn} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 \code{\seqsplit{idx\_sections\_period\_status}} & \code{class\_sections(period\_id, status, course\_id)} & Tăng tốc tìm kiếm lớp mở và lọc lớp theo đợt hoặc học phần. \\
 \hline
 \code{\seqsplit{idx\_sections\_slots}} & \code{class\_sections(period\_id, enrolled\_count, min\_slots)} & Tối ưu truy vấn lọc nhanh danh sách lớp dưới ngưỡng sĩ số tối thiểu. \\
@@ -496,5 +526,5 @@ Nhằm đáp ứng ngưỡng phản hồi tra cứu tối đa 2 giây và xác n
 \hline
 \code{\seqsplit{idx\_schedule\_section}} & \code{schedule\_slots(section\_id)} & Tăng tốc phép ghép nối nạp khung giờ học khi tra cứu lớp mở và kiểm tra trùng lịch. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}

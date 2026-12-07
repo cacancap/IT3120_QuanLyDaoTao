@@ -8,7 +8,7 @@ Chương này mô hình hóa hành vi động của hệ thống cho luồng ngh
 
 Chỉ những đối tượng trực tiếp trao đổi thông điệp trong kịch bản Đăng ký lớp học phần (UC02) được chọn làm đường sống (Lifeline) gồm \code{Student}, \code{RegistrationPage}, \code{RegistrationController}, \code{RuleValidationService}, \code{IRegistrationRule}, bốn giao diện \code{I*Repository} và \code{Registration}. Hình~\ref{fig:sequence-uc02} trình bày Biểu đồ tuần tự hoàn chỉnh với các khối \code{alt} xử lý rẽ nhánh ngoại lệ (lỗi dữ liệu, vi phạm quy chế \code{QT01}--\code{QT06}, hết chỗ \code{QT05}) và khối \code{loop} duyệt tập quy tắc học vụ.
 
-\insertfig[0.95\textwidth]{lab-04/uc02-dang-ky-sequence.png}{Biểu đồ tuần tự cho ca sử dụng Đăng ký lớp học phần}{fig:sequence-uc02}
+\insertfig[1.1\textwidth]{lab-04/uc02-dang-ky-sequence.png}{Biểu đồ tuần tự cho ca sử dụng Đăng ký lớp học phần}{fig:sequence-uc02}
 
 Kiểm tra đối chiếu tại Bảng~\ref{tab:seq-class-consistency} xác nhận 100\% thông điệp trên Biểu đồ tuần tự đều khớp chính xác với tên và tham số phương thức đã khai báo trong Biểu đồ lớp thiết kế ở Chương~\ref{chap:cau-truc-du-lieu}.
 
@@ -114,15 +114,20 @@ Biểu đồ máy trạng thái (State Machine Diagram) mô tả đầy đủ v�
 
 Bảng~\ref{tab:consistency-3-views} đối chiếu tính nhất quán xuyên suốt giữa mô hình Chức năng (Chương~\ref{chap:nghiep-vu-yeu-cau}), mô hình Cấu trúc (Chương~\ref{chap:cau-truc-du-lieu}) và mô hình Hành vi trong chương này.
 
-\begin{table}[htbp]
-\centering
-\caption{Kiểm tra tính nhất quán giữa mô hình Chức năng, Cấu trúc và Hành vi}
-\label{tab:consistency-3-views}
-\small
-\begin{tabularx}{\textwidth}{|L{2.8cm}|L{3.2cm}|L{3.2cm}|Y|}
+{\small
+\begin{xltabular}{\textwidth}{|L{2.8cm}|L{3.2cm}|L{3.2cm}|Y|}
+\caption{Kiểm tra tính nhất quán giữa mô hình Chức năng, Cấu trúc và Hành vi} \label{tab:consistency-3-views} \\
 \hline
 \theadrow \thcell{Thành phần Hành vi} & \thcell{Thành phần Cấu trúc} & \thcell{Thành phần Chức năng} & \thcell{Minh chứng ánh xạ cụ thể} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Thành phần Hành vi} & \thcell{Thành phần Cấu trúc} & \thcell{Thành phần Chức năng} & \thcell{Minh chứng ánh xạ cụ thể} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 Participant & Lớp và giao diện thiết kế & Tác nhân và ranh giới hệ thống & 10/10 đối tượng trên Biểu đồ tuần tự và Cộng tác ánh xạ trực tiếp từ mô hình lớp thiết kế. \\
 \hline
 Sequence Message & Phương thức lớp & Bước trong luồng chính & 100\% thông điệp gọi hàm đều khớp chữ ký đã khai báo ở Chương~\ref{chap:cau-truc-du-lieu}. \\
@@ -131,8 +136,8 @@ State \& Transition & Thuộc tính \code{status} & Quy tắc vòng đời & Ba 
 \hline
 Activity \& Decision & Tầng Service \& Repository & Luồng UC02 & Hai nút quyết định khớp trực tiếp hai khối \code{alt}; khối song song phủ ghi nhật ký và làm mới thời khóa biểu. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
 \subsection{Thiết kế chi tiết các phương thức lõi}
 

@@ -10,15 +10,20 @@ Chương này hiện thực hóa các yêu cầu phi chức năng và mô hình 
 
 Hệ thống áp dụng kiến trúc phân lớp bốn tầng (Layered Architecture) theo mô hình đơn khối mô-đun (Modular Monolith) gồm tầng Trình diễn (Presentation), tầng Ứng dụng và Nghiệp vụ (Application / Business), tầng Truy cập dữ liệu (Data Access) và tầng Lưu trữ dữ liệu (Data Store). Bảng~\ref{tab:quality-attributes} tổng hợp bốn nhóm thuộc tính chất lượng cốt lõi và giải pháp kiến trúc tương ứng.
 
-\begin{table}[htbp]
-\centering
-\caption{Ma trận định hướng thuộc tính chất lượng và giải pháp kiến trúc}
-\label{tab:quality-attributes}
-\small
-\begin{tabularx}{\textwidth}{|L{3.2cm}|L{4.8cm}|Y|}
+{\small
+\begin{xltabular}{\textwidth}{|L{3.2cm}|L{4.8cm}|Y|}
+\caption{Ma trận định hướng thuộc tính chất lượng và giải pháp kiến trúc} \label{tab:quality-attributes} \\
 \hline
 \theadrow \thcell{Thuộc tính chất lượng} & \thcell{Yêu cầu thực tế của hệ thống} & \thcell{Giải pháp kiến trúc tương ứng} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Thuộc tính chất lượng} & \thcell{Yêu cầu thực tế của hệ thống} & \thcell{Giải pháp kiến trúc tương ứng} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 Hiệu năng và đồng thời (NFR01) &
 Phản hồi tra cứu $\le 2$ giây, đăng ký/hủy lớp $\le 3$ giây; hỗ trợ 1.500--2.000 sinh viên truy cập đồng thời giờ cao điểm. &
 Bố trí 7 chỉ mục B-Tree tại cơ sở dữ liệu; kiểm tra quy chế theo chiến lược dừng sớm; dùng nhóm kết nối tái sử dụng và cập nhật sĩ số nguyên tử mức dòng thay vì khóa toàn bảng. \\
@@ -35,8 +40,8 @@ An toàn truy cập (NFR05) &
 Mã hóa truyền tải HTTPS/TLS; phân tách chặt quyền Sinh viên và Cán bộ Phòng Đào tạo. &
 Tách hai cổng giao diện độc lập, chấm dứt mã hóa TLS tại Reverse Proxy và kiểm tra phân quyền mã thông báo JWT ngay đầu vào hai bộ điều phối. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
 \subsection{Kiến trúc logic phân lớp}
 
@@ -86,6 +91,111 @@ Data Store & \code{Course Registration DB} & PostgreSQL DBMS & Lưu trữ lượ
 
 \insertfig[0.88\textwidth]{lab-05/package-dependency.png}{Biểu đồ gói mã nguồn và hướng phụ thuộc của dịch vụ máy chủ}{fig:package-dep}
 
+\subsection{Tổ chức mô-đun và cây thư mục mã nguồn (MVP)}
+
+Để kiểm chứng khả năng hiện thực hóa của kiến trúc phân lớp bốn tầng và chín thành phần (Bảng~\ref{tab:component-resp}, Hình~\ref{fig:package-dep}), nhóm đã tổ chức nguyên mẫu sản phẩm tối thiểu (MVP) thành ba mô-đun triển khai độc lập gồm dịch vụ máy chủ (\code{mvp/backend}, Spring Boot / Java 21), ứng dụng giao diện Web đơn trang (\code{mvp/frontend}, React / TypeScript) và tầng điều phối hạ tầng (\code{mvp/nginx} kết hợp \code{docker-compose.yml} chạy PostgreSQL 16). Trong đó, mã nguồn máy chủ phân tách chặt chẽ theo bốn gói \code{api}, \code{application}, \code{domain} và \code{infrastructure}, bảo đảm nguyên lý Đảo ngược phụ thuộc (tầng \code{infrastructure/persistence} cài đặt ngược các giao diện trong \code{domain/repositories}) và nguyên lý Đóng/Mở (sáu lớp quy tắc trong \code{application/rules} cài đặt chung \code{IRegistrationRule}).
+
+\begin{vcodebox}
+mvp/
+|-- docker-compose.yml                 # Điều phối PostgreSQL 16, Backend, Frontend, Nginx
+|-- nginx/
+|   `-- nginx.conf                     # Reverse Proxy, định tuyến /api/v1 và SPA
+|-- backend/                           # Spring Boot 3.5 (Java 21) + Spring JDBC + Flyway
+|   |-- pom.xml
+|   `-- src/
+|       |-- main/
+|       |   |-- java/vn/edu/it3120/registration/
+|       |   |   |-- RegistrationApplication.java
+|       |   |   |-- api/               # Tầng giao tiếp HTTP / REST API
+|       |   |   |   |-- advice/        # GlobalExceptionHandler (chuẩn hóa mã lỗi)
+|       |   |   |   |-- controllers/   # Auth, PeriodQuery, Registration, TrainingAdmin
+|       |   |   |   `-- dto/           # ActionResult, TimetableView, dto/admin/*
+|       |   |   |-- application/       # Tầng dịch vụ nghiệp vụ & quy chế
+|       |   |   |   |-- rules/         # IRegistrationRule + 6 lớp quy tắc QT01--QT06
+|       |   |   |   `-- services/      # Registration, RuleValidation, Admin, Auth, Audit
+|       |   |   |-- domain/            # Lõi miền nghiệp vụ (không phụ thuộc framework)
+|       |   |   |   |-- entities/      # Student, Course, ClassSection, Registration,...
+|       |   |   |   |-- enums/         # PeriodStatus, SectionStatus, RegistrationStatus
+|       |   |   |   |-- model/         # ValidationContext, ValidationResult
+|       |   |   |   |-- exception/     # BusinessRuleException, InvalidScheduleFormat
+|       |   |   |   `-- repositories/  # 7 giao diện I*Repository (DIP)
+|       |   |   `-- infrastructure/    # Tầng hạ tầng & truy cập dữ liệu
+|       |   |       |-- persistence/   # 7 lớp Sql*Repository (JDBC nguyên tử)
+|       |   |       `-- security/      # JwtTokenProvider, JwtFilter, SecurityConfig
+|       |   `-- resources/
+|       |       |-- application.yml
+|       |       `-- db/migration/      # V1__init_schema.sql, V2/V3 seed demo data
+|       `-- test/java/vn/edu/it3120/registration/
+|           |-- application/RegistrationRulesUnitTest.java
+|           |-- domain/ScheduleSlotTest.java
+|           |-- RegistrationIntegrationAndConcurrencyTest.java
+|           `-- AdminWorkflowIntegrationTest.java
+`-- frontend/                          # React 18 + Vite + TypeScript + Tailwind CSS
+    `-- src/
+        |-- api/                       # client.ts, authApi, studentApi, adminApi
+        |-- context/                   # AuthContext.tsx (quản lý phiên JWT)
+        |-- components/                # PortalLayout, AdminLayout, RuleAlertBanner,...
+        |-- pages/
+        |   |-- LoginPage.tsx          # SCR00: Đăng nhập phân luồng vai trò
+        |   |-- student/               # SearchSectionsPage, TimetablePage (SCR01--SCR03)
+        |   `-- admin/                 # PeriodAndSectionsPage, FinalizeAndStatsPage
+        `-- types/api.ts               # Hợp đồng kiểu dữ liệu khớp ActionResult
+\end{vcodebox}
+
+Bảng~\ref{tab:module-package-mapping} tổng hợp ánh xạ giữa cấu trúc mô-đun, gói mã nguồn thực tế với các tầng kiến trúc và thành phần thiết kế đã đặc tả ở trên.
+
+{\footnotesize
+\begin{xltabular}{\textwidth}{|L{3.4cm}|L{2.4cm}|L{4.1cm}|Y|}
+\caption{Ánh xạ cấu trúc mô-đun và gói mã nguồn (MVP) sang kiến trúc thiết kế} \label{tab:module-package-mapping} \\
+\hline
+\theadrow \thcell{Mô-đun / Gói} & \thcell{Tầng kiến trúc} & \thcell{Tệp / Lớp tiêu biểu} & \thcell{Vai trò hiện thực hóa thiết kế} \\
+\hline
+\endfirsthead
+\hline
+\theadrow \thcell{Mô-đun / Gói} & \thcell{Tầng kiến trúc} & \thcell{Tệp / Lớp tiêu biểu} & \thcell{Vai trò hiện thực hóa thiết kế} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
+\code{mvp/frontend} (\code{pages/}, \code{components/}, \code{api/}) &
+Presentation &
+\code{SearchSectionsPage}, \code{TimetablePage}, \code{PeriodAndSectionsPage} &
+Hiện thực hóa hai cổng độc lập \code{Student Portal} và \code{Admin Portal} (\code{SCR00}--\code{SCR05}), hiển thị cảnh báo quy chế theo mã lỗi chuẩn. \\
+\hline
+\code{backend/.../api} (\code{controllers/}, \code{dto/}, \code{advice/}) &
+Application (Biên API) &
+\code{RegistrationController}, \code{TrainingAdminController}, \code{ActionResult} &
+Tiếp nhận yêu cầu REST \code{/api/v1/*}, chuyển đổi DTO và chuẩn hóa mọi phản hồi thành công hoặc mã lỗi học vụ (\code{QT01}--\code{QT08}). \\
+\hline
+\code{backend/.../application} (\code{services/}, \code{rules/}) &
+Application / Business &
+\code{RegistrationService}, \code{RuleValidationService}, \code{IRegistrationRule} &
+Điều phối luồng đăng ký, hủy, đổi lớp nguyên tử và quản trị đợt; thực thi đa hình sáu quy tắc học vụ theo chiến lược dừng sớm (OCP). \\
+\hline
+\code{backend/.../domain} (\code{entities/}, \code{repositories/}) &
+Domain Core &
+\code{ClassSection}, \code{Registration}, \code{ISectionRepository}, \code{IRegistrationRepository} &
+Đóng gói thực thể miền, trạng thái vòng đời, ngoại lệ nghiệp vụ và hợp đồng kho lưu trữ hoàn toàn độc lập với công nghệ CSDL (DIP). \\
+\hline
+\code{backend/.../infrastructure} (\code{persistence/}, \code{security/}) &
+Data Access \& Security &
+\code{SqlSectionRepository}, \code{SqlRegistrationRepository}, \code{JwtTokenProvider} &
+Cài đặt truy vấn JDBC nguyên tử mức dòng (\code{QT05}, \code{QT07}) và kiểm soát xác thực, phân quyền mã thông báo JWT (\code{STUDENT}, \code{ACADEMIC\_STAFF}). \\
+\hline
+\code{db/migration}, \code{nginx/}, \code{docker-compose.yml} &
+Data Store \& Deployment &
+\code{V1\_\_init\_schema.sql}, \code{nginx.conf} &
+Khởi tạo tự động lược đồ PostgreSQL 10 bảng chuẩn 3NF kèm chỉ mục và ràng buộc toàn vẹn; cấu hình Reverse Proxy và đóng gói triển khai. \\
+\hline
+\code{backend/src/test} &
+Kiểm chứng thiết kế &
+\code{RegistrationRules\allowbreak UnitTest}, \code{RegistrationIntegration\allowbreak AndConcurrencyTest} &
+Kiểm thử đơn vị sáu quy tắc học vụ, trùng khung giờ và kiểm thử tích hợp tranh chấp chỗ cuối (\code{QT05}), đổi lớp nguyên tử (\code{QT07}), chốt đợt (\code{QT08}). \\
+\hline
+\end{xltabular}
+}
+
 \subsection{Quyết định kiến trúc và kịch bản kiểm chứng}
 
 Các quyết định kiến trúc cốt lõi của hệ thống bao gồm:
@@ -127,15 +237,20 @@ Giao diện lập trình (RESTful API) trao đổi dữ liệu định dạng JS
 
 Bảng~\ref{tab:api-errors} quy ước danh mục mã lỗi chuẩn hóa gắn với mã trạng thái HTTP và quy tắc nghiệp vụ tương ứng.
 
-\begin{table}[htbp]
-\centering
-\caption{Quy ước mã lỗi chuẩn hóa của giao diện lập trình}
-\label{tab:api-errors}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{3.0cm}|C{2.0cm}|Y|L{2.8cm}|}
+{\footnotesize
+\begin{xltabular}{\textwidth}{|L{3.0cm}|C{2.0cm}|Y|L{2.8cm}|}
+\caption{Quy ước mã lỗi chuẩn hóa của giao diện lập trình} \label{tab:api-errors} \\
 \hline
 \theadrow \thcell{Mã kết quả} & \thcell{HTTP Status} & \thcell{Ý nghĩa nghiệp vụ} & \thcell{Ca sử dụng} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Mã kết quả} & \thcell{HTTP Status} & \thcell{Ý nghĩa nghiệp vụ} & \thcell{Ca sử dụng} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 \code{SUCCESS} & 200 / 201 & Thao tác thực hiện thành công. & UC01--UC09 \\
 \hline
 \code{QT01} & 409 & Ngoài khung thời gian mở đợt đăng ký (trạng thái đợt khác \code{OPEN}). & UC02, UC04 \\
@@ -158,22 +273,27 @@ Bảng~\ref{tab:api-errors} quy ước danh mục mã lỗi chuẩn hóa gắn v
 \hline
 \code{ERR\_SYSTEM} & 500 & Lỗi kết nối cơ sở dữ liệu hoặc ngoại lệ hệ thống (đã rollback giao dịch). & UC01--UC09 \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
 \subsection{Đặc tả danh sách điểm cuối cho hai phân hệ}
 
 Các điểm cuối (Endpoint) của Phân hệ Sinh viên ánh xạ trực tiếp tới \code{RegistrationController}; định danh \code{studentId} luôn được trích xuất từ JWT Token tại máy chủ thay vì tin cậy dữ liệu gửi lên từ máy khách (Bảng~\ref{tab:api-student}). Các điểm cuối quản trị ánh xạ tới \code{TrainingAdminController} và yêu cầu vai trò \code{ACADEMIC\_STAFF} (Bảng~\ref{tab:api-admin}).
 
-\begin{table}[htbp]
-\centering
-\caption{Đặc tả điểm cuối giao diện lập trình cho Phân hệ Sinh viên}
-\label{tab:api-student}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{2.8cm}|L{3.8cm}|L{3.3cm}|Y|}
+{\footnotesize
+\begin{xltabular}{\textwidth}{|L{2.8cm}|L{3.8cm}|L{3.3cm}|Y|}
+\caption{Đặc tả điểm cuối giao diện lập trình cho Phân hệ Sinh viên} \label{tab:api-student} \\
 \hline
 \theadrow \thcell{Chức năng} & \thcell{Phương thức \& Đường dẫn} & \thcell{Đầu vào} & \thcell{Đầu ra và mã lỗi chính} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Chức năng} & \thcell{Phương thức \& Đường dẫn} & \thcell{Đầu vào} & \thcell{Đầu ra và mã lỗi chính} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 Tra cứu lớp mở (UC01) & \code{GET} \path{/api/v1/sections} & Query: \code{periodId} (bắt buộc), \code{keyword}, \code{onlyAvailable} & \code{200}: Danh sách \code{ClassSection} kèm sĩ số hiện tại, tối đa và lịch học. Lỗi: 404. \\
 \hline
 Đăng ký lớp (UC02) & \code{POST} \path{/api/v1/registrations} & Body: \code{\{ periodId, sectionId \}} & \code{201}: Phiếu \code{Registration} (\code{REGISTERED}). Lỗi: QT01--QT06, QT08, 404. \\
@@ -184,18 +304,23 @@ Hủy lớp đã đăng ký (UC04) & \code{DELETE} \path{/api/v1/registrations/{
 \hline
 Xem kết quả \& TKB (UC05) & \code{GET} \path{/api/v1/registrations/timetable} & Query: \code{periodId} & \code{200}: \code{TimetableView} gồm tổng tín chỉ, ngưỡng và danh sách lớp kèm lịch tuần. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
-\begin{table}[htbp]
-\centering
-\caption{Đặc tả điểm cuối giao diện lập trình cho Phân hệ Cán bộ Phòng Đào tạo}
-\label{tab:api-admin}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{2.8cm}|L{4.1cm}|L{3.2cm}|Y|}
+{\footnotesize
+\begin{xltabular}{\textwidth}{|L{2.8cm}|L{4.1cm}|L{3.2cm}|Y|}
+\caption{Đặc tả điểm cuối giao diện lập trình cho Phân hệ Cán bộ Phòng Đào tạo} \label{tab:api-admin} \\
 \hline
 \theadrow \thcell{Chức năng} & \thcell{Phương thức \& Đường dẫn} & \thcell{Đầu vào} & \thcell{Đầu ra và mã lỗi chính} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Chức năng} & \thcell{Phương thức \& Đường dẫn} & \thcell{Đầu vào} & \thcell{Đầu ra và mã lỗi chính} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 Cấu hình đợt đăng ký (UC06) & \code{PUT} \path{/api/v1/admin/periods/{periodId}} & Path: \code{periodId}; Body: \code{PeriodConfigDTO} & \code{200}: Đối tượng \code{RegistrationPeriod} đã lưu hoặc cập nhật. Lỗi: 400, 403. \\
 \hline
 Thêm, sửa lớp \& sức chứa (UC07) & \code{POST} \path{/api/v1/admin/sections}, \code{PUT} \path{.../{sectionId}}, \code{PATCH} \path{.../capacity} & Body: thông tin \code{ClassSection} kèm lịch học hoặc \code{\{ newMax \}} & \code{200 / 201}: Tạo lớp mới, cập nhật lịch/phòng hoặc điều chỉnh \code{maxSlots}. Lỗi: 400, 403, 404. \\
@@ -208,8 +333,8 @@ Quyết định lớp thiếu sĩ số (UC09) & \code{PATCH} \path{/api/v1/admin
 \hline
 Chốt đợt \& xuất danh sách (UC09) & \code{POST} \path{/api/v1/admin/periods/{periodId}/finalize} & Path: \code{periodId} & \code{200}: Chuyển đợt sang \code{FINALIZED}, sao lưu và trả danh sách \code{ClassRosterDTO}. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
 \subsection{Minh họa gói tin cho luồng Đăng ký lớp học phần}
 
@@ -273,15 +398,20 @@ Sau khi xác thực tại màn hình đăng nhập (\code{SCR00}), hệ thống 
 
 Bảng~\ref{tab:screen-specs} đặc tả bố cục, thành phần tương tác và điểm cuối API liên kết của năm màn hình cốt lõi, trong khi Bảng~\ref{tab:ui-alerts} quy định cơ chế hiển thị thông báo hành động cụ thể cho từng tình huống vi phạm quy chế.
 
-\begin{table}[htbp]
-\centering
-\caption{Đặc tả bố cục, thành phần tương tác và API của các màn hình chính}
-\label{tab:screen-specs}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{2.8cm}|L{3.2cm}|L{4.6cm}|Y|}
+{\footnotesize
+\begin{xltabular}{\textwidth}{|L{2.8cm}|L{3.2cm}|L{4.6cm}|Y|}
+\caption{Đặc tả bố cục, thành phần tương tác và API của các màn hình chính} \label{tab:screen-specs} \\
 \hline
 \theadrow \thcell{Mã \& Tên màn hình} & \thcell{API liên kết} & \thcell{Thành phần giao diện chính} & \thcell{Trạng thái và phản hồi} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Mã \& Tên màn hình} & \thcell{API liên kết} & \thcell{Thành phần giao diện chính} & \thcell{Trạng thái và phản hồi} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 SCR01 -- Tra cứu \& Đăng ký lớp mở &
 \code{GET} \path{/sections}, \code{POST} \path{/registrations} &
 Thanh trạng thái đợt (hạn đóng cổng, tín chỉ hiện có/tối đa); ô tìm kiếm mã/tên học phần; bộ lọc lớp còn chỗ; bảng lớp mở kèm sĩ số (\code{enrolledCount / maxSlots}) và nút Đăng ký. &
@@ -302,18 +432,23 @@ SCR04 \& SCR05 -- Quản trị đợt \& Chốt lớp &
 Biểu mẫu cấu hình thời gian và ngưỡng tín chỉ; bảng thống kê tỷ lệ lấp đầy tô màu lớp đầy hoặc lớp thiếu sĩ số; nút Giữ mở hoặc Đóng lớp và nút Chốt xuất danh sách. &
 Yêu cầu hộp thoại xác nhận hai bước khi đóng lớp thiếu sĩ số (hiện rõ số sinh viên bị ảnh hưởng) và khi chốt toàn đợt. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
-\begin{table}[htbp]
-\centering
-\caption{Cơ chế hiển thị phản hồi và cảnh báo vi phạm quy chế trên giao diện}
-\label{tab:ui-alerts}
-\footnotesize
-\begin{tabularx}{\textwidth}{|L{3.2cm}|L{3.8cm}|Y|}
+{\footnotesize
+\begin{xltabular}{\textwidth}{|L{3.2cm}|L{3.8cm}|Y|}
+\caption{Cơ chế hiển thị phản hồi và cảnh báo vi phạm quy chế trên giao diện} \label{tab:ui-alerts} \\
 \hline
 \theadrow \thcell{Tình huống / Mã lỗi} & \thcell{Hình thức hiển thị} & \thcell{Thông báo mẫu và gợi ý hành động} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Tình huống / Mã lỗi} & \thcell{Hình thức hiển thị} & \thcell{Thông báo mẫu và gợi ý hành động} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 Đợt đóng hoặc đã chốt (QT01, QT08) & Banner cố định đầu trang (màu cam/xám) và vô hiệu hóa nút thao tác & ``Cổng đăng ký hiện đã đóng (hoặc đã chốt chính thức). Bạn chỉ có thể xem thời khóa biểu.'' \\
 \hline
 Thiếu môn tiên quyết (QT02) & Cảnh báo đỏ ngay trên dòng lớp chọn & ``Chưa đạt học phần tiên quyết: IT3011 -- Cấu trúc dữ liệu và giải thuật.'' \\
@@ -324,5 +459,5 @@ Trùng lịch học (QT04) & Cảnh báo đỏ chỉ đích danh lớp xung đ�
 \hline
 Hết chỗ hoặc trùng môn (QT05, QT06) & Cảnh báo đỏ và đổi nhãn nút thành Đã đầy / Đã đăng ký & ``Lớp 152304 vừa hết chỗ trống. Vui lòng chọn mã lớp khác cùng học phần.'' \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}

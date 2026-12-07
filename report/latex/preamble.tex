@@ -11,6 +11,7 @@
 }
 
 \usepackage[vietnamese]{babel}
+\usepackage{float}
 
 % Chuẩn hóa tên mục lục, chương, bảng, hình theo tiếng Việt
 \addto\captionsvietnamese{%
@@ -44,6 +45,9 @@
 \usepackage{array}
 \usepackage{tabularx}
 \usepackage{longtable}
+\providecommand{\SuspendTagging}[1]{}
+\providecommand{\ResumeTagging}[1]{}
+\usepackage{xltabular}
 
 % Kiểu cột căn trái tự xuống dòng không gãy từ xấu
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -168,7 +172,7 @@
 
 % Macro chèn hình chuẩn hóa
 \newcommand{\insertfig}[4][0.82\textwidth]{%
-  \begin{figure}[htbp]
+  \begin{figure}[H]
     \centering
     \includegraphics[width=#1, keepaspectratio]{#2}
     \caption{#3}

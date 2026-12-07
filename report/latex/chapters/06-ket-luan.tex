@@ -12,7 +12,7 @@ Thông qua việc vận dụng quy trình phân tích và thiết kế hướng 
   \item \textbf{Về nghiệp vụ, yêu cầu và chức năng:} Chuẩn hóa quy trình đăng ký trực tuyến bằng mô hình BPMN 2.0 với sáu quy trình tổng quan, tám quy tắc nghiệp vụ cốt lõi, năm yêu cầu nghiệp vụ, mười một yêu cầu chức năng, bảy yêu cầu phi chức năng, chín ca sử dụng (đặc tả chi tiết bốn ca sử dụng đại diện cho hai tác nhân chính là Sinh viên và Cán bộ Phòng Đào tạo) và cây phân rã mười hai chức năng hệ thống kèm ma trận truy vết bốn tầng.
   \item \textbf{Về mô hình cấu trúc và cơ sở dữ liệu:} Xây dựng đầy đủ mô hình miền gồm tám khái niệm, mô hình lớp thiết kế phân tầng áp dụng kiến trúc Biên -- Điều khiển -- Thực thể, mẫu Chiến lược cho bộ kiểm tra quy chế và mẫu Kho lưu trữ theo nguyên lý Đảo ngược phụ thuộc; đồng thời ánh xạ nhất quán sang lược đồ cơ sở dữ liệu quan hệ chuẩn 3NF gồm mười bảng, bảy chỉ mục B-Tree và ràng buộc toàn vẹn kép ở tầng lưu trữ.
   \item \textbf{Về mô hình hành vi và thiết kế thuật toán:} Bảo đảm tính nhất quán giữa mô hình chức năng, cấu trúc và hành vi qua kịch bản ca sử dụng, biểu đồ tuần tự, biểu đồ cộng tác, biểu đồ hoạt động phân làn có nhánh xử lý song song và ba biểu đồ máy trạng thái; đặc tả chi tiết thuật toán cho bốn phương thức lõi, trong đó giải pháp cập nhật sĩ số nguyên tử mức dòng kết hợp giao dịch ACID triệt tiêu tranh chấp chỗ cuối.
-  \item \textbf{Về kiến trúc, giao diện lập trình và giao diện người dùng:} Đề xuất kiến trúc phân lớp bốn tầng tổ chức theo bốn gói mã nguồn, mô hình triển khai ba nút vật lý tích hợp Nginx Reverse Proxy và cơ sở dữ liệu nội bộ riêng, bộ giao diện RESTful API chuẩn hóa mã lỗi học vụ và luồng chuyển màn hình trực quan.
+  \item \textbf{Về kiến trúc, giao diện lập trình, giao diện người dùng và nguyên mẫu:} Đề xuất kiến trúc phân lớp bốn tầng, ánh xạ trực tiếp sang cấu trúc mô-đun và bốn gói mã nguồn trong nguyên mẫu MVP (Spring Boot, React, PostgreSQL, Nginx) kèm kiểm thử quy chế và tranh chấp đồng thời, cùng bộ RESTful API chuẩn hóa và luồng chuyển màn hình trực quan.
 \end{itemize}
 
 \section{Hạn chế của đề tài}
@@ -20,7 +20,7 @@ Thông qua việc vận dụng quy trình phân tích và thiết kế hướng 
 
 Trong giới hạn thời gian và phạm vi đồ án môn học, bản thiết kế hiện tại còn một số điểm chưa đi sâu:
 \begin{enumerate}
-  \item Hệ thống mới hoàn thiện ở giai đoạn phân tích và thiết kế chi tiết trên hồ sơ mô hình và đặc tả thuật toán, chưa triển khai cài đặt mã nguồn hoàn chỉnh và chưa chạy kiểm thử tải thực tế ở mức 1.500--2.000 người dùng đồng thời.
+  \item Hệ thống đã hoàn thiện hồ sơ phân tích -- thiết kế và xây dựng nguyên mẫu (MVP) ở mức cơ bản để kiểm chứng cấu trúc mô-đun và các luồng nghiệp vụ lõi, nhưng chưa tối ưu triển khai thực tế và chưa chạy kiểm thử tải ở quy mô 1.500--2.000 người dùng đồng thời.
   \item Các phân hệ liên kết ngoại vi như đăng nhập tập trung toàn trường (Single Sign-On), phân hệ dành riêng cho giảng viên, tính học phí tự động theo số tín chỉ và thanh toán trực tuyến mới dừng ở giả định dữ liệu đầu vào hoặc kết xuất ngoại tuyến.
   \item Chưa thiết kế cơ chế danh sách chờ tự động (Waitlist) cho phép sinh viên xếp hàng nhận chỗ khi có người khác hủy lớp đã đầy.
 \end{enumerate}

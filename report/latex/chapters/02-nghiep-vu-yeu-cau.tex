@@ -10,15 +10,20 @@ Chương này chuyển hóa bài toán đã xác định ở Chương~\ref{chap:
 
 Quy trình nghiệp vụ bao phủ trọn vòng đời một đợt đăng ký từ khi Cán bộ Phòng Đào tạo thiết lập đợt và công bố khoảng 500 lớp học phần mở, đến khi Sinh viên tra cứu, đăng ký, điều chỉnh và theo dõi thời khóa biểu, kết thúc bằng bước Cán bộ Phòng Đào tạo rà soát sĩ số, chốt dữ liệu và xuất danh sách chính thức bàn giao ngoại tuyến cho giảng viên. Bảng~\ref{tab:process-list} liệt kê sáu quy trình nghiệp vụ chính ở mức tổ chức.
 
-\begin{table}[htbp]
-\centering
-\caption{Danh sách các quy trình nghiệp vụ chính}
-\label{tab:process-list}
-\small
-\begin{tabularx}{\textwidth}{|C{1.1cm}|L{3.5cm}|L{2.8cm}|L{3.2cm}|Y|}
+{\small
+\begin{xltabular}{\textwidth}{|C{1.1cm}|L{3.5cm}|L{2.8cm}|L{3.2cm}|Y|}
+\caption{Danh sách các quy trình nghiệp vụ chính} \label{tab:process-list} \\
 \hline
 \theadrow \thcell{Mã} & \thcell{Quy trình} & \thcell{Tác nhân chính} & \thcell{Sự kiện kích hoạt} & \thcell{Kết quả} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Mã} & \thcell{Quy trình} & \thcell{Tác nhân chính} & \thcell{Sự kiện kích hoạt} & \thcell{Kết quả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 P01 & Chuẩn bị và mở đợt đăng ký & Cán bộ Phòng Đào tạo & Đến kỳ lập kế hoạch đăng ký học kỳ mới & Công bố danh mục lớp mở, sĩ số tối đa, hạn mức tín chỉ và thời hạn mở cổng. \\
 \hline
 P02 & Tra cứu danh sách lớp mở & Sinh viên & Truy cập cổng đăng ký tìm lớp học phần & Hiển thị danh sách lớp phù hợp kèm lịch học, phòng học, giảng viên và chỗ trống thực tế. \\
@@ -31,8 +36,8 @@ P05 & Theo dõi kết quả và thời khóa biểu & Sinh viên & Cần kiểm 
 \hline
 P06 & Theo dõi sĩ số và chốt danh sách lớp & Cán bộ Phòng Đào tạo & Trong đợt (điều tiết chỗ) hoặc khi hết hạn mở cổng & Tăng sĩ số lớp quá tải; đóng cổng, hủy lớp thiếu sĩ số tối thiểu, chốt và xuất danh sách chính thức. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
 \subsection{Quy trình hiện tại và phân tích điểm nghẽn}
 
@@ -42,15 +47,20 @@ Quy trình hiện tại (AS-IS) xoay quanh sáu bước thủ công bằng phi�
 
 Bảng~\ref{tab:pain-points} phân tích năm điểm nghẽn (Pain Points) cốt lõi gắn trực tiếp vào từng công đoạn của quy trình hiện tại.
 
-\begin{table}[htbp]
-\centering
-\caption{Phân tích các điểm nghẽn trong quy trình hiện tại}
-\label{tab:pain-points}
-\small
-\begin{tabularx}{\textwidth}{|C{1.3cm}|L{3.6cm}|L{4.2cm}|Y|}
+{\small
+\begin{xltabular}{\textwidth}{|C{1.3cm}|L{3.6cm}|L{4.2cm}|Y|}
+\caption{Phân tích các điểm nghẽn trong quy trình hiện tại} \label{tab:pain-points} \\
 \hline
 \theadrow \thcell{Mã} & \thcell{Triệu chứng} & \thcell{Nguyên nhân cốt lõi} & \thcell{Tác động (giả định)} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Mã} & \thcell{Triệu chứng} & \thcell{Nguyên nhân cốt lõi} & \thcell{Tác động (giả định)} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 PP01 & Dò tìm lớp lâu và dễ chọn nhầm lớp đã hết chỗ. & Danh mục phát hành dạng tĩnh, thiếu số chỗ trống theo thời gian thực. & Tốn 20--30 phút mỗi lượt tra cứu và điền phiếu. \\
 \hline
 PP02 & Phiếu giấy trùng lịch, thiếu tiên quyết, vượt tín chỉ hoặc sai mã lớp. & Sinh viên tự đối chiếu bằng tay, không có cảnh báo quy chế tức thì. & Phát sinh 15--20\% phiếu lỗi (~1.500--2.000 phiếu) phải làm lại. \\
@@ -61,58 +71,74 @@ PP04 & Sinh viên biết kết quả muộn nên lỡ cơ hội chọn lớp tha
 \hline
 PP05 & Hủy hoặc đổi lớp mất nhiều vòng nộp phiếu, dễ mất chỗ lớp cũ. & Quy trình giấy không có cơ chế giữ lớp cũ cho đến khi lớp mới được xác nhận. & Sinh viên phải sửa phiếu 2--3 lần và ngại điều chỉnh lịch học. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
 \subsection{Quy trình tương lai và phân tích khoảng cách}
 
-Để giải quyết năm điểm nghẽn trên, quy trình tương lai (TO-BE) số hóa toàn bộ tương tác trên cổng Web theo chuẩn BPMN 2.0. Hình~\ref{fig:to-be-bpmn} thể hiện chi tiết luồng nghiệp vụ trọng tâm từ tra cứu đến đăng ký lớp học phần, phân tách rõ hai làn trách nhiệm giữa Sinh viên và Hệ thống Đăng ký Tín chỉ.
+Để giải quyết năm điểm nghẽn trên, quy trình tương lai (TO-BE) số hóa toàn bộ tương tác trên cổng Web theo chuẩn BPMN 2.0. Hình~\ref{fig:to-be-bpmn} mô hình hóa khép kín cả sáu quy trình nghiệp vụ cốt lõi (P01--P06) trên ba làn trách nhiệm gồm Cán bộ Phòng Đào tạo, Hệ thống ĐKHP và Sinh viên, kết hợp khung quy trình con lặp (Sub-Process) cho phép sinh viên tra cứu, đăng ký mới hoặc điều chỉnh nhiều lượt và sự kiện biên thời gian (Timer Boundary Event) để tự động chuyển sang giai đoạn chốt danh sách lớp khi hết thời hạn mở cổng.
 
-\insertfig[0.95\textwidth]{lab-02/to-be-dang-ky-swimlane.png}{Sơ đồ quy trình tương lai cho luồng tra cứu và đăng ký trực tuyến}{fig:to-be-bpmn}
+\insertfig[1.0\textwidth]{to-be-bpmn-tong-the.png}{Sơ đồ BPMN 2.0 quy trình nghiệp vụ đăng ký học phần tương lai (TO-BE)}{fig:to-be-bpmn}
 
-\begin{table}[htbp]
-\centering
-\caption{Diễn giải các bước trong quy trình tra cứu và đăng ký trực tuyến}
-\label{tab:to-be-steps}
-\small
-\begin{tabularx}{\textwidth}{|C{1.0cm}|L{3.5cm}|L{2.9cm}|Y|}
+{\small
+\begin{xltabular}{\textwidth}{|C{1.0cm}|L{3.5cm}|L{2.9cm}|Y|}
+\caption{Diễn giải các bước trong quy trình đăng ký học phần tương lai} \label{tab:to-be-steps} \\
 \hline
 \theadrow \thcell{STT} & \thcell{Bước xử lý} & \thcell{Làn thực hiện} & \thcell{Mô tả chi tiết} \\
 \hline
-1 & Tìm kiếm và lọc lớp mở & Sinh viên & Truy cập cổng đăng ký, nhập từ khóa hoặc lọc lớp mở theo học kỳ và trạng thái còn chỗ. \\
+\endfirsthead
 \hline
-2 & Hiển thị lớp mở và chỗ trống & Hệ thống & Truy xuất và hiển thị danh sách lớp mở kèm lịch học, phòng học, giảng viên và số chỗ còn trống thực tế. \\
+\theadrow \thcell{STT} & \thcell{Bước xử lý} & \thcell{Làn thực hiện} & \thcell{Mô tả chi tiết} \\
 \hline
-3 & Chọn lớp và xác nhận đăng ký & Sinh viên & Chọn mã lớp học phần phù hợp với kế hoạch học tập và bấm xác nhận gửi yêu cầu đăng ký. \\
+\endhead
 \hline
-4 & Kiểm tra điều kiện quy chế & Hệ thống & Kiểm tra tự động thời hạn mở cổng, điều kiện tiên quyết, không trùng học phần trong kỳ, giới hạn tín chỉ và không trùng lịch học. \\
+\endfoot
+\endlastfoot
+1 & Mở đợt và nhập danh sách lớp mở & Cán bộ Phòng Đào tạo & Cấu hình đợt đăng ký (thời gian mở/đóng cổng, hạn mức tín chỉ) và nhập danh sách lớp học phần mở kèm lịch học, phòng học và sĩ số tối đa. \\
 \hline
-5 & Kiểm tra và giữ chỗ sĩ số & Hệ thống & Nếu vi phạm quy chế ở bước 4, từ chối và thông báo rõ lý do để sinh viên chọn lại; nếu hợp lệ, kiểm tra và giữ chỗ nguyên tử. \\
+2 & Công bố danh sách lớp mở & Hệ thống ĐKHP & Lưu trữ dữ liệu đợt đăng ký và hiển thị công khai danh sách lớp học phần cùng số chỗ còn trống theo thời gian thực trên cổng đăng ký. \\
 \hline
-6 & Ghi nhận đăng ký và trừ chỗ & Hệ thống & Nếu lớp vừa hết chỗ, từ chối và báo lớp đã đầy; nếu còn chỗ, lưu bản ghi đăng ký và giảm 1 chỗ trống. \\
+3 & Tra cứu danh sách lớp mở & Sinh viên & Tìm kiếm, lọc lớp theo mã hoặc tên học phần, lịch học, giảng viên và số chỗ trống; sau đó rẽ nhánh chọn đăng ký mới hoặc điều chỉnh/hủy lớp. \\
 \hline
-7 & Cập nhật thời khóa biểu & Hệ thống & Cập nhật ngay danh sách lớp đã đăng ký, tổng số tín chỉ và lưới thời khóa biểu cá nhân theo tuần. \\
+4 & Chọn lớp và bấm Đăng ký & Sinh viên & Với nhánh đăng ký mới, chọn mã lớp học phần phù hợp với kế hoạch học tập và bấm xác nhận gửi yêu cầu đăng ký. \\
 \hline
-8 & Nhận kết quả xác nhận & Sinh viên & Nhận thông báo đăng ký thành công và đối chiếu ngay trên thời khóa biểu cá nhân. \\
+5 & Kiểm tra điều kiện đăng ký & Hệ thống ĐKHP & Kiểm tra tự động thời hạn mở cổng, học phần tiên quyết, hạn mức tín chỉ tối đa, không trùng lịch học, không trùng mã học phần và giữ chỗ sĩ số nguyên tử. \\
 \hline
-\end{tabularx}
-\end{table}
+6 & Chọn lớp cần hủy hoặc đổi & Sinh viên & Với nhánh điều chỉnh/hủy, chọn lớp học phần đã đăng ký trước đó cần rút hoặc chọn lớp mới cùng học phần để đổi. \\
+\hline
+7 & Kiểm tra điều kiện điều chỉnh & Hệ thống ĐKHP & Kiểm tra yêu cầu có nằm trong thời hạn cho phép và đáp ứng điều kiện tín chỉ, trùng lịch, sĩ số lớp mới; nếu đổi lớp lỗi thì giữ nguyên lớp cũ. \\
+\hline
+8 & Thông báo lỗi quy chế & Hệ thống ĐKHP & Nếu bước 5 hoặc bước 7 không hợp lệ, từ chối thao tác, hiển thị rõ nguyên nhân (hết chỗ, trùng lịch, thiếu tiên quyết, vượt tín chỉ) và đưa sinh viên quay lại bước 3. \\
+\hline
+9 & Cập nhật kết quả đăng ký và sĩ số & Hệ thống ĐKHP & Khi kiểm tra hợp lệ, lưu hoặc gỡ bỏ bản ghi đăng ký trong cơ sở dữ liệu, cập nhật tức thời sĩ số còn trống và tính lại tổng số tín chỉ của sinh viên. \\
+\hline
+10 & Xem kết quả đăng ký và TKB & Sinh viên & Kiểm tra lại danh sách lớp đã đăng ký thành công, tổng số tín chỉ và lưới thời khóa biểu cá nhân theo tuần; có thể tiếp tục lặp thao tác trong thời hạn mở cổng. \\
+\hline
+11 & Theo dõi tình hình và chốt danh sách lớp & Cán bộ Phòng Đào tạo & Theo dõi thống kê sĩ số toàn đợt (tăng sĩ số hoặc mở thêm lớp quá tải); khi sự kiện hết hạn mở cổng kích hoạt, đóng cổng, hủy lớp thiếu sĩ số tối thiểu, khóa chỉ đọc và chốt danh sách lớp chính thức. \\
+\hline
+\end{xltabular}
+}
 
-Bên cạnh luồng tra cứu và đăng ký chính, các quy trình còn lại vận hành khép kín trên cùng một nền tảng dữ liệu: Cán bộ Phòng Đào tạo cấu hình đợt và công bố danh mục lớp mở trước khi mở cổng; trong thời hạn mở cổng, Sinh viên được phép tự hủy lớp để hoàn trả ngay 1 chỗ trống hoặc đổi sang lớp khác cùng học phần mà vẫn giữ nguyên lớp cũ nếu lớp mới lỗi hay hết chỗ; sau khi hết hạn, Cán bộ Phòng Đào tạo rà soát thống kê, hủy các lớp không đủ sĩ số tối thiểu, khóa toàn bộ dữ liệu sang chế độ chỉ đọc và kết xuất danh sách lớp chính thức.
+Trong suốt thời gian mở cổng, khung quy trình con lặp và sự kiện biên thời gian bảo đảm mọi thao tác của sinh viên đều bị ràng buộc chặt theo khung giờ của đợt và tự động dừng ngay khi hết hạn để Phòng Đào tạo chốt dữ liệu.
 
 \subsection{Luồng ngoại lệ và tám quy tắc nghiệp vụ cốt lõi}
 
 Trong quá trình đăng ký trực tuyến, hệ thống cần xử lý nhất quán các tình huống ngoại lệ (Bảng~\ref{tab:exception-flows}) và tuân thủ nghiêm ngặt tám quy tắc nghiệp vụ cốt lõi (Bảng~\ref{tab:business-rules}). Các quy tắc này là ràng buộc bất biến được tham chiếu xuyên suốt sang các bước đặc tả chức năng, thiết kế lớp và cơ sở dữ liệu.
 
-\begin{table}[htbp]
-\centering
-\caption{Các tình huống ngoại lệ và phương án xử lý}
-\label{tab:exception-flows}
-\small
-\begin{tabularx}{\textwidth}{|L{4.2cm}|Y|L{3.6cm}|}
+{\small
+\begin{xltabular}{\textwidth}{|L{4.2cm}|Y|L{3.6cm}|}
+\caption{Các tình huống ngoại lệ và phương án xử lý} \label{tab:exception-flows} \\
 \hline
 \theadrow \thcell{Tình huống ngoại lệ} & \thcell{Cách xử lý} & \thcell{Kết quả} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Tình huống ngoại lệ} & \thcell{Cách xử lý} & \thcell{Kết quả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 Thao tác ngoài khung thời gian mở đợt & Từ chối ngay yêu cầu, vô hiệu hóa thao tác đăng ký/hủy và hiển thị khung giờ hợp lệ của đợt. & Không làm thay đổi dữ liệu đăng ký. \\
 \hline
 Chưa đạt học phần tiên quyết & Dừng thao tác đăng ký và hiển thị rõ mã cùng tên học phần tiên quyết còn thiếu. & Ngăn đăng ký sai lộ trình đào tạo. \\
@@ -129,18 +155,23 @@ Lớp vừa hết chỗ đúng lúc xác nhận & Không ghi nhận đăng ký, 
 \hline
 Lỗi kết nối giữa chừng hoặc lớp thiếu sĩ số cuối đợt & Hoàn tác giao dịch treo để không trừ nhầm sĩ số; cuối đợt cán bộ hủy lớp thiếu sĩ số và khóa chốt chỉ đọc. & Không sinh bản ghi trùng; danh sách xuất ra cố định hoàn toàn. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
-\begin{table}[htbp]
-\centering
-\caption{Danh sách tám quy tắc nghiệp vụ cốt lõi}
-\label{tab:business-rules}
-\small
-\begin{tabularx}{\textwidth}{|C{1.2cm}|L{3.5cm}|Y|C{2.4cm}|}
+{\small
+\begin{xltabular}{\textwidth}{|C{1.2cm}|L{3.5cm}|Y|C{2.4cm}|}
+\caption{Danh sách tám quy tắc nghiệp vụ cốt lõi} \label{tab:business-rules} \\
 \hline
 \theadrow \thcell{Mã} & \thcell{Tên quy tắc} & \thcell{Nội dung ràng buộc chuẩn} & \thcell{Quy trình} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Mã} & \thcell{Tên quy tắc} & \thcell{Nội dung ràng buộc chuẩn} & \thcell{Quy trình} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 QT01 & Thời hạn mở cổng & Chỉ cho phép sinh viên đăng ký, hủy hoặc đổi lớp trong khung thời gian mở cổng của đợt do Phòng Đào tạo cấu hình. & P01, P03, P04 \\
 \hline
 QT02 & Điều kiện tiên quyết & Sinh viên chỉ được đăng ký học phần khi đã đạt toàn bộ các học phần tiên quyết tương ứng trong lịch sử học tập. & P03, P04 \\
@@ -157,8 +188,8 @@ QT07 & Giải phóng chỗ và an toàn đổi lớp & Hủy lớp thành công 
 \hline
 QT08 & Khóa chỉ đọc sau chốt đợt & Sau khi Cán bộ Phòng Đào tạo xử lý lớp thiếu sĩ số và xác nhận chốt danh sách chính thức, toàn bộ kết quả bị khóa chỉ đọc. & P05, P06 \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
 \section{Đặc tả yêu cầu hệ thống}
 \label{sec:yeu-cau-he-thong}
@@ -167,16 +198,21 @@ QT08 & Khóa chỉ đọc sau chốt đợt & Sau khi Cán bộ Phòng Đào t�
 
 Yêu cầu nghiệp vụ (Business Requirements -- BR) xác định các mục tiêu cải thiện đo lường được ở cấp tổ chức, kế thừa trực tiếp từ nhu cầu người dùng và gắn với các chỉ số hiệu quả then chốt (Bảng~\ref{tab:br-list}).
 
-\begin{table}[htbp]
-\centering
-\caption{Danh sách yêu cầu nghiệp vụ}
-\label{tab:br-list}
-\small
-\begin{tabularx}{\textwidth}{|C{1.1cm}|L{4.8cm}|Y|C{2.4cm}|}
+{\small
+\begin{xltabular}{\textwidth}{|C{1.1cm}|L{4.8cm}|Y|C{2.4cm}|}
+\caption{Danh sách yêu cầu nghiệp vụ} \label{tab:br-list} \\
 \hline
 \theadrow \thcell{Mã} & \thcell{Yêu cầu nghiệp vụ} & \thcell{Chỉ tiêu đánh giá} & \thcell{Nhu cầu gốc} \\
 \hline
-BR01 & Chuyển đổi toàn diện quy trình đăng ký và hủy/đổi lớp sang trực tuyến, loại bỏ phiếu giấy và nhập tay Excel. & Tối thiểu 90\% sinh viên tự hoàn tất đăng ký trong hạn; thời gian trung bình $\le 5$ phút/lượt (giảm từ 20--30 phút). & UN01, UN02, UN04 \\
+\endfirsthead
+\hline
+\theadrow \thcell{Mã} & \thcell{Yêu cầu nghiệp vụ} & \thcell{Chỉ tiêu đánh giá} & \thcell{Nhu cầu gốc} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
+BR01 & Chuyển đổi toàn diện quy trình đăng ký và hủy/đổi lớp sang trực tuyến, loại bỏ phiếu giấy và nhập tay Excel. & 95\% sinh viên tự hoàn tất đăng ký trong hạn; thời gian trung bình $\le 5$ phút/lượt (giảm từ 20--30 phút). & UN01, UN02, UN04 \\
 \hline
 BR02 & Tự động hóa kiểm tra quy chế đào tạo, khóa sĩ số nguyên tử và bảo toàn lớp cũ khi đổi lớp. & 100\% yêu cầu được kiểm tra tự động trước khi lưu; tỷ lệ lỗi quy chế $< 1\%$; 0\% ca vượt sĩ số tối đa. & UN03, UN04, UN06, UN08 \\
 \hline
@@ -186,8 +222,8 @@ BR04 & Tập trung hóa cấu hình đợt đăng ký, quy chế tín chỉ và 
 \hline
 BR05 & Cung cấp công cụ theo dõi sĩ số, xử lý lớp thiếu sĩ số, chốt kết quả chỉ đọc và xuất danh sách chính thức. & Rút thời gian chốt danh sách lớp từ 3--5 ngày xuống $< 1$ ngày sau khi đóng cổng. & UN08 \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
 \subsection{Yêu cầu chức năng và ánh xạ yêu cầu}
 
@@ -310,15 +346,20 @@ Nhằm làm cơ sở trực tiếp cho thiết kế lớp, mô hình hành vi v�
 
 \subsubsection{Đặc tả UC02: Đăng ký lớp học phần}
 
-\begin{table}[htbp]
-\centering
-\caption{Thông tin tổng quan ca sử dụng UC02}
-\label{tab:uc02-meta}
-\small
-\begin{tabularx}{\textwidth}{|L{3.8cm}|Y|}
+{\small
+\begin{xltabular}{\textwidth}{|L{3.8cm}|Y|}
+\caption{Thông tin tổng quan ca sử dụng UC02} \label{tab:uc02-meta} \\
 \hline
 \theadrow \thcell{Hạng mục} & \thcell{Nội dung đặc tả chi tiết} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Hạng mục} & \thcell{Nội dung đặc tả chi tiết} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 Mã và tên ca sử dụng & UC02 -- Đăng ký lớp học phần \\
 \hline
 Tác nhân chính & Sinh viên \\
@@ -333,18 +374,23 @@ Quy tắc áp dụng & QT01, QT02, QT03, QT04, QT05, QT06. \\
 \hline
 Yêu cầu đặc thù & Phản hồi $\le 3$ giây; bảo đảm 0\% vượt sĩ số tối đa khi tranh chấp chỗ cuối. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
-\begin{table}[htbp]
-\centering
-\caption{Luồng sự kiện chính và ngoại lệ của ca sử dụng UC02}
-\label{tab:uc02-flows}
-\small
-\begin{tabularx}{\textwidth}{|C{1.1cm}|L{2.5cm}|Y|}
+{\small
+\begin{xltabular}{\textwidth}{|C{1.1cm}|L{2.5cm}|Y|}
+\caption{Luồng sự kiện chính và ngoại lệ của ca sử dụng UC02} \label{tab:uc02-flows} \\
 \hline
 \theadrow \thcell{Bước} & \thcell{Thực hiện} & \thcell{Mô tả hành động tương tác} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Bước} & \thcell{Thực hiện} & \thcell{Mô tả hành động tương tác} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 \multicolumn{3}{|l|}{\textbf{Luồng sự kiện chính}} \\
 \hline
 1 & Sinh viên & Chọn mã lớp học phần từ danh sách lớp mở và bấm nút Đăng ký. \\
@@ -369,20 +415,25 @@ Yêu cầu đặc thù & Phản hồi $\le 3$ giây; bảo đảm 0\% vượt s�
 \hline
 4b & Hệ thống & Lỗi kết nối hoặc quá thời gian xử lý: hoàn tác toàn bộ giao dịch để không trừ nhầm sĩ số và không tạo bản ghi trùng. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
 \subsubsection{Đặc tả UC04: Hủy hoặc đổi lớp đã đăng ký}
 
-\begin{table}[htbp]
-\centering
-\caption{Thông tin tổng quan ca sử dụng UC04}
-\label{tab:uc04-meta}
-\small
-\begin{tabularx}{\textwidth}{|L{3.8cm}|Y|}
+{\small
+\begin{xltabular}{\textwidth}{|L{3.8cm}|Y|}
+\caption{Thông tin tổng quan ca sử dụng UC04} \label{tab:uc04-meta} \\
 \hline
 \theadrow \thcell{Hạng mục} & \thcell{Nội dung đặc tả chi tiết} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Hạng mục} & \thcell{Nội dung đặc tả chi tiết} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 Mã và tên ca sử dụng & UC04 -- Hủy / Đổi lớp đã đăng ký \\
 \hline
 Tác nhân chính & Sinh viên \\
@@ -397,18 +448,23 @@ Quy tắc áp dụng & QT01, QT02--QT05 (cho lớp mới khi đổi), QT07, QT08
 \hline
 Yêu cầu đặc thù & Hoàn trả chỗ trống tức thời lên cổng tra cứu; ghi đầy đủ nhật ký thời điểm hủy/đổi lớp. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
-\begin{table}[htbp]
-\centering
-\caption{Luồng sự kiện chính và ngoại lệ của ca sử dụng UC04}
-\label{tab:uc04-flows}
-\small
-\begin{tabularx}{\textwidth}{|C{1.1cm}|L{2.5cm}|Y|}
+{\small
+\begin{xltabular}{\textwidth}{|C{1.1cm}|L{2.5cm}|Y|}
+\caption{Luồng sự kiện chính và ngoại lệ của ca sử dụng UC04} \label{tab:uc04-flows} \\
 \hline
 \theadrow \thcell{Bước} & \thcell{Thực hiện} & \thcell{Mô tả hành động tương tác} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Bước} & \thcell{Thực hiện} & \thcell{Mô tả hành động tương tác} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 \multicolumn{3}{|l|}{\textbf{Luồng sự kiện chính (Hủy lớp học phần)}} \\
 \hline
 1 & Sinh viên & Mở màn hình kết quả đăng ký và bấm nút Hủy lớp tại lớp học phần muốn rút. \\
@@ -433,20 +489,25 @@ Yêu cầu đặc thù & Hoàn trả chỗ trống tức thời lên cổng tra 
 \hline
 4b & Hệ thống & Tổng tín chỉ còn lại thấp hơn mức tối thiểu: cảnh báo ngưỡng tín chỉ tối thiểu và từ chối hủy (gợi ý đổi lớp hoặc đăng ký bù trước). \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
 \subsubsection{Đặc tả UC07: Quản lý danh mục lớp học phần mở}
 
-\begin{table}[htbp]
-\centering
-\caption{Thông tin tổng quan ca sử dụng UC07}
-\label{tab:uc07-meta}
-\small
-\begin{tabularx}{\textwidth}{|L{3.8cm}|Y|}
+{\small
+\begin{xltabular}{\textwidth}{|L{3.8cm}|Y|}
+\caption{Thông tin tổng quan ca sử dụng UC07} \label{tab:uc07-meta} \\
 \hline
 \theadrow \thcell{Hạng mục} & \thcell{Nội dung đặc tả chi tiết} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Hạng mục} & \thcell{Nội dung đặc tả chi tiết} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 Mã và tên ca sử dụng & UC07 -- Quản lý danh mục lớp học phần mở \\
 \hline
 Tác nhân chính & Cán bộ Phòng Đào tạo \\
@@ -461,18 +522,23 @@ Quy tắc áp dụng & QT05, QT08. \\
 \hline
 Yêu cầu đặc thù & Thay đổi sĩ số tối đa hoặc thông tin lớp có hiệu lực tức thời; chỉ tài khoản quản trị được thực thi. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
-\begin{table}[htbp]
-\centering
-\caption{Luồng sự kiện chính và ngoại lệ của ca sử dụng UC07}
-\label{tab:uc07-flows}
-\small
-\begin{tabularx}{\textwidth}{|C{1.1cm}|L{2.5cm}|Y|}
+{\small
+\begin{xltabular}{\textwidth}{|C{1.1cm}|L{2.5cm}|Y|}
+\caption{Luồng sự kiện chính và ngoại lệ của ca sử dụng UC07} \label{tab:uc07-flows} \\
 \hline
 \theadrow \thcell{Bước} & \thcell{Thực hiện} & \thcell{Mô tả hành động tương tác} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Bước} & \thcell{Thực hiện} & \thcell{Mô tả hành động tương tác} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 \multicolumn{3}{|l|}{\textbf{Luồng sự kiện chính}} \\
 \hline
 1 & Cán bộ PĐT & Chọn học kỳ hiện hành và bấm Thêm lớp mới (hoặc chọn lớp hiện có để chỉnh sửa). \\
@@ -495,20 +561,25 @@ Yêu cầu đặc thù & Thay đổi sĩ số tối đa hoặc thông tin lớp 
 \hline
 4b & Hệ thống & Đặt sĩ số tối đa nhỏ hơn số lượng đã đăng ký: từ chối lưu và thông báo rõ ràng. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
 \subsubsection{Đặc tả UC09: Chốt danh sách và hủy lớp thiếu sĩ số}
 
-\begin{table}[htbp]
-\centering
-\caption{Thông tin tổng quan ca sử dụng UC09}
-\label{tab:uc09-meta}
-\small
-\begin{tabularx}{\textwidth}{|L{3.8cm}|Y|}
+{\small
+\begin{xltabular}{\textwidth}{|L{3.8cm}|Y|}
+\caption{Thông tin tổng quan ca sử dụng UC09} \label{tab:uc09-meta} \\
 \hline
 \theadrow \thcell{Hạng mục} & \thcell{Nội dung đặc tả chi tiết} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Hạng mục} & \thcell{Nội dung đặc tả chi tiết} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 Mã và tên ca sử dụng & UC09 -- Chốt danh sách và hủy lớp không đủ sĩ số \\
 \hline
 Tác nhân chính & Cán bộ Phòng Đào tạo \\
@@ -523,18 +594,23 @@ Quy tắc áp dụng & QT01, QT08. \\
 \hline
 Yêu cầu đặc thù & Sao lưu dữ liệu tự động ngay trước và sau khi chốt đợt; mọi yêu cầu thay đổi từ phía sinh viên bị chặn ở tầng máy chủ sau khi chốt. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
-\begin{table}[htbp]
-\centering
-\caption{Luồng sự kiện chính và ngoại lệ của ca sử dụng UC09}
-\label{tab:uc09-flows}
-\small
-\begin{tabularx}{\textwidth}{|C{1.1cm}|L{2.5cm}|Y|}
+{\small
+\begin{xltabular}{\textwidth}{|C{1.1cm}|L{2.5cm}|Y|}
+\caption{Luồng sự kiện chính và ngoại lệ của ca sử dụng UC09} \label{tab:uc09-flows} \\
 \hline
 \theadrow \thcell{Bước} & \thcell{Thực hiện} & \thcell{Mô tả hành động tương tác} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{Bước} & \thcell{Thực hiện} & \thcell{Mô tả hành động tương tác} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 \multicolumn{3}{|l|}{\textbf{Luồng sự kiện chính}} \\
 \hline
 1 & Cán bộ PĐT & Mở màn hình quản lý đợt đăng ký và bấm nút Đóng cổng đăng ký. \\
@@ -561,8 +637,8 @@ Yêu cầu đặc thù & Sao lưu dữ liệu tự động ngay trước và sau
 \hline
 8a & Hệ thống & Lỗi khi tải tệp kết xuất: hệ thống vẫn bảo toàn trạng thái FINALIZED đã chốt trong cơ sở dữ liệu và hiển thị nút tải lại danh sách. \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
 
 \section{Phân rã chức năng và Ma trận truy vết}
 \label{sec:phan-ra-chuc-nang}
@@ -571,7 +647,7 @@ Yêu cầu đặc thù & Sao lưu dữ liệu tự động ngay trước và sau
 
 Cây phân rã chức năng (Functional Decomposition Tree) chia hệ thống theo phương pháp từ trên xuống thành ba phân hệ chính gồm 12 chức năng lá độc lập, gắn kết cao và hạn chế trùng lặp logic (Hình~\ref{fig:wbs-diagram}). Bảng~\ref{tab:system-functions} mô tả chi tiết từng chức năng hệ thống (System Functions).
 
-\insertfig[0.95\textwidth]{lab-02/functional-decomposition-wbs.png}{Cây phân rã chức năng hệ thống}{fig:wbs-diagram}
+\insertfig[1.1\textwidth]{lab-02/functional-decomposition-wbs.png}{Cây phân rã chức năng hệ thống}{fig:wbs-diagram}
 
 \begin{longtable}{|C{1.1cm}|L{4.0cm}|L{3.0cm}|L{6.3cm}|}
 \caption{Danh mục mười hai chức năng hệ thống} \label{tab:system-functions} \\
@@ -615,15 +691,20 @@ F12 & Xử lý đổi lớp nguyên tử bảo toàn lớp cũ & Xử lý Đăng
 
 Để bảo đảm tính nhất quán và độ bao phủ tuyệt đối từ mục tiêu nghiệp vụ đến từng chức năng hệ thống, Bảng~\ref{tab:traceability-4-layers} thiết lập ma trận truy vết tổng hợp qua bốn tầng: Yêu cầu nghiệp vụ (BR), Yêu cầu chức năng (FR) và phi chức năng (NFR), Ca sử dụng (UC) và Chức năng hệ thống (F). Kết quả kiểm tra cho thấy toàn bộ 11 yêu cầu chức năng và 12 chức năng hệ thống đều được liên kết hai chiều không dư thừa và bao phủ đầy đủ các bước trong quy trình tương lai.
 
-\begin{table}[htbp]
-\centering
-\caption{Ma trận truy vết tổng hợp bốn tầng}
-\label{tab:traceability-4-layers}
-\small
-\begin{tabularx}{\textwidth}{|C{1.1cm}|L{2.8cm}|L{2.6cm}|L{2.4cm}|Y|}
+{\small
+\begin{xltabular}{\textwidth}{|C{1.1cm}|L{2.8cm}|L{2.6cm}|L{2.4cm}|Y|}
+\caption{Ma trận truy vết tổng hợp bốn tầng} \label{tab:traceability-4-layers} \\
 \hline
 \theadrow \thcell{BR} & \thcell{Yêu cầu chức năng} & \thcell{Yêu cầu phi chức năng} & \thcell{Ca sử dụng} & \thcell{Chức năng hệ thống} \\
 \hline
+\endfirsthead
+\hline
+\theadrow \thcell{BR} & \thcell{Yêu cầu chức năng} & \thcell{Yêu cầu phi chức năng} & \thcell{Ca sử dụng} & \thcell{Chức năng hệ thống} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
 BR01 & FR01, FR03, FR06 & NFR01, NFR03, NFR04 & UC01, UC02, UC04 & F06, F09, F10, F11, F12 \\
 \hline
 BR02 & FR03, FR04, FR05, FR06 & NFR01, NFR02, NFR06 & UC02, UC03, UC04 & F09, F10, F11, F12 \\
@@ -634,5 +715,5 @@ BR04 & FR08, FR09 & NFR05, NFR07 & UC06, UC07 & F01, F02 \\
 \hline
 BR05 & FR10, FR11 & NFR05, NFR07 & UC08, UC09 & F03, F04, F05 \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+}
