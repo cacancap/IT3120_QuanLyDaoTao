@@ -52,7 +52,7 @@ class RegistrationIntegrationAndConcurrencyTest {
     @AfterEach
     void cleanupTestRows() {
         jdbcTemplate.update("DELETE FROM registrations WHERE section_id LIKE 'TEST_%'");
-        jdbcTemplate.update("DELETE FROM audit_logs WHERE target_id LIKE 'TEST_%' OR actor_id = '20235002'");
+        jdbcTemplate.update("DELETE FROM audit_logs WHERE target_id LIKE 'TEST_%' OR actor_id = '20235060'");
         jdbcTemplate.update("DELETE FROM schedule_slots WHERE section_id LIKE 'TEST_%'");
         jdbcTemplate.update("DELETE FROM class_sections WHERE section_id LIKE 'TEST_%'");
     }
@@ -98,7 +98,7 @@ class RegistrationIntegrationAndConcurrencyTest {
 
     @Test
     void qt08_registerInFinalizedPeriod_returns403Qt08() {
-        String token = loginAndGetToken("20235002", "123456");
+        String token = loginAndGetToken("20235060", "123456");
         HttpHeaders headers = bearerHeaders(token);
         headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -188,7 +188,7 @@ class RegistrationIntegrationAndConcurrencyTest {
                   ('TEST_SW_NEW', 7, 7, 9, '25-32', 'D9-102')
                 """);
 
-        String token = loginAndGetToken("20235002", "123456");
+        String token = loginAndGetToken("20235060", "123456");
         HttpHeaders headers = bearerHeaders(token);
         headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -215,7 +215,7 @@ class RegistrationIntegrationAndConcurrencyTest {
         Integer oldEnrolledAfterRollback = jdbcTemplate.queryForObject(
                 "SELECT enrolled_count FROM class_sections WHERE section_id = 'TEST_SW_OLD'", Integer.class);
         Integer oldActiveRegs = jdbcTemplate.queryForObject(
-                "SELECT COUNT(*) FROM registrations WHERE student_id = '20235002' AND section_id = 'TEST_SW_OLD' AND status = 'REGISTERED'",
+                "SELECT COUNT(*) FROM registrations WHERE student_id = '20235060' AND section_id = 'TEST_SW_OLD' AND status = 'REGISTERED'",
                 Integer.class);
         assertEquals(11, oldEnrolledAfterRollback);
         assertEquals(1, oldActiveRegs);
@@ -236,10 +236,10 @@ class RegistrationIntegrationAndConcurrencyTest {
         Integer newEnrolledAfterSwitch = jdbcTemplate.queryForObject(
                 "SELECT enrolled_count FROM class_sections WHERE section_id = 'TEST_SW_NEW'", Integer.class);
         Integer oldDroppedCount = jdbcTemplate.queryForObject(
-                "SELECT COUNT(*) FROM registrations WHERE student_id = '20235002' AND section_id = 'TEST_SW_OLD' AND status = 'DROPPED'",
+                "SELECT COUNT(*) FROM registrations WHERE student_id = '20235060' AND section_id = 'TEST_SW_OLD' AND status = 'DROPPED'",
                 Integer.class);
         Integer newActiveCount = jdbcTemplate.queryForObject(
-                "SELECT COUNT(*) FROM registrations WHERE student_id = '20235002' AND section_id = 'TEST_SW_NEW' AND status = 'REGISTERED'",
+                "SELECT COUNT(*) FROM registrations WHERE student_id = '20235060' AND section_id = 'TEST_SW_NEW' AND status = 'REGISTERED'",
                 Integer.class);
         assertEquals(10, oldEnrolledAfterSwitch);
         assertEquals(21, newEnrolledAfterSwitch);
@@ -263,7 +263,7 @@ class RegistrationIntegrationAndConcurrencyTest {
 
         // Verify direct service exception throws on QT08 too
         BusinessRuleException qt08 = assertThrows(BusinessRuleException.class,
-                () -> registrationService.registerSection("20235002", "141001", "20252_D1"));
+                () -> registrationService.registerSection("20235060", "141001", "20252_D1"));
         assertEquals("QT08", qt08.getErrorCode());
     }
 

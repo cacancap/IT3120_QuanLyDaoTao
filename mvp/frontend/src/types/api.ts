@@ -91,3 +91,102 @@ export interface TimetableView {
   belowMinCredits: boolean;
   items: RegistrationDTO[];
 }
+
+export interface CourseOptionDTO {
+  courseId: string;
+  courseName: string;
+  credits: number;
+  prerequisiteCourseIds: string[];
+}
+
+export interface PeriodConfigRequest {
+  semesterId: string;
+  openAt: string;
+  closeAt: string;
+  minCredits: number;
+  maxCredits: number;
+  status?: PeriodStatus;
+}
+
+export interface ScheduleSlotInput {
+  dayOfWeek: number;
+  startPeriod: number;
+  endPeriod: number;
+  weekPattern: string;
+  room: string;
+}
+
+export interface SectionUpsertRequest {
+  sectionId?: string;
+  periodId: string;
+  courseId: string;
+  instructorName: string;
+  minSlots: number;
+  maxSlots: number;
+  scheduleSlots: ScheduleSlotInput[];
+}
+
+export interface SectionStatDTO {
+  sectionId: string;
+  courseId: string;
+  courseName: string;
+  credits: number;
+  instructorName: string;
+  minSlots: number;
+  maxSlots: number;
+  enrolledCount: number;
+  fillRatePercent: number;
+  status: 'OPEN' | 'CONFIRMED' | 'CANCELLED';
+  underEnrolled: boolean;
+  full: boolean;
+  scheduleSlots: ScheduleSlotDTO[];
+}
+
+export interface PeriodStatisticsDTO {
+  period: PeriodDTO;
+  totalSections: number;
+  openSections: number;
+  confirmedSections: number;
+  cancelledSections: number;
+  fullSections: number;
+  underEnrolledSections: number;
+  totalEnrollments: number;
+  sections: SectionStatDTO[];
+}
+
+export interface SectionDecisionResultDTO {
+  sectionId: string;
+  newStatus: string;
+  affectedRegistrations: number;
+}
+
+export interface RosterStudentDTO {
+  studentId: string;
+  fullName: string;
+  email: string;
+  major: string;
+  cohort: string;
+  registeredAt: string;
+}
+
+export interface ClassRosterDTO {
+  periodId: string;
+  sectionId: string;
+  courseId: string;
+  courseName: string;
+  credits: number;
+  instructorName: string;
+  status: string;
+  enrolledCount: number;
+  maxSlots: number;
+  students: RosterStudentDTO[];
+}
+
+export interface FinalizePeriodResultDTO {
+  periodId: string;
+  status: PeriodStatus;
+  confirmedSections: number;
+  cancelledSections: number;
+  totalStudents: number;
+  rosters: ClassRosterDTO[];
+}

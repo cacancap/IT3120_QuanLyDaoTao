@@ -17,9 +17,14 @@ const DEMO_ACCOUNTS = [
     hint: 'Đủ tiên quyết mọi môn (demo đăng ký, đổi lớp QT07, hủy QT03)',
   },
   {
+    userId: '20235099',
+    label: 'SV Lê Hoàng Cường (22 TC)',
+    hint: 'Đã ĐK sẵn 22/24 TC; bấm 1 lớp 3 TC (173105) để test vượt ngưỡng QT03',
+  },
+  {
     userId: 'staff01',
     label: 'Cán bộ PĐT (staff01)',
-    hint: 'Tài khoản quản trị (xác thực RBAC Milestone 2)',
+    hint: 'Mở/đóng đợt UC06, sửa lớp UC07, xử lý thiếu sĩ số & chốt FINALIZED UC08–UC09',
   },
 ];
 
@@ -38,7 +43,7 @@ export function LoginPage() {
     try {
       const user = await login(userId, password);
       if (user.role === 'ACADEMIC_STAFF') {
-        navigate('/admin/coming-soon', { replace: true });
+        navigate('/admin/periods', { replace: true });
       } else {
         navigate('/student/search', { replace: true });
       }

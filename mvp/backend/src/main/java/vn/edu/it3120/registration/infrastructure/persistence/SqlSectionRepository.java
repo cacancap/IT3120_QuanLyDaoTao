@@ -167,6 +167,25 @@ public class SqlSectionRepository implements ISectionRepository {
                 .addValue("enrolledCount", section.getEnrolledCount())
                 .addValue("status", section.getStatus().name());
         jdbc.update(sql, params);
+
+        jdbc.update("DELETE FROM schedule_slots WHERE section_id = :sectionId",
+                new MapSqlParameterSource("sectionId", section.getSectionId()));
+        if (!section.getScheduleSlots().isEmpty()) {
+            String insertSlotSql = """
+                    INSERT INTO schedule_slots (section_id, day_of_week, start_period, end_period, week_pattern, room)
+                    VALUES (:sectionId, :dayOfWeek, :startPeriod, :endPeriod, :weekPattern, :room)
+                    """;
+            MapSqlParameterSource[] batch = section.getScheduleSlots().stream()
+                    .map(slot -> new MapSqlParameterSource()
+                            .addValue("sectionId", section.getSectionId())
+                            .addValue("dayOfWeek", slot.dayOfWeek())
+                            .addValue("startPeriod", slot.startPeriod())
+                            .addValue("endPeriod", slot.endPeriod())
+                            .addValue("weekPattern", slot.weekPattern())
+                            .addValue("room", slot.room()))
+                    .toArray(MapSqlParameterSource[]::new);
+            jdbc.batchUpdate(insertSlotSql, batch);
+        }
         return section;
     }
 

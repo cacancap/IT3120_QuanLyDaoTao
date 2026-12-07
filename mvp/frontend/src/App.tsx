@@ -1,8 +1,10 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { PortalLayout } from './components/PortalLayout';
+import { AdminLayout } from './components/AdminLayout';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import { AdminPlaceholderPage } from './pages/AdminPlaceholderPage';
+import { FinalizeAndStatsPage } from './pages/admin/FinalizeAndStatsPage';
+import { PeriodAndSectionsPage } from './pages/admin/PeriodAndSectionsPage';
 import { LoginPage } from './pages/LoginPage';
 import { SearchSectionsPage } from './pages/student/SearchSectionsPage';
 import { TimetablePage } from './pages/student/TimetablePage';
@@ -17,7 +19,7 @@ function HomeRedirect() {
   }
   return (
     <Navigate
-      to={user.role === 'ACADEMIC_STAFF' ? '/admin/coming-soon' : '/student/search'}
+      to={user.role === 'ACADEMIC_STAFF' ? '/admin/periods' : '/student/search'}
       replace
     />
   );
@@ -40,7 +42,7 @@ function RequireRole({
   if (user.role !== role) {
     return (
       <Navigate
-        to={user.role === 'ACADEMIC_STAFF' ? '/admin/coming-soon' : '/student/search'}
+        to={user.role === 'ACADEMIC_STAFF' ? '/admin/periods' : '/student/search'}
         replace
       />
     );
@@ -76,13 +78,17 @@ export default function App() {
             <Route path="timetable" element={<TimetablePage />} />
           </Route>
           <Route
-            path="/admin/coming-soon"
+            path="/admin"
             element={
               <RequireRole role="ACADEMIC_STAFF">
-                <AdminPlaceholderPage />
+                <AdminLayout />
               </RequireRole>
             }
-          />
+          >
+            <Route index element={<Navigate to="/admin/periods" replace />} />
+            <Route path="periods" element={<PeriodAndSectionsPage />} />
+            <Route path="finalize" element={<FinalizeAndStatsPage />} />
+          </Route>
           <Route path="*" element={<HomeRedirect />} />
         </Routes>
       </BrowserRouter>

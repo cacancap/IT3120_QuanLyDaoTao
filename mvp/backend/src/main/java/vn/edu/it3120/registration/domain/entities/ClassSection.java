@@ -11,13 +11,13 @@ public class ClassSection {
     private final String sectionId;
     private final RegistrationPeriod period;
     private final Course course;
-    private final String approvedBy;
-    private final String instructorName;
-    private final int minSlots;
+    private String approvedBy;
+    private String instructorName;
+    private int minSlots;
     private int maxSlots;
     private int enrolledCount;
     private SectionStatus status;
-    private final List<ScheduleSlot> scheduleSlots;
+    private List<ScheduleSlot> scheduleSlots;
 
     public ClassSection(
             String sectionId,
@@ -117,11 +117,34 @@ public class ClassSection {
         this.maxSlots = newMax;
     }
 
+    public void updateDetails(String instructorName, int minSlots, int maxSlots, List<ScheduleSlot> scheduleSlots) {
+        if (minSlots < 0 || maxSlots <= 0 || maxSlots < enrolledCount) {
+            throw new IllegalArgumentException("Invalid slot bounds for section " + sectionId);
+        }
+        if (scheduleSlots == null || scheduleSlots.isEmpty()) {
+            throw new IllegalArgumentException("Section must have at least one schedule slot");
+        }
+        this.instructorName = instructorName;
+        this.minSlots = minSlots;
+        this.maxSlots = maxSlots;
+        this.scheduleSlots = Collections.unmodifiableList(scheduleSlots);
+    }
+
     public void confirmOpen() {
         this.status = SectionStatus.CONFIRMED;
     }
 
+    public void confirmOpen(String staffId) {
+        this.approvedBy = staffId;
+        this.status = SectionStatus.CONFIRMED;
+    }
+
     public void cancelSection() {
+        this.status = SectionStatus.CANCELLED;
+    }
+
+    public void cancelSection(String staffId) {
+        this.approvedBy = staffId;
         this.status = SectionStatus.CANCELLED;
     }
 

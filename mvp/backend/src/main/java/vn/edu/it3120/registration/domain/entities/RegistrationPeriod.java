@@ -95,6 +95,13 @@ public class RegistrationPeriod {
         this.maxCredits = maxCredits;
     }
 
+    public void openPeriod() {
+        if (status == PeriodStatus.FINALIZED) {
+            throw new IllegalStateException("Cannot reopen finalized registration period");
+        }
+        this.status = PeriodStatus.OPEN;
+    }
+
     public void closePeriod() {
         if (status == PeriodStatus.FINALIZED) {
             throw new IllegalStateException("Period already finalized");

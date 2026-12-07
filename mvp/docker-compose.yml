@@ -18,5 +18,35 @@ services:
       timeout: 5s
       retries: 10
 
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: it3120-backend
+    profiles: ["full"]
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: it3120_registration
+      DB_USER: it3120
+      DB_PASSWORD: it3120_dev_pass
+      CORS_ALLOWED_ORIGINS: http://localhost:8088,http://localhost:5173
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  nginx:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: it3120-nginx
+    profiles: ["full"]
+    restart: unless-stopped
+    ports:
+      - "${NGINX_PORT:-8088}:80"
+    depends_on:
+      - backend
+
 volumes:
   it3120_pgdata:
