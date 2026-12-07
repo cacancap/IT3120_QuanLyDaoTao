@@ -12,7 +12,11 @@ Hiện nay, quy trình đăng ký học phần tại trường vẫn dựa trên
 
 Hệ thống Đăng ký Tín chỉ Trực tuyến được định hướng xây dựng trên nền tảng Web nhằm cho phép sinh viên tự tra cứu lớp mở theo thời gian thực, đăng ký và hủy hoặc đổi lớp kèm cơ chế kiểm tra ràng buộc quy chế tự động tức thì, đồng thời hỗ trợ Phòng Đào tạo cấu hình đợt đăng ký, theo dõi sĩ số và chốt danh sách lớp chính xác.
 
-Để bảo đảm mô hình hóa toàn diện nhưng vẫn tập trung chiều sâu thiết kế, phạm vi hệ thống được phân định thành hai tầng rõ ràng như trình bày trong Bảng~\ref{tab:pham-vi-2-tang}.
+Để bảo đảm mô hình hóa toàn diện nhưng vẫn tập trung chiều sâu thiết kế, phạm vi hệ thống được phân định thành hai tầng rõ ràng:
+\begin{itemize}
+  \item \textbf{Mức tổng quan toàn hệ thống:} Bao quát hai tác nhân tương tác chính (Sinh viên và Cán bộ Phòng Đào tạo) cùng sáu quy trình nghiệp vụ cốt lõi (P01--P06) từ mở đợt đến chốt và xuất danh sách lớp.
+  \item \textbf{Mức thiết kế chi tiết trọng tâm:} Đặc tả sâu bốn ca sử dụng đại diện (UC02, UC04, UC07, UC09) và tập trung thiết kế hướng đối tượng, hành vi, cơ sở dữ liệu và REST API cho Phân hệ Sinh viên (Tra cứu lớp mở, Đăng ký, Hủy/Đổi lớp và Xem thời khóa biểu cá nhân).
+\end{itemize}
 
 
 \section{Nhu cầu của người dùng}
@@ -20,7 +24,7 @@ Hệ thống Đăng ký Tín chỉ Trực tuyến được định hướng xây
 
 \subsection{Các bên liên quan}
 
-Các bên liên quan trực tiếp đến hoạt động vận hành của hệ thống gồm hai nhóm người dùng chính tương tác trực tiếp trên cổng Web (Bảng~\ref{tab:ben-lien-quan}). Giảng viên là bên thụ hưởng gián tiếp nhận danh sách lớp chính thức xuất ngoại tuyến sau khi kết thúc đợt đăng ký, không phải tác nhân tương tác trực tiếp trong phạm vi thiết kế.
+Các bên liên quan trực tiếp đến hoạt động vận hành của hệ thống gồm hai nhóm người dùng chính tương tác trực tiếp trên cổng Web là \textbf{Sinh viên} và \textbf{Cán bộ Phòng Đào tạo}. Giảng viên là bên thụ hưởng gián tiếp nhận danh sách lớp chính thức xuất ngoại tuyến sau khi kết thúc đợt đăng ký, không phải tác nhân tương tác trực tiếp trong phạm vi thiết kế.
 
 \subsection{Danh sách nhu cầu người dùng}
 
